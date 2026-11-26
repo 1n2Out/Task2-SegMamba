@@ -56,6 +56,59 @@ python 0_inference.py
 
 ## Preprocessing, training, testing, inference, and metrics computation
 
+### 本地 BraTS 2020 数据
+
+原始数据和固定患者清单位于 `../datasets/BraTS2020/`。训练、验证和内部测试分别为 259、55 和 55 例。各实验共用 `../datasets/cache/BraTS2020/` 的预处理缓存及 `../common/brats2020/` 的数据和评价代码。公共缓存可按[准备说明](../common/brats2020/README.md)生成。
+
+在 SegMamba 目录中启动 BraTS 2020 训练。先用 `nvidia-smi` 确认要用的物理卡，再将该卡的 UUID 设为 `CUDA_VISIBLE_DEVICES`。这里以 `nvidia-smi` 的第 4 号卡为例。
+
+```bash
+conda activate hwh-segmanba
+export CUDA_VISIBLE_DEVICES="$(nvidia-smi -i 4 --query-gpu=uuid --format=csv,noheader)"
+python -u train_brats2020.py
+```
+
+默认最多训练 100 轮，每轮 250 步，使用 `128³` patch、batch size 1 和 FP16 AMP。入口以只读方式使用按病例和模态做过非零 z-score 的公共缓存。训练和验证直接使用固定清单的患者 ID。第 1 轮及每 10 轮在 55 例验证病例上做整卷滑窗评价，按 WT、TC、ET 的平均 Dice 选最佳权重。
+
+训练和验证的主进程默认使用 4 个 CPU 计算线程，数据加载默认使用 4 个单线程 worker。可用 `--cpu-threads` 和 `--workers` 调整资源占用；续跑时可调整这两项。
+
+### 后台训练与早停
+
+```bash
+python -u train_brats2020.py --background
+tail -f results/brats2020/segmamba-baseline/train.log
+```
+
+`--background` 使训练脱离当前终端，日志写入运行目录的 `train.log`。训练进程运行期间将 PID 写入 `train.pid`，正常退出时清理。
+
+早停默认启用。连续 5 次验证的平均 Dice 未比早停参考值提高超过 `0.0001` 时，保存当前轮后退出。新实验可通过 `--patience` 和 `--min-delta` 调整早停，用 `--no-early-stopping` 跑满轮数。`best.pth` 对应验证 Dice 最高的一轮，`latest.pth` 保存最近完结的一轮及早停状态。
+
+后台续跑用 `--resume --background`，并使用原运行目录。迁移前保存的 checkpoint 会映射到公共缓存，续跑恢复原设置与早停计数。已早停的运行视为完成。`--stop-after-epoch` 可在指定轮暂停，保留原学习率计划。`--smoke` 使用单独的运行目录、两轮各三步和一例整卷验证。验证预测可用 `--save-val-predictions` 导出为原始 BraTS 标签编码的 NIfTI。
+
+### 论文评价与效率统计
+
+在同一张 GPU 上分别评价各模型的 `best.pth`。默认用固定验证集，模型和实验方案冻结后可加 `--split test --confirm-test` 评价全部 55 例内部测试患者。正式测试要求训练已完成或已早停，并按需生成公共测试缓存。`--limit 1` 可做单病例验证检查，`--save-predictions` 可导出 NIfTI。
+
+```bash
+python evaluate_brats2020.py evaluate \
+  --run-dir results/brats2020/segmamba-baseline
+```
+
+默认结果位于运行目录的 `evaluation/val/` 或 `evaluation/test/`，包含 `summary.json` 和 `per_patient.csv`。报告包含 WT、TC、ET 的分割指标、整体宏平均、非空 ET 的 Dice、空 ET 病例误报数和误报率。效率报告记录参数量、权重字节数、推理峰值显存和整卷推理时间（秒/例）。用首例整卷预热，计时包含滑窗、设备传输和标签图生成，排除文件读写和指标计算。训练 GPU 小时按已完成轮次累计，包含验证与 checkpoint 写入。旧记录缺少完整计时字段时，GPU 小时留空。
+
+对两份独立评价报告做逐患者配对分析，默认以固定种子进行 10,000 次 bootstrap。
+
+```bash
+python evaluate_brats2020.py compare \
+  --baseline results/brats2020/segmamba-baseline/evaluation/val \
+  --candidate results/brats2020/segmamba-candidate/evaluation/val \
+  --output-dir results/brats2020/paired-val
+```
+
+`comparison.json` 输出候选模型减去基线的 Mean Dice 差值（百分点）、Mean HD95 差值（mm）和 95% 区间。另附 ET 分组结果及 `paired_patients.csv`。报告会标明两次效率实测的配置是否一致。
+
+下方示例脚本使用 BraTS 2023 的文件结构。
+
 ### Data downloading 
 
 Data is from [https://arxiv.org/abs/2305.17033](https://arxiv.org/abs/2305.17033)

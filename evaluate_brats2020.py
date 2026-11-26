@@ -1,0 +1,136 @@
+"""Evaluate a BraTS 2020 best checkpoint or compare two patient-level reports."""
+
+import argparse
+import fcntl
+import hashlib
+import json
+import sys
+from pathlib import Path
+
+
+PROJECT = Path(__file__).resolve().parent
+sys.path.insert(0, str(PROJECT.parent / "common"))
+from brats2020.compare import add_arguments, compare
+from brats2020.data import check_cache, load_manifest, prepare_case
+
+
+def sha256(path):
+    digest = hashlib.sha256()
+    with path.open("rb") as stream:
+        for block in iter(lambda: stream.read(1024 * 1024), b""):
+            digest.update(block)
+    return digest.hexdigest()
+
+
+def training_efficiency(run_dir, planned_epochs):
+    histories = [json.loads(path.read_text(encoding="utf-8"))
+                 for path in sorted((run_dir / "history").glob("epoch_*.json"))]
+    last = histories[-1] if histories else {}
+    epochs = last.get("epoch", 0)
+    contiguous = [row["epoch"] for row in histories] == list(range(1, epochs + 1))
+
+    def measured_sum(field):
+        if not histories or not contiguous or any(field not in row for row in histories):
+            return None
+        return sum(row[field] for row in histories)
+
+    wall = measured_sum("epoch_wall_seconds")
+    return {
+        "epochs_completed": epochs,
+        "epochs_planned": planned_epochs,
+        "finished": contiguous and (epochs == planned_epochs or last.get("early_stopping", {}).get("stopped", False)),
+        "train_phase_seconds": measured_sum("seconds"),
+        "validation_seconds": measured_sum("validation_seconds"),
+        "epoch_wall_seconds": wall,
+        "training_gpu_hours": wall / 3600 if wall is not None else None,
+        "timing_scope": "sum over completed epochs on one GPU, includes validation and checkpoint writes; excludes process startup, downtime and discarded partial epochs",
+    }
+
+
+def evaluate(args):
+    if args.split == "test" and (not args.confirm_test or args.limit is not None):
+        raise ValueError("Final test evaluation requires --confirm-test and all 55 patients (omit --limit)")
+    if args.limit is not None and not 1 <= args.limit <= 55:
+        raise ValueError("--limit must be between 1 and 55")
+    if args.cpu_threads < 1:
+        raise ValueError("--cpu-threads must be positive")
+
+    import torch
+
+    from train_brats2020 import CachedVolumes, SegMamba, checkpoint_cache_dir, configure_cpu_threads, make_inferer, validate
+
+    run_dir = args.run_dir.resolve(strict=True)
+    output = (args.output_dir or run_dir / "evaluation" / args.split).resolve()
+    checkpoint_path = run_dir / "best.pth"
+    with (run_dir / ".lock").open("a") as lock, configure_cpu_threads(args.cpu_threads):
+        try:
+            fcntl.flock(lock, fcntl.LOCK_SH | fcntl.LOCK_NB)
+        except BlockingIOError:
+            raise RuntimeError(f"Training or another writer is active in {run_dir}") from None
+        if output.exists():
+            raise FileExistsError(f"Evaluation output already exists: {output}")
+        checkpoint = torch.load(checkpoint_path, map_location="cpu", weights_only=True)
+        config = checkpoint["config"].copy()
+        training = training_efficiency(run_dir, config["epochs"])
+        if args.split == "test" and (config["smoke"] or not training["finished"]):
+            raise ValueError("Final testing requires a completed formal run, including a run that ended by early stopping")
+
+        data_root = Path(config["data_root"])
+        cache_dir = checkpoint_cache_dir(config["cache_dir"])
+        manifest = load_manifest(args.manifest or data_root / "split_seed42.json")
+        if config["manifest_sha256"] != manifest["sha256"]:
+            raise ValueError("Checkpoint and dataset must both use the fixed BraTS 2020 split")
+        case_ids = manifest["splits"][args.split][:args.limit]
+        get_metadata = prepare_case if args.split == "test" else check_cache
+        metadata = {case: get_metadata(cache_dir, manifest["cases"][case], data_root) for case in case_ids}
+        volumes = CachedVolumes(cache_dir, case_ids, metadata)
+
+        device = torch.device("cuda:0")
+        if not torch.cuda.is_available():
+            raise RuntimeError("SegMamba CUDA is unavailable in this process")
+        gpu = torch.cuda.get_device_properties(device)
+        torch.cuda.set_per_process_memory_fraction(min(1.0, config["allocator_gib"] * 2**30 / gpu.total_memory), device)
+        model = SegMamba(in_chans=4, out_chans=4)
+        model.load_state_dict(checkpoint["model"])
+        report = {
+            "split": args.split, "partial_evaluation": len(case_ids) < len(manifest["splits"][args.split]),
+            "manifest_sha256": manifest["sha256"], "smoke_checkpoint": config["smoke"],
+            "checkpoint": {"path": str(checkpoint_path), "epoch": checkpoint["epoch"], "sha256": sha256(checkpoint_path)},
+            "training": training,
+        }
+        del checkpoint
+        config["save_val_predictions"] = args.save_predictions
+        inferer = make_inferer(config, device)
+        output.mkdir(parents=True, exist_ok=False)
+        summary = validate(model.to(device), volumes, inferer, config, output, report_metadata=report)
+    print(f"{args.split} | {summary['n_patients']} patients | Mean Dice {summary['mean_dice']:.4f} | "
+          f"Mean HD95 {summary['mean_hd95_mm']:.2f} mm | {output / 'summary.json'}")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    commands = parser.add_subparsers(dest="command", required=True)
+    evaluation = commands.add_parser("evaluate", help="Score and benchmark best.pth on the fixed cohort")
+    evaluation.add_argument("--run-dir", required=True, type=Path)
+    evaluation.add_argument("--manifest", type=Path, help="Defaults to split_seed42.json under the training data root")
+    evaluation.add_argument("--split", choices=("val", "test"), default="val")
+    evaluation.add_argument("--confirm-test", action="store_true")
+    evaluation.add_argument("--limit", type=int, help="Evaluate only the first N validation patients for checks")
+    evaluation.add_argument("--cpu-threads", type=int, default=4, help="CPU math threads (default: 4)")
+    evaluation.add_argument("--save-predictions", action="store_true")
+    evaluation.add_argument("--output-dir", type=Path)
+    evaluation.set_defaults(action=evaluate)
+
+    comparison = commands.add_parser("compare", help="Compare two standalone evaluation directories by patient ID")
+    add_arguments(comparison)
+    comparison.set_defaults(action=compare)
+
+    args = parser.parse_args()
+    try:
+        args.action(args)
+    except (OSError, ValueError, RuntimeError, KeyError) as error:
+        parser.exit(1, f"Error: {error}\n")
+
+
+if __name__ == "__main__":
+    main()

@@ -9,6 +9,8 @@ __pycache__/
 # Distribution / packaging
 .Python
 build/
+/data/raw_data/BraTS2020
+/results/
 develop-eggs/
 dist/
 downloads/
