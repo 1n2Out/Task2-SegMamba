@@ -22,7 +22,6 @@ from light_training.dataloading.base_data_loader import DataLoaderMultiProcess
 from light_training.early_stopping import EarlyStopping
 from light_training.preprocessing.preprocessors.default_preprocessor import DefaultPreprocessor
 from light_training.utils.lr_scheduler import PolyLRScheduler
-from model_segmamba.segmamba import SegMamba
 from monai.inferers import SlidingWindowInferer
 
 
@@ -32,7 +31,13 @@ EARLY_STOPPING_DEFAULTS = {"enabled": True, "patience": 5, "min_delta": 1e-4}
 DEFAULT_CPU_THREADS = 4
 sys.path.insert(0, str(PROJECT.parent / "common"))
 from brats2020.data import DEFAULT_CACHE_DIR, DEFAULT_DATA_ROOT, check_cache, load_manifest, open_case, save_prediction, write_json
-from brats2020.metrics import METRICS, REGIONS, evaluate_regions, summarize
+from brats2020.metrics import METRICS, REGIONS, evaluate_regions, summarize, summarize_et
+
+
+def build_segmamba_model(_config):
+    from model_segmamba.segmamba import SegMamba
+
+    return SegMamba(in_chans=4, out_chans=4)
 
 
 class CachedVolumes:
@@ -154,13 +159,7 @@ def validate(model, volumes, inferer, config, epoch_dir, report_metadata=None):
     summary = summarize(rows)
     for metric, key in (("dice", "mean_dice"), ("hd95_mm", "mean_hd95_mm")):
         summary[key + "_std_patients"] = float(np.std([np.mean([row[r][metric] for r in REGIONS]) for row in rows]))
-    et_present = [row["ET"]["dice"] for row in rows if row["ET"]["target_voxels"] > 0]
-    et_absent = [row["ET"]["prediction_voxels"] > 0 for row in rows if row["ET"]["target_voxels"] == 0]
-    summary["et_subgroups"] = {
-        "nonempty": {"n_patients": len(et_present), "dice_mean": float(np.mean(et_present)) if et_present else None},
-        "empty": {"n_patients": len(et_absent), "false_positive_patients": sum(et_absent),
-                  "false_positive_rate": sum(et_absent) / len(et_absent) if et_absent else None},
-    }
+    summary["et_subgroups"] = summarize_et([row["ET"] for row in rows])
     if benchmark:
         q25, q75 = np.percentile(timings, [25, 75])
         gpu = torch.cuda.get_device_properties(inferer.sw_device)
@@ -216,7 +215,7 @@ def check_resume_config(recorded, config):
         raise ValueError("The recorded configuration differs from this run")
 
 
-def train(args, config, train_volumes, val_volumes, run_dir):
+def train(args, config, train_volumes, val_volumes, run_dir, model_factory=build_segmamba_model):
     early_stopping = EarlyStopping(**config["early_stopping"])
     first_epoch, best_dice = 1, float("-inf")
     latest = run_dir / "latest.pth"
@@ -247,7 +246,7 @@ def train(args, config, train_volumes, val_volumes, run_dir):
     torch.cuda.set_per_process_memory_fraction(min(1.0, config["allocator_gib"] * 1024 ** 3 / gpu.total_memory), device)
     torch.manual_seed(config["seed"])
 
-    model = SegMamba(in_chans=4, out_chans=4).to(device)
+    model = model_factory(config).to(device)
     optimizer = torch.optim.SGD(model.parameters(), lr=config["learning_rate"], weight_decay=config["weight_decay"],
                                 momentum=0.99, nesterov=True)
     steps_per_epoch = config["steps_per_epoch"]
@@ -355,7 +354,7 @@ def early_stopping_settings(args, run_dir):
 def start_background(run_dir, lock):
     log_path = run_dir / "train.log"
     fd = lock.fileno()
-    command = [sys.executable, "-u", str(PROJECT / "train_brats2020.py")]
+    command = [sys.executable, "-u", str(Path(sys.argv[0]).resolve())]
     command.extend(arg for arg in sys.argv[1:] if arg != "--background")
     command.extend(("--background-lock-fd", str(fd)))
     # The child inherits the same flock, preventing concurrent starts before it initializes.
@@ -367,25 +366,32 @@ def start_background(run_dir, lock):
     print(f"Started background training PID {process.pid}\nLog: {log_path}\nPID file: {run_dir / 'train.pid'}", flush=True)
 
 
-def run_training(args, config, data_root, cache_dir, manifest, run_dir):
+def run_training(args, config, data_root, cache_dir, manifest, run_dir, model_factory=build_segmamba_model):
     print(f"BraTS 2020 cache: {cache_dir}", flush=True)
     train_ids = manifest["splits"]["train"]
     val_ids = manifest["splits"]["val"][:1] if args.smoke else manifest["splits"]["val"]
     metadata = {case_id: check_cache(cache_dir, manifest["cases"][case_id], data_root) for case_id in train_ids + val_ids}
     train_volumes = CachedVolumes(cache_dir, train_ids, metadata)
     val_volumes = CachedVolumes(cache_dir, val_ids, metadata)
-    train(args, config, train_volumes, val_volumes, run_dir)
+    train(args, config, train_volumes, val_volumes, run_dir, model_factory)
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
+def main(
+    argv=None, *, model_factory=build_segmamba_model, model_name=None, results_dir=PROJECT / "results/brats2020",
+    max_cpu_threads=None, max_workers=None,
+):
+    description = f"Train {model_name} on the fixed BraTS 2020 split." if model_name else __doc__
+    parser = argparse.ArgumentParser(description=description, allow_abbrev=False)
     parser.add_argument("--data-root", type=Path, default=DEFAULT_DATA_ROOT)
     parser.add_argument("--manifest", type=Path, help="Defaults to split_seed42.json under the data root")
     parser.add_argument("--cache-dir", type=Path, default=DEFAULT_CACHE_DIR)
     parser.add_argument("--run-dir", type=Path)
-    parser.add_argument("--workers", type=int, default=4)
-    parser.add_argument("--cpu-threads", type=int, default=DEFAULT_CPU_THREADS,
-                        help="CPU math threads in the training and validation process (default: 4)")
+    parser.add_argument("--workers", type=int, default=4 if max_workers is None else max_workers,
+                        choices=None if max_workers is None else range(max_workers + 1))
+    parser.add_argument("--cpu-threads", type=int,
+                        default=DEFAULT_CPU_THREADS if max_cpu_threads is None else max_cpu_threads,
+                        choices=None if max_cpu_threads is None else range(1, max_cpu_threads + 1),
+                        help="CPU math threads in the training and validation process (default: %(default)s)")
     parser.add_argument("--resume", action="store_true")
     parser.add_argument("--stop-after-epoch", type=int, help="Pause at an epoch boundary without changing the LR schedule")
     parser.add_argument("--smoke", action="store_true", help="Use two short epochs and one entire validation patient")
@@ -396,7 +402,7 @@ def main():
                         help="Run the full epoch budget for a new run")
     parser.add_argument("--patience", type=int, help="Validation checks without sufficient improvement, default 5")
     parser.add_argument("--min-delta", type=float, help="Minimum meaningful Mean Dice increase, default 0.0001")
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
 
     data_root, cache_dir = args.data_root.resolve(), args.cache_dir.resolve()
     manifest_path = (args.manifest or data_root / "split_seed42.json").resolve()
@@ -408,6 +414,8 @@ def main():
         "allocator_gib": 18, "learning_rate": 0.01, "weight_decay": 3e-5, "foreground_probability": 0.33,
         "seed": 42, "smoke": args.smoke, "save_val_predictions": args.save_val_predictions,
     }
+    if model_name is not None:
+        config["model_name"] = model_name
     if args.workers < 0:
         parser.error("--workers must be nonnegative")
     if args.cpu_threads < 1:
@@ -415,8 +423,8 @@ def main():
     if args.stop_after_epoch is not None and not 1 <= args.stop_after_epoch <= config["epochs"]:
         parser.error(f"--stop-after-epoch must be between 1 and {config['epochs']}")
 
-    run_name = "smoke" if args.smoke else "segmamba-baseline"
-    run_dir = (args.run_dir or PROJECT / "results/brats2020" / run_name).resolve()
+    run_name = "smoke" if args.smoke else (model_name or "segmamba-baseline")
+    run_dir = (args.run_dir or results_dir / run_name).resolve()
     run_dir.mkdir(parents=True, exist_ok=True)
     lock_path = run_dir / ".lock"
     fd = args.background_lock_fd
@@ -449,7 +457,7 @@ def main():
         try:
             with configure_cpu_threads(args.cpu_threads):
                 print(f"CPU math threads: {args.cpu_threads} | data workers: {args.workers}", flush=True)
-                run_training(args, config, data_root, cache_dir, manifest, run_dir)
+                run_training(args, config, data_root, cache_dir, manifest, run_dir, model_factory)
         finally:
             if fd is not None:
                 pid_path.unlink(missing_ok=True)

@@ -5,6 +5,7 @@ import fcntl
 import hashlib
 import json
 import sys
+from functools import partial
 from pathlib import Path
 
 
@@ -28,6 +29,7 @@ def training_efficiency(run_dir, planned_epochs):
     last = histories[-1] if histories else {}
     epochs = last.get("epoch", 0)
     contiguous = [row["epoch"] for row in histories] == list(range(1, epochs + 1))
+    best = max((row for row in histories if "val_mean_dice" in row), key=lambda row: row["val_mean_dice"], default={})
 
     def measured_sum(field):
         if not histories or not contiguous or any(field not in row for row in histories):
@@ -39,6 +41,9 @@ def training_efficiency(run_dir, planned_epochs):
         "epochs_completed": epochs,
         "epochs_planned": planned_epochs,
         "finished": contiguous and (epochs == planned_epochs or last.get("early_stopping", {}).get("stopped", False)),
+        "optimizer_updates": measured_sum("optimizer_updates"),
+        "best_validation_epoch": best.get("epoch"),
+        "best_validation_mean_dice": best.get("val_mean_dice"),
         "train_phase_seconds": measured_sum("seconds"),
         "validation_seconds": measured_sum("validation_seconds"),
         "epoch_wall_seconds": wall,
@@ -47,7 +52,7 @@ def training_efficiency(run_dir, planned_epochs):
     }
 
 
-def evaluate(args):
+def evaluate(args, *, model_factory=None, model_name=None):
     if args.split == "test" and (not args.confirm_test or args.limit is not None):
         raise ValueError("Final test evaluation requires --confirm-test and all 55 patients (omit --limit)")
     if args.limit is not None and not 1 <= args.limit <= 55:
@@ -57,7 +62,9 @@ def evaluate(args):
 
     import torch
 
-    from train_brats2020 import CachedVolumes, SegMamba, checkpoint_cache_dir, configure_cpu_threads, make_inferer, validate
+    from train_brats2020 import (
+        CachedVolumes, build_segmamba_model, checkpoint_cache_dir, configure_cpu_threads, make_inferer, validate,
+    )
 
     run_dir = args.run_dir.resolve(strict=True)
     output = (args.output_dir or run_dir / "evaluation" / args.split).resolve()
@@ -71,9 +78,15 @@ def evaluate(args):
             raise FileExistsError(f"Evaluation output already exists: {output}")
         checkpoint = torch.load(checkpoint_path, map_location="cpu", weights_only=True)
         config = checkpoint["config"].copy()
+        if config.get("model_name") != model_name:
+            raise ValueError(f"Expected a checkpoint for {model_name or 'SegMamba'}")
         training = training_efficiency(run_dir, config["epochs"])
-        if args.split == "test" and (config["smoke"] or not training["finished"]):
-            raise ValueError("Final testing requires a completed formal run, including a run that ended by early stopping")
+        if args.split == "test":
+            if config["smoke"] or not training["finished"]:
+                raise ValueError("Final testing requires a completed formal run, including a run that ended by early stopping")
+            if (checkpoint["epoch"] != training["best_validation_epoch"]
+                    or checkpoint.get("best_dice") != training["best_validation_mean_dice"]):
+                raise ValueError("best.pth does not match the highest validation Mean Dice in the training history")
 
         data_root = Path(config["data_root"])
         cache_dir = checkpoint_cache_dir(config["cache_dir"])
@@ -90,7 +103,7 @@ def evaluate(args):
             raise RuntimeError("SegMamba CUDA is unavailable in this process")
         gpu = torch.cuda.get_device_properties(device)
         torch.cuda.set_per_process_memory_fraction(min(1.0, config["allocator_gib"] * 2**30 / gpu.total_memory), device)
-        model = SegMamba(in_chans=4, out_chans=4)
+        model = (model_factory or build_segmamba_model)(config)
         model.load_state_dict(checkpoint["model"])
         report = {
             "split": args.split, "partial_evaluation": len(case_ids) < len(manifest["splits"][args.split]),
@@ -107,7 +120,7 @@ def evaluate(args):
           f"Mean HD95 {summary['mean_hd95_mm']:.2f} mm | {output / 'summary.json'}")
 
 
-def main():
+def main(argv=None, *, model_factory=None, model_name=None, max_cpu_threads=None):
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
     evaluation = commands.add_parser("evaluate", help="Score and benchmark best.pth on the fixed cohort")
@@ -116,16 +129,18 @@ def main():
     evaluation.add_argument("--split", choices=("val", "test"), default="val")
     evaluation.add_argument("--confirm-test", action="store_true")
     evaluation.add_argument("--limit", type=int, help="Evaluate only the first N validation patients for checks")
-    evaluation.add_argument("--cpu-threads", type=int, default=4, help="CPU math threads (default: 4)")
+    evaluation.add_argument("--cpu-threads", type=int, default=4 if max_cpu_threads is None else max_cpu_threads,
+                            choices=None if max_cpu_threads is None else range(1, max_cpu_threads + 1),
+                            help="CPU math threads (default: %(default)s)")
     evaluation.add_argument("--save-predictions", action="store_true")
     evaluation.add_argument("--output-dir", type=Path)
-    evaluation.set_defaults(action=evaluate)
+    evaluation.set_defaults(action=partial(evaluate, model_factory=model_factory, model_name=model_name))
 
     comparison = commands.add_parser("compare", help="Compare two standalone evaluation directories by patient ID")
     add_arguments(comparison)
     comparison.set_defaults(action=compare)
 
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     try:
         args.action(args)
     except (OSError, ValueError, RuntimeError, KeyError) as error:
