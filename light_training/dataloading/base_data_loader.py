@@ -8,13 +8,15 @@ class DataLoaderMultiProcess:
                  batch_size=2,
                  oversample_foreground_percent=0.33,
                  probabilistic_oversampling=False,
-                 print_time=False):
+                 print_time=False,
+                 case_probabilities=None):
         pass
         self.dataset = dataset
         self.patch_size = patch_size
         # self.annotated_classes_key = annotated_classes_key ## (1, 2, 3 ..)
         self.batch_size = batch_size
         self.keys = [i for i in range(len(dataset))]
+        self.case_probabilities = case_probabilities
         self.thread_id = 0
         self.oversample_foreground_percent = oversample_foreground_percent
         self.need_to_pad = (np.array([0, 0, 0])).astype(int)
@@ -38,7 +40,7 @@ class DataLoaderMultiProcess:
     
     def generate_train_batch(self):
         
-        selected_keys = np.random.choice(self.keys, self.batch_size, True, None)
+        selected_keys = np.random.choice(self.keys, self.batch_size, replace=True, p=self.case_probabilities)
         if self.data_shape is None:
             self.data_shape, self.seg_shape = self.determine_shapes()
 

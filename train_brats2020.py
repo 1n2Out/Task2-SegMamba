@@ -71,12 +71,28 @@ class TrainingBatches(Dataset):
     def __init__(self, volumes, config):
         self.seed = config["seed"]
         self.total_steps = config["epochs"] * config["steps_per_epoch"]
+        self.et_absent = None
+        case_probabilities = None
+        probability = config.get("et_absent_probability")
+        if probability is not None:
+            self.et_absent = np.array([
+                volumes.metadata[case_id]["label_voxel_counts"].get("4", 0) == 0
+                for case_id in volumes.case_ids
+            ])
+            case_probabilities = np.zeros(len(volumes), dtype=float)
+            for group, mass in ((self.et_absent, probability), (~self.et_absent, 1 - probability)):
+                count = np.count_nonzero(group)
+                if count:
+                    case_probabilities[group] = mass / count
+                elif mass:
+                    raise ValueError("Cannot assign sampling probability to an empty ET case group")
         self.sampler = DataLoaderMultiProcess(
             volumes,
             patch_size=config["patch_size"],
             batch_size=config["batch_size"],
             oversample_foreground_percent=config["foreground_probability"],
             probabilistic_oversampling=True,
+            case_probabilities=case_probabilities,
         )
         self.augment = get_train_transforms(config["patch_size"], mirror_axes=(0, 1, 2))
 
@@ -89,9 +105,12 @@ class TrainingBatches(Dataset):
         seed = (self.seed + step) % (2 ** 32)
         random.seed(seed)
         np.random.seed(seed)
-        batch = self.augment(**next(self.sampler))
+        sampled = next(self.sampler)
+        batch = self.augment(**sampled)
         target = batch["seg"][:, 0].to(torch.uint8)
         target[target == 4] = 3
+        if self.et_absent is not None:
+            return batch["data"], target, int(self.et_absent[sampled["keys"]].sum())
         return batch["data"], target
 
 
@@ -280,8 +299,12 @@ def train(args, config, train_volumes, val_volumes, run_dir, model_factory=build
         model.train()
         started = time.perf_counter()
         loss_sum, updates = 0.0, 0
+        et_absent_draws = 0
         for step in range(1, steps_per_epoch + 1):
-            image, target = next(batch_iterator)
+            batch = next(batch_iterator)
+            image, target = batch[:2]
+            if batches.et_absent is not None:
+                et_absent_draws += batch[2]
             image = image.to(device, non_blocking=True)
             target = target.to(device, dtype=torch.long, non_blocking=True)
             optimizer.zero_grad(set_to_none=True)
@@ -307,6 +330,9 @@ def train(args, config, train_volumes, val_volumes, run_dir, model_factory=build
         epoch_data = {"epoch": epoch, "train_loss": loss_sum / steps_per_epoch, "optimizer_updates": updates,
                       "seconds": time.perf_counter() - started, "lr": optimizer.param_groups[0]["lr"],
                       "validation_seconds": 0.0}
+        if batches.et_absent is not None:
+            epoch_data["case_draws"] = {"et_absent": et_absent_draws,
+                                        "et_present": steps_per_epoch * config["batch_size"] - et_absent_draws}
         improved = False
         if epoch == 1 or epoch % config["val_interval"] == 0:
             epoch_dir = run_dir / "validation" / f"epoch_{epoch:03d}"
@@ -338,11 +364,9 @@ def train(args, config, train_volumes, val_volumes, run_dir, model_factory=build
     print(f"Peak PyTorch reserved memory: {torch.cuda.max_memory_reserved(device) / 1024 ** 3:.2f} GiB", flush=True)
 
 
-def early_stopping_settings(args, run_dir):
+def early_stopping_settings(args, recorded):
     settings = EARLY_STOPPING_DEFAULTS.copy()
-    run_metadata = run_dir / "run.json"
-    if args.resume and run_metadata.exists():
-        recorded = json.loads(run_metadata.read_text(encoding="utf-8"))["config"]
+    if recorded is not None:
         settings.update(recorded.get("early_stopping", {"enabled": False}))
     for name, value in (("enabled", args.early_stopping), ("patience", args.patience), ("min_delta", args.min_delta)):
         if value is not None:
@@ -386,6 +410,8 @@ def main(
     parser.add_argument("--manifest", type=Path, help="Defaults to split_seed42.json under the data root")
     parser.add_argument("--cache-dir", type=Path, default=DEFAULT_CACHE_DIR)
     parser.add_argument("--run-dir", type=Path)
+    parser.add_argument("--et-absent-probability", type=float, metavar="P",
+                        help="Probability of drawing a training patient with no annotated ET (default: uniform patients)")
     parser.add_argument("--workers", type=int, default=4 if max_workers is None else max_workers,
                         choices=None if max_workers is None else range(max_workers + 1))
     parser.add_argument("--cpu-threads", type=int,
@@ -403,6 +429,8 @@ def main(
     parser.add_argument("--patience", type=int, help="Validation checks without sufficient improvement, default 5")
     parser.add_argument("--min-delta", type=float, help="Minimum meaningful Mean Dice increase, default 0.0001")
     args = parser.parse_args(argv)
+    if args.et_absent_probability is not None and not 0 <= args.et_absent_probability <= 1:
+        parser.error("--et-absent-probability must be between 0 and 1")
 
     data_root, cache_dir = args.data_root.resolve(), args.cache_dir.resolve()
     manifest_path = (args.manifest or data_root / "split_seed42.json").resolve()
@@ -424,6 +452,8 @@ def main(
         parser.error(f"--stop-after-epoch must be between 1 and {config['epochs']}")
 
     run_name = "smoke" if args.smoke else (model_name or "segmamba-baseline")
+    if args.et_absent_probability is not None:
+        run_name += f"-et-absent-{args.et_absent_probability}"
     run_dir = (args.run_dir or results_dir / run_name).resolve()
     run_dir.mkdir(parents=True, exist_ok=True)
     lock_path = run_dir / ".lock"
@@ -443,7 +473,17 @@ def main(
         if not args.resume and has_run:
             parser.error(f"Run already exists at {run_dir}; use --resume or a new --run-dir")
         try:
-            config["early_stopping"] = early_stopping_settings(args, run_dir)
+            run_metadata = run_dir / "run.json"
+            recorded = (json.loads(run_metadata.read_text(encoding="utf-8"))["config"]
+                        if args.resume and run_metadata.exists() else None)
+            probability = args.et_absent_probability
+            if recorded is not None:
+                if probability is not None and probability != recorded.get("et_absent_probability"):
+                    parser.error("ET case sampling probability differs from the recorded run")
+                probability = recorded.get("et_absent_probability")
+            if probability is not None:
+                config["et_absent_probability"] = probability
+            config["early_stopping"] = early_stopping_settings(args, recorded)
         except ValueError as error:
             parser.error(str(error))
         if args.background:
