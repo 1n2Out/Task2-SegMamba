@@ -1,5 +1,9 @@
 # SegMamba
 
+## 科研文档入口
+
+本仓库的研究进展、实验状态、问题追踪和历史归档统一从 [`科研文档/README.md`](科研文档/README.md) 进入。先阅读 [`当前科研状态.md`](科研文档/当前科研状态.md)，再按需查看实验索引、问题索引和具体实验记录。
+
 **Recent news: If you are interested in the research about vision language models, please refers to the latest work: https://github.com/MrGiovanni/RadGPT (ICCV2025)**
 
 **Now we have open-sourced the pre-processing, training, inference, and metrics computation codes.**
