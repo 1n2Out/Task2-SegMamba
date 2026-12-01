@@ -1,4 +1,4 @@
-"""Train the original SegMamba on the workspace's fixed BraTS 2020 split."""
+"""Train SegMamba on the workspace's fixed BraTS 2020 split."""
 
 import argparse
 import csv
@@ -29,15 +29,45 @@ PROJECT = Path(__file__).resolve().parent
 LEGACY_CACHE_DIR = PROJECT.parent / "Seg/VM-UNet-main/data/brats2020/cache"
 EARLY_STOPPING_DEFAULTS = {"enabled": True, "patience": 5, "min_delta": 1e-4}
 DEFAULT_CPU_THREADS = 4
+MODULE_DEFAULTS = {"shallow_modality_fusion": False, "region_dice": False}
 sys.path.insert(0, str(PROJECT.parent / "common"))
 from brats2020.data import DEFAULT_CACHE_DIR, DEFAULT_DATA_ROOT, check_cache, load_manifest, open_case, save_prediction, write_json
 from brats2020.metrics import METRICS, REGIONS, evaluate_regions, summarize, summarize_et
 
 
-def build_segmamba_model(_config):
+def normalize_modules(modules):
+    if not isinstance(modules, dict):
+        raise ValueError("SegMamba modules must be a JSON object")
+    for name, enabled in modules.items():
+        if name not in MODULE_DEFAULTS:
+            raise ValueError(f"Unknown SegMamba module: {name}")
+        if not isinstance(enabled, bool):
+            raise ValueError(f"SegMamba module {name} must be true or false")
+    return {**MODULE_DEFAULTS, **modules}
+
+
+def build_segmamba_model(config):
     from model_segmamba.segmamba import SegMamba
 
-    return SegMamba(in_chans=4, out_chans=4)
+    modules = normalize_modules(config.get("modules", {}))
+    return SegMamba(in_chans=4, out_chans=4, shallow_modality_fusion=modules["shallow_modality_fusion"])
+
+
+def region_dice_loss(logits, target):
+    """Average soft Dice loss over present WT, TC and ET regions within each patch."""
+    # TrainingBatches remaps raw ET label 4 to softmax channel 3.
+    probs = logits.softmax(dim=1, dtype=torch.float32)
+    core = probs[:, 1] + probs[:, 3]
+    region_probs = torch.stack((core + probs[:, 2], core, probs[:, 3]), dim=1)
+    region_masks = torch.stack((target != 0, (target == 1) | (target == 3), target == 3), dim=1)
+    spatial_axes = tuple(range(2, region_probs.ndim))
+    target_mass = region_masks.sum(dim=spatial_axes, dtype=torch.float32)
+    intersection = (region_probs * region_masks).sum(dim=spatial_axes)
+    total_mass = region_probs.sum(dim=spatial_axes) + target_mass
+    dice = (2 * intersection + 1e-5) / (total_mass + 1e-5)
+    present = target_mass > 0
+    patch_loss = ((1 - dice) * present).sum(dim=1) / present.sum(dim=1).clamp_min(1)
+    return patch_loss.mean()
 
 
 class CachedVolumes:
@@ -230,6 +260,8 @@ def check_resume_config(recorded, config):
     # A run created before early stopping keeps the original fixed-epoch policy.
     recorded = {"early_stopping": {**EARLY_STOPPING_DEFAULTS, "enabled": False}, **recorded}
     recorded["cache_dir"] = str(checkpoint_cache_dir(recorded["cache_dir"]))
+    if "modules" in config:
+        recorded["modules"] = normalize_modules(recorded.get("modules", {}))
     if recorded != config:
         raise ValueError("The recorded configuration differs from this run")
 
@@ -295,6 +327,7 @@ def train(args, config, train_volumes, val_volumes, run_dir, model_factory=build
     inferer = make_inferer(config, device)
     print(f"{gpu.name} | train={len(train_volumes)} val={len(val_volumes)} | epochs {first_epoch}–{last_epoch}/{config['epochs']}", flush=True)
     batch_iterator = iter(loader)
+    use_region_dice = config.get("modules", {}).get("region_dice", False)
     for epoch in range(first_epoch, last_epoch + 1):
         model.train()
         started = time.perf_counter()
@@ -309,7 +342,10 @@ def train(args, config, train_volumes, val_volumes, run_dir, model_factory=build
             target = target.to(device, dtype=torch.long, non_blocking=True)
             optimizer.zero_grad(set_to_none=True)
             with torch.autocast("cuda", dtype=torch.float16):
-                loss = F.cross_entropy(model(image), target)
+                logits = model(image)
+                loss = F.cross_entropy(logits, target)
+                if use_region_dice:
+                    loss = loss + region_dice_loss(logits, target)
             value = float(loss.detach())
             if not np.isfinite(value):
                 raise RuntimeError(f"Nonfinite loss at epoch {epoch}, step {step}")
@@ -375,12 +411,14 @@ def early_stopping_settings(args, recorded):
     return settings
 
 
-def start_background(run_dir, lock):
+def start_background(run_dir, lock, modules):
     log_path = run_dir / "train.log"
     fd = lock.fileno()
     command = [sys.executable, "-u", str(Path(sys.argv[0]).resolve())]
     command.extend(arg for arg in sys.argv[1:] if arg != "--background")
     command.extend(("--background-lock-fd", str(fd)))
+    if modules is not None:
+        command.extend(("--background-modules", json.dumps(modules)))
     # The child inherits the same flock, preventing concurrent starts before it initializes.
     with log_path.open("ab") as stream:
         process = subprocess.Popen(
@@ -410,6 +448,9 @@ def main(
     parser.add_argument("--manifest", type=Path, help="Defaults to split_seed42.json under the data root")
     parser.add_argument("--cache-dir", type=Path, default=DEFAULT_CACHE_DIR)
     parser.add_argument("--run-dir", type=Path)
+    if model_name is None:
+        parser.add_argument("--config", type=Path, help="JSON file with SegMamba module switches")
+        parser.add_argument("--background-modules", help=argparse.SUPPRESS)
     parser.add_argument("--et-absent-probability", type=float, metavar="P",
                         help="Probability of drawing a training patient with no annotated ET (default: uniform patients)")
     parser.add_argument("--workers", type=int, default=4 if max_workers is None else max_workers,
@@ -432,6 +473,21 @@ def main(
     if args.et_absent_probability is not None and not 0 <= args.et_absent_probability <= 1:
         parser.error("--et-absent-probability must be between 0 and 1")
 
+    requested_modules = None
+    if model_name is None:
+        try:
+            if args.background_modules is not None:
+                if args.background_lock_fd is None:
+                    parser.error("Only a background worker can use --background-modules")
+                requested_modules = normalize_modules(json.loads(args.background_modules))
+            elif args.config is not None:
+                experiment = json.loads(args.config.read_text(encoding="utf-8"))
+                if not isinstance(experiment, dict) or experiment.keys() != {"modules"}:
+                    raise ValueError("The SegMamba config must contain a single 'modules' object")
+                requested_modules = normalize_modules(experiment["modules"])
+        except (OSError, ValueError) as error:
+            parser.error(str(error))
+
     data_root, cache_dir = args.data_root.resolve(), args.cache_dir.resolve()
     manifest_path = (args.manifest or data_root / "split_seed42.json").resolve()
     manifest = load_manifest(manifest_path)
@@ -452,6 +508,10 @@ def main(
         parser.error(f"--stop-after-epoch must be between 1 and {config['epochs']}")
 
     run_name = "smoke" if args.smoke else (model_name or "segmamba-baseline")
+    enabled_modules = [name.replace("_", "-") for name, enabled in (requested_modules or {}).items() if enabled]
+    if enabled_modules:
+        prefix = "smoke" if args.smoke else "segmamba"
+        run_name = "-".join([prefix, *enabled_modules])
     if args.et_absent_probability is not None:
         run_name += f"-et-absent-{args.et_absent_probability}"
     run_dir = (args.run_dir or results_dir / run_name).resolve()
@@ -476,6 +536,15 @@ def main(
             run_metadata = run_dir / "run.json"
             recorded = (json.loads(run_metadata.read_text(encoding="utf-8"))["config"]
                         if args.resume and run_metadata.exists() else None)
+            if model_name is None:
+                if args.resume and recorded is None:
+                    recorded = torch.load(run_dir / "latest.pth", map_location="cpu", weights_only=True)["config"]
+                if recorded is None:
+                    config["modules"] = requested_modules or MODULE_DEFAULTS.copy()
+                else:
+                    config["modules"] = normalize_modules(recorded.get("modules", {}))
+                    if requested_modules is not None and requested_modules != config["modules"]:
+                        parser.error("SegMamba module switches differ from the recorded run")
             probability = args.et_absent_probability
             if recorded is not None:
                 if probability is not None and probability != recorded.get("et_absent_probability"):
@@ -487,7 +556,7 @@ def main(
         except ValueError as error:
             parser.error(str(error))
         if args.background:
-            start_background(run_dir, lock)
+            start_background(run_dir, lock, config.get("modules"))
             return
 
         pid_path = run_dir / "train.pid"

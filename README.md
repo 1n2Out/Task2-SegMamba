@@ -76,6 +76,16 @@ python -u train_brats2020.py
 
 训练和验证的主进程默认使用 4 个 CPU 计算线程，数据加载默认使用 4 个单线程 worker。可用 `--cpu-threads` 和 `--workers` 调整资源占用；续跑时可调整这两项。
 
+### 模块开关与消融
+
+在 [`configs/brats2020.json`](configs/brats2020.json) 的 `modules` 中设置实验开关。所有开关关闭时运行原始 SegMamba，默认使用 `results/brats2020/segmamba-baseline`。`shallow_modality_fusion` 控制最后一级跳跃连接的浅层模态融合，`region_dice` 控制训练时的 WT、TC、ET 区域 Dice 监督。两项可独立或同时开启，默认目录名包含启用的选项。当前配置只开启 `region_dice`，输出到 `results/brats2020/segmamba-region-dice`。
+
+```bash
+python -u train_brats2020.py --config configs/brats2020.json
+```
+
+实际开关会保存到 `run.json` 和 checkpoint。续跑时指定原运行目录和 `--resume` 即可恢复开关。如果同时提供配置文件，开关必须与原运行一致。评估根据 `best.pth` 中的配置重建模型。旧基线权重按全部关闭加载。
+
 ### 后台训练与早停
 
 ```bash

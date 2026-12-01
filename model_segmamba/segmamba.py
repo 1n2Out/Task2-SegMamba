@@ -192,6 +192,23 @@ class MambaEncoder(nn.Module):
         x = self.forward_features(x)
         return x
 
+class ShallowModalityFusion(nn.Module):
+    """Fuse four MRI modalities at the resolution of the input patch."""
+
+    def __init__(self, out_channels):
+        super().__init__()
+        self.modality_features = nn.Conv3d(4, 16, kernel_size=3, padding=1, groups=4)
+        self.modality_weights = nn.Conv3d(16, 4, kernel_size=1)
+        self.projection = nn.Conv3d(16, out_channels, kernel_size=1, bias=False)
+        nn.init.zeros_(self.projection.weight)
+
+    def forward(self, image):
+        features = F.leaky_relu(self.modality_features(image))
+        weights = self.modality_weights(features).softmax(dim=1)
+        weighted = features.unflatten(1, (4, 4)) * weights.unsqueeze(2)
+        return self.projection(weighted.flatten(1, 2))
+
+
 class SegMamba(nn.Module):
     def __init__(
         self,
@@ -206,6 +223,7 @@ class SegMamba(nn.Module):
         conv_block: bool = True,
         res_block: bool = True,
         spatial_dims=3,
+        shallow_modality_fusion=False,
     ) -> None:
         super().__init__()
 
@@ -317,6 +335,9 @@ class SegMamba(nn.Module):
             res_block=res_block,
         )
         self.out = UnetOutBlock(spatial_dims=spatial_dims, in_channels=48, out_channels=self.out_chans)
+        if shallow_modality_fusion and (in_chans != 4 or spatial_dims != 3):
+            raise ValueError("Shallow modality fusion requires four 3D MRI channels")
+        self.shallow_modality_fusion = ShallowModalityFusion(self.feat_size[0]) if shallow_modality_fusion else None
 
     def proj_feat(self, x):
         new_view = [x.size(0)] + self.proj_view_shape
@@ -337,6 +358,8 @@ class SegMamba(nn.Module):
         dec3 = self.decoder5(enc_hidden, enc4)
         dec2 = self.decoder4(dec3, enc3)
         dec1 = self.decoder3(dec2, enc2)
+        if self.shallow_modality_fusion is not None:
+            enc1 = enc1 + self.shallow_modality_fusion(x_in)
         dec0 = self.decoder2(dec1, enc1)
         out = self.decoder1(dec0)
                 

@@ -1,0 +1,6 @@
+{
+  "modules": {
+    "shallow_modality_fusion": false,
+    "region_dice": true
+  }
+}
