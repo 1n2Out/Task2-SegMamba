@@ -4,6 +4,7 @@ import argparse
 import csv
 import fcntl
 import json
+import math
 import os
 import random
 import subprocess
@@ -20,6 +21,7 @@ from torch.utils.data import DataLoader, Dataset
 from light_training.augment.train_augment import get_train_transforms
 from light_training.dataloading.base_data_loader import DataLoaderMultiProcess
 from light_training.early_stopping import EarlyStopping
+from light_training.loss.absent_region import absent_region_loss
 from light_training.preprocessing.preprocessors.default_preprocessor import DefaultPreprocessor
 from light_training.utils.lr_scheduler import PolyLRScheduler
 from monai.inferers import SlidingWindowInferer
@@ -44,6 +46,25 @@ def normalize_modules(modules):
         if not isinstance(enabled, bool):
             raise ValueError(f"SegMamba module {name} must be true or false")
     return {**MODULE_DEFAULTS, **modules}
+
+
+def normalize_experiment(experiment):
+    if not isinstance(experiment, dict) or "modules" not in experiment or experiment.keys() - {"modules", "loss"}:
+        raise ValueError("The SegMamba config must contain modules and an optional loss object")
+    settings = {"modules": normalize_modules(experiment["modules"])}
+    if "loss" in experiment:
+        loss = experiment["loss"]
+        if not isinstance(loss, dict) or loss.keys() != {"absent_region"}:
+            raise ValueError("The loss object must contain absent_region")
+        region = loss["absent_region"]
+        if not isinstance(region, dict) or region.keys() != {"labels", "channels", "weight", "topk_fraction"}:
+            raise ValueError("absent_region requires labels, channels, weight and topk_fraction")
+        if not region["labels"] or not region["channels"]:
+            raise ValueError("absent_region labels and channels must be nonempty")
+        if not math.isfinite(region["weight"]) or region["weight"] <= 0 or not 0 < region["topk_fraction"] <= 1:
+            raise ValueError("absent_region requires weight > 0 and 0 < topk_fraction <= 1")
+        settings["loss"] = loss
+    return settings
 
 
 def build_segmamba_model(config):
@@ -116,6 +137,14 @@ class TrainingBatches(Dataset):
                     case_probabilities[group] = mass / count
                 elif mass:
                     raise ValueError("Cannot assign sampling probability to an empty ET case group")
+        self.region_absent = None
+        absent_region = config.get("loss", {}).get("absent_region")
+        if absent_region is not None:
+            self.region_absent = np.array([
+                all(volumes.metadata[case_id]["label_voxel_counts"].get(str(label), 0) == 0
+                    for label in absent_region["labels"])
+                for case_id in volumes.case_ids
+            ])
         self.sampler = DataLoaderMultiProcess(
             volumes,
             patch_size=config["patch_size"],
@@ -139,9 +168,12 @@ class TrainingBatches(Dataset):
         batch = self.augment(**sampled)
         target = batch["seg"][:, 0].to(torch.uint8)
         target[target == 4] = 3
+        result = (batch["data"], target)
         if self.et_absent is not None:
-            return batch["data"], target, int(self.et_absent[sampled["keys"]].sum())
-        return batch["data"], target
+            result += (int(self.et_absent[sampled["keys"]].sum()),)
+        if self.region_absent is not None:
+            result += (self.region_absent[sampled["keys"]],)
+        return result
 
 
 def make_inferer(config, device):
@@ -328,6 +360,7 @@ def train(args, config, train_volumes, val_volumes, run_dir, model_factory=build
     print(f"{gpu.name} | train={len(train_volumes)} val={len(val_volumes)} | epochs {first_epoch}–{last_epoch}/{config['epochs']}", flush=True)
     batch_iterator = iter(loader)
     use_region_dice = config.get("modules", {}).get("region_dice", False)
+    absent_config = config.get("loss", {}).get("absent_region")
     for epoch in range(first_epoch, last_epoch + 1):
         model.train()
         started = time.perf_counter()
@@ -346,6 +379,9 @@ def train(args, config, train_volumes, val_volumes, run_dir, model_factory=build
                 loss = F.cross_entropy(logits, target)
                 if use_region_dice:
                     loss = loss + region_dice_loss(logits, target)
+                if absent_config is not None:
+                    loss = loss + absent_config["weight"] * absent_region_loss(
+                        logits, batch[-1], absent_config["channels"], absent_config["topk_fraction"])
             value = float(loss.detach())
             if not np.isfinite(value):
                 raise RuntimeError(f"Nonfinite loss at epoch {epoch}, step {step}")
@@ -411,14 +447,14 @@ def early_stopping_settings(args, recorded):
     return settings
 
 
-def start_background(run_dir, lock, modules):
+def start_background(run_dir, lock, experiment):
     log_path = run_dir / "train.log"
     fd = lock.fileno()
     command = [sys.executable, "-u", str(Path(sys.argv[0]).resolve())]
     command.extend(arg for arg in sys.argv[1:] if arg != "--background")
     command.extend(("--background-lock-fd", str(fd)))
-    if modules is not None:
-        command.extend(("--background-modules", json.dumps(modules)))
+    if experiment is not None:
+        command.extend(("--background-config", json.dumps(experiment)))
     # The child inherits the same flock, preventing concurrent starts before it initializes.
     with log_path.open("ab") as stream:
         process = subprocess.Popen(
@@ -449,8 +485,8 @@ def main(
     parser.add_argument("--cache-dir", type=Path, default=DEFAULT_CACHE_DIR)
     parser.add_argument("--run-dir", type=Path)
     if model_name is None:
-        parser.add_argument("--config", type=Path, help="JSON file with SegMamba module switches")
-        parser.add_argument("--background-modules", help=argparse.SUPPRESS)
+        parser.add_argument("--config", type=Path, help="JSON file with SegMamba experiment settings")
+        parser.add_argument("--background-config", help=argparse.SUPPRESS)
     parser.add_argument("--et-absent-probability", type=float, metavar="P",
                         help="Probability of drawing a training patient with no annotated ET (default: uniform patients)")
     parser.add_argument("--workers", type=int, default=4 if max_workers is None else max_workers,
@@ -473,19 +509,16 @@ def main(
     if args.et_absent_probability is not None and not 0 <= args.et_absent_probability <= 1:
         parser.error("--et-absent-probability must be between 0 and 1")
 
-    requested_modules = None
+    requested_experiment = None
     if model_name is None:
         try:
-            if args.background_modules is not None:
+            if args.background_config is not None:
                 if args.background_lock_fd is None:
-                    parser.error("Only a background worker can use --background-modules")
-                requested_modules = normalize_modules(json.loads(args.background_modules))
+                    parser.error("Only a background worker can use --background-config")
+                requested_experiment = normalize_experiment(json.loads(args.background_config))
             elif args.config is not None:
-                experiment = json.loads(args.config.read_text(encoding="utf-8"))
-                if not isinstance(experiment, dict) or experiment.keys() != {"modules"}:
-                    raise ValueError("The SegMamba config must contain a single 'modules' object")
-                requested_modules = normalize_modules(experiment["modules"])
-        except (OSError, ValueError) as error:
+                requested_experiment = normalize_experiment(json.loads(args.config.read_text(encoding="utf-8")))
+        except (OSError, TypeError, ValueError) as error:
             parser.error(str(error))
 
     data_root, cache_dir = args.data_root.resolve(), args.cache_dir.resolve()
@@ -508,7 +541,10 @@ def main(
         parser.error(f"--stop-after-epoch must be between 1 and {config['epochs']}")
 
     run_name = "smoke" if args.smoke else (model_name or "segmamba-baseline")
-    enabled_modules = [name.replace("_", "-") for name, enabled in (requested_modules or {}).items() if enabled]
+    requested_modules = (requested_experiment or {}).get("modules", {})
+    enabled_modules = [name.replace("_", "-") for name, enabled in requested_modules.items() if enabled]
+    if requested_experiment and "loss" in requested_experiment:
+        enabled_modules.append("absent-region")
     if enabled_modules:
         prefix = "smoke" if args.smoke else "segmamba"
         run_name = "-".join([prefix, *enabled_modules])
@@ -536,15 +572,19 @@ def main(
             run_metadata = run_dir / "run.json"
             recorded = (json.loads(run_metadata.read_text(encoding="utf-8"))["config"]
                         if args.resume and run_metadata.exists() else None)
+            experiment = None
             if model_name is None:
                 if args.resume and recorded is None:
                     recorded = torch.load(run_dir / "latest.pth", map_location="cpu", weights_only=True)["config"]
                 if recorded is None:
-                    config["modules"] = requested_modules or MODULE_DEFAULTS.copy()
+                    experiment = requested_experiment or {"modules": MODULE_DEFAULTS.copy()}
                 else:
-                    config["modules"] = normalize_modules(recorded.get("modules", {}))
-                    if requested_modules is not None and requested_modules != config["modules"]:
-                        parser.error("SegMamba module switches differ from the recorded run")
+                    experiment = {"modules": normalize_modules(recorded.get("modules", {}))}
+                    if "loss" in recorded:
+                        experiment["loss"] = recorded["loss"]
+                    if requested_experiment is not None and requested_experiment != experiment:
+                        parser.error("SegMamba experiment settings differ from the recorded run")
+                config.update(experiment)
             probability = args.et_absent_probability
             if recorded is not None:
                 if probability is not None and probability != recorded.get("et_absent_probability"):
@@ -556,7 +596,7 @@ def main(
         except ValueError as error:
             parser.error(str(error))
         if args.background:
-            start_background(run_dir, lock, config.get("modules"))
+            start_background(run_dir, lock, experiment)
             return
 
         pid_path = run_dir / "train.pid"
