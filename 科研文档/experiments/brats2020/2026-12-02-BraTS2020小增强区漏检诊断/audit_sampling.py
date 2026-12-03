@@ -10,7 +10,7 @@ from scipy import ndimage
 from scipy.spatial import cKDTree
 
 OUTPUT = Path(__file__).resolve().parent
-ROOT = OUTPUT.parents[2]
+ROOT = OUTPUT.parents[3]
 sys.path.insert(0, str(ROOT))
 from train_brats2020 import (CachedVolumes, DataLoaderMultiProcess, DEFAULT_CACHE_DIR,
                              DEFAULT_DATA_ROOT, DefaultPreprocessor, check_cache, load_manifest)

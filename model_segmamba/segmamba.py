@@ -16,6 +16,7 @@ from functools import partial
 
 from monai.networks.blocks.dynunet_block import UnetOutBlock
 from monai.networks.blocks.unetr_block import UnetrBasicBlock, UnetrUpBlock
+from monai.networks.layers import get_norm_layer
 from mamba_ssm import Mamba
 from model_segmamba.et_refinement import DEFAULT_MARGIN, DEFAULT_RADIUS, ETRefinement
 import torch.nn.functional as F 
@@ -210,6 +211,24 @@ class ShallowModalityFusion(nn.Module):
         return self.projection(weighted.flatten(1, 2))
 
 
+class LightweightDecoder2(nn.Module):
+    """Refine deep features before upsampling and add the full-resolution skip."""
+
+    def __init__(self, in_channels, out_channels, norm_name):
+        super().__init__()
+        hidden_channels = 24
+        self.projection = nn.Conv3d(in_channels, hidden_channels, kernel_size=1, bias=False)
+        self.refinement = nn.Conv3d(hidden_channels, hidden_channels, kernel_size=3, padding=1, bias=False)
+        self.norm = get_norm_layer(name=norm_name, spatial_dims=3, channels=hidden_channels)
+        self.activation = nn.LeakyReLU(inplace=True)
+        self.upsample = nn.ConvTranspose3d(hidden_channels, out_channels, kernel_size=2, stride=2, bias=False)
+
+    def forward(self, deep, skip):
+        deep = self.projection(deep)
+        deep = self.activation(self.norm(self.refinement(deep)))
+        return self.upsample(deep) + skip
+
+
 class SegMamba(nn.Module):
     def __init__(
         self,
@@ -229,6 +248,7 @@ class SegMamba(nn.Module):
         et_dense_refinement=False,
         radius=DEFAULT_RADIUS,
         margin=DEFAULT_MARGIN,
+        lightweight_decoder2=False,
     ) -> None:
         super().__init__()
 
@@ -321,15 +341,20 @@ class SegMamba(nn.Module):
             norm_name=norm_name,
             res_block=res_block,
         )
-        self.decoder2 = UnetrUpBlock(
-            spatial_dims=spatial_dims,
-            in_channels=self.feat_size[1],
-            out_channels=self.feat_size[0],
-            kernel_size=3,
-            upsample_kernel_size=2,
-            norm_name=norm_name,
-            res_block=res_block,
-        )
+        if lightweight_decoder2:
+            if spatial_dims != 3:
+                raise ValueError("Lightweight decoder2 requires 3D inputs")
+            self.decoder2 = LightweightDecoder2(self.feat_size[1], self.feat_size[0], norm_name)
+        else:
+            self.decoder2 = UnetrUpBlock(
+                spatial_dims=spatial_dims,
+                in_channels=self.feat_size[1],
+                out_channels=self.feat_size[0],
+                kernel_size=3,
+                upsample_kernel_size=2,
+                norm_name=norm_name,
+                res_block=res_block,
+            )
         self.decoder1 = UnetrBasicBlock(
             spatial_dims=spatial_dims,
             in_channels=self.feat_size[0],

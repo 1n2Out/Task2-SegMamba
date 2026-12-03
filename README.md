@@ -4,7 +4,16 @@
 
 本仓库的研究进展、实验状态、问题追踪和历史归档统一从 [`科研文档/README.md`](科研文档/README.md) 进入。先阅读 [`当前科研状态.md`](科研文档/当前科研状态.md)，再按需查看实验索引、问题索引和具体实验记录。
 
-科研记录的字段、证据层级和更新顺序见 [`科研文档/文档规范.md`](科研文档/文档规范.md)。BraTS2020 当前阶段的共同训练与评价口径见 [`科研文档/实验协议.md`](科研文档/实验协议.md)。
+实验记录按数据集查阅。[BraTS2020 实验索引](科研文档/实验索引.md#brats2020) · [BraTS2021 实验索引](科研文档/实验索引.md#brats2021) · [实验协议](科研文档/实验协议.md) · [文档规范](科研文档/文档规范.md)
+
+## 本课题的科研宗旨
+
+在有限的研究时间内，用尽量少的实验找到相对原始 SegMamba 有可量化收益的改进方案，再依据实验结果提炼论文创新点。项目追求更好的分割表现（如提高 Dice、降低 HD95）、更少的模型参数和更高的实际运行效率（如缩短整卷推理时间、降低峰值显存），优先考虑能同时改善多个维度的方案。
+
+1. **优先从基线证据选题。** 先看已有基线结果和失败分析，优先选择有实证、影响较明确的问题。提出方案时说明它为何可能产生预期收益，以及用哪项指标判断改动是否有效。[当前科研状态](科研文档/当前科研状态.md) · [问题索引](科研文档/问题索引.md)
+2. **用最少的实验判断方案去留。** 优先复用已有权重、预测掩膜、日志和逐病例结果。需要新实验时，先明确本轮改动、主要指标、需要兼顾的指标和通过条件，优先做能判断方案是否值得继续的单因素验证。通过验证集筛选后，再按需补正式测试或关键消融。收益不足时记录结果并结束本轮，避免反复调参或铺开组合实验。[实验协议](科研文档/实验协议.md)
+3. **在可比条件下量化收益与代价。** 沿用同一数据集的固定划分、评价口径和原始 SegMamba 基线，效率实测使用相同硬件与推理设置。同时检查整体分割指标、与目标问题有关的指标、参数量和实际效率。用验证集筛选与选模，冻结方案后再做内部测试。[实验协议](科研文档/实验协议.md)
+4. **按证据写创新点。** 交代现有问题或改进动机、具体方法、相对基线的量化收益及主要代价。候选方案先作为待验证假设，论文表述以正式对照结果支持的收益和适用范围为准。
 
 **Recent news: If you are interested in the research about vision language models, please refers to the latest work: https://github.com/MrGiovanni/RadGPT (ICCV2025)**
 
@@ -103,7 +112,9 @@ python -u train_brats2020.py
 
 ### 模块开关与消融
 
-在 [`configs/brats2020.json`](configs/brats2020.json) 的 `modules` 中设置实验开关。所有开关关闭时运行原始 SegMamba，默认使用 `results/brats2020/segmamba-baseline`。`shallow_modality_fusion` 控制最后一级跳跃连接的浅层模态融合，`region_dice` 控制训练时的 WT、TC、ET 区域 Dice 监督。两项可独立或同时开启，默认目录名包含启用的选项。当前配置只开启 `region_dice`，输出到 `results/brats2020/segmamba-region-dice`。
+在 [`configs/brats2020.json`](configs/brats2020.json) 的 `modules` 中设置实验开关。仓库中的配置关闭了所有开关，运行原始 SegMamba，默认使用 `results/brats2020/segmamba-baseline`。`shallow_modality_fusion` 控制最后一级跳跃连接的浅层模态融合，`region_dice` 控制训练时的 WT、TC、ET 区域 Dice 监督，`lightweight_decoder2` 控制低分辨率卷积与原分辨率相加的轻量 `decoder2`。ET 细化的两个开关见下文。启用实验开关时，默认目录名包含启用的选项。
+
+和原始基线做单因素对照时，将 `lightweight_decoder2` 设为 `true`，其余模块设为 `false`。使用下方命令训练时，默认输出到 `results/brats2020/segmamba-lightweight-decoder2`。
 
 ```bash
 python -u train_brats2020.py --config configs/brats2020.json

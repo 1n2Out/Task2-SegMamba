@@ -5,7 +5,7 @@
 - 最后复核：2026-12-01
 - 正式运行标识：`segmamba-region-dice`
 
-2026-12-01 在 Linux 服务器 5 号 RTX 6000 Ada 上启动，使用提交 `4c9392c` 和 `hwh-segmanba` 环境。[正式运行配置](../../results/brats2020/segmamba-region-dice/run.json) · [训练日志](../../results/brats2020/segmamba-region-dice/train.log)
+2026-12-01 在 Linux 服务器 5 号 RTX 6000 Ada 上启动，使用提交 `4c9392c` 和 `hwh-segmanba` 环境。[正式运行配置](../../../results/brats2020/segmamba-region-dice/run.json) · [训练日志](../../../results/brats2020/segmamba-region-dice/train.log)
 
 ## 研究问题
 
@@ -13,7 +13,7 @@
 
 ## 损失与开关
 
-首轮设置 `shallow_modality_fusion=false`、`region_dice=true`。训练器把原始 ET 标签 4 映射到输出通道 3。四类 logits 经过 softmax 后，用下表的通道生成区域概率，按相同的标签集合生成二值真值。[配置](../../configs/brats2020.json) · [训练实现](../../train_brats2020.py)
+首轮设置 `shallow_modality_fusion=false`、`region_dice=true`。训练器把原始 ET 标签 4 映射到输出通道 3。四类 logits 经过 softmax 后，用下表的通道生成区域概率，按相同的标签集合生成二值真值。[配置](../../../configs/brats2020.json) · [训练实现](../../../train_brats2020.py)
 
 | 区域 | 训练通道 | 预测概率 |
 |---|---|---|
@@ -27,7 +27,7 @@
 
 实现已通过区域标签映射、损失值及梯度的独立计算核对，覆盖部分区域缺失、全背景和混合精度。以历史基线和浅层融合运行配置检查了旧开关的兼容性，并检查了四种组合的模型构建与权重加载。2026-12-01 在 5 号 RTX 6000 Ada 上通过正式入口完成一次冒烟验证，包括 3 次优化器更新、1 例整卷验证和 checkpoint 保存。临时运行目录为 `/tmp/segmamba-region-dice-wZctBhns/run`。
 
-沿用固定患者清单、seed 42、均匀患者采样及 100 轮 × 250 步预算。比较各组验证集最高三区域平均 Dice，原始基线为 81.58%。同时检查 WT、TC、ET 分项、HD95、固定 25 例较小 ET 的 Dice 和召回率，以及无增强区误报和阳性整例漏检。冻结模型后才做内部测试。[评价约定](../研究路线图.md#后续实验约定)
+沿用固定患者清单、seed 42、均匀患者采样及 100 轮 × 250 步预算。比较各组验证集最高三区域平均 Dice，原始基线为 81.58%。同时检查 WT、TC、ET 分项、HD95、固定 25 例较小 ET 的 Dice 和召回率，以及无增强区误报和阳性整例漏检。冻结模型后才做内部测试。[评价约定](../../研究路线图.md#后续实验约定)
 
 | 浅层融合 | 区域监督 | 当前用途 |
 |---|---|---|
@@ -38,7 +38,7 @@
 
 ## 验证集结果
 
-两组均完成 100 轮，按 55 例验证患者三区域平均 Dice 选出的最佳权重均来自第 100 轮。[原始基线逐例结果](../../results/brats2020/segmamba-baseline/validation/epoch_100/per_patient.csv) · [区域监督逐例结果](../../results/brats2020/segmamba-region-dice/validation/epoch_100/per_patient.csv)
+两组均完成 100 轮，按 55 例验证患者三区域平均 Dice 选出的最佳权重均来自第 100 轮。[原始基线逐例结果](../../../results/brats2020/segmamba-baseline/validation/epoch_100/per_patient.csv) · [区域监督逐例结果](../../../results/brats2020/segmamba-region-dice/validation/epoch_100/per_patient.csv)
 
 | 验证集指标 | 原始 SegMamba | 区域 Dice 监督 |
 |---|---:|---:|
@@ -54,7 +54,7 @@
 
 ## 55 例内部测试结果
 
-2026-12-01，在 4 号 RTX 6000 Ada 上评估第 100 轮冻结权重，与既有基线逐患者配对。该内部测试集曾用于基线失败分析。[测试摘要](../../results/brats2020/segmamba-region-dice/evaluation/test/summary.json) · [逐患者配对报告](../../results/brats2020/segmamba-region-dice/comparison/test/comparison.json)
+2026-12-01，在 4 号 RTX 6000 Ada 上评估第 100 轮冻结权重，与既有基线逐患者配对。该内部测试集曾用于基线失败分析。[测试摘要](../../../results/brats2020/segmamba-region-dice/evaluation/test/summary.json) · [逐患者配对报告](../../../results/brats2020/segmamba-region-dice/comparison/test/comparison.json)
 
 | 区域 | 基线 Dice ↑ | 区域监督 Dice ↑ | 基线 HD95 ↓ | 区域监督 HD95 ↓ |
 |---|---:|---:|---:|---:|
@@ -63,6 +63,6 @@
 | ET | 74.38% | 74.06% | 32.00 mm | 35.75 mm |
 | **三区域平均** | **82.10%** | **80.63%** | **14.84 mm** | **18.74 mm** |
 
-三区域平均 Dice 的配对差值为 −1.47 个百分点（95% 区间 −2.49 至 −0.53），平均 HD95 差值为 +3.90 mm（95% 区间 +0.81 至 +8.03）。区间来自固定权重下 10,000 次患者级配对 bootstrap。两组无增强区误报均为 4/4，阳性患者整例漏检均为 0/51。区域监督组的阳性 ET 平均 HD95 从基线的 5.24 mm 增至 9.29 mm。[逐患者差值](../../results/brats2020/segmamba-region-dice/comparison/test/paired_patients.csv)
+三区域平均 Dice 的配对差值为 −1.47 个百分点（95% 区间 −2.49 至 −0.53），平均 HD95 差值为 +3.90 mm（95% 区间 +0.81 至 +8.03）。区间来自固定权重下 10,000 次患者级配对 bootstrap。两组无增强区误报均为 4/4，阳性患者整例漏检均为 0/51。区域监督组的阳性 ET 平均 HD95 从基线的 5.24 mm 增至 9.29 mm。[逐患者差值](../../../results/brats2020/segmamba-region-dice/comparison/test/paired_patients.csv)
 
 本次等权区域监督在验证集和内部测试集均降低了整体 Dice。按预先约定的验证集标准，保留原始基线，本轮暂缓与浅层融合的组合训练。
