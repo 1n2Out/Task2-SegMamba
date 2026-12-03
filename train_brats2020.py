@@ -31,7 +31,11 @@ PROJECT = Path(__file__).resolve().parent
 LEGACY_CACHE_DIR = PROJECT.parent / "Seg/VM-UNet-main/data/brats2020/cache"
 EARLY_STOPPING_DEFAULTS = {"enabled": True, "patience": 5, "min_delta": 1e-4}
 DEFAULT_CPU_THREADS = 4
-MODULE_DEFAULTS = {"shallow_modality_fusion": False, "region_dice": False}
+MODULE_DEFAULTS = {
+    "shallow_modality_fusion": False,
+    "region_dice": False,
+    "lightweight_decoder2": False,
+}
 sys.path.insert(0, str(PROJECT.parent / "common"))
 from brats2020.data import DEFAULT_CACHE_DIR, DEFAULT_DATA_ROOT, check_cache, load_manifest, open_case, save_prediction, write_json
 from brats2020.metrics import METRICS, REGIONS, evaluate_regions, summarize, summarize_et
@@ -71,7 +75,12 @@ def build_segmamba_model(config):
     from model_segmamba.segmamba import SegMamba
 
     modules = normalize_modules(config.get("modules", {}))
-    return SegMamba(in_chans=4, out_chans=4, shallow_modality_fusion=modules["shallow_modality_fusion"])
+    return SegMamba(
+        in_chans=4,
+        out_chans=4,
+        shallow_modality_fusion=modules["shallow_modality_fusion"],
+        lightweight_decoder2=modules["lightweight_decoder2"],
+    )
 
 
 def region_dice_loss(logits, target):

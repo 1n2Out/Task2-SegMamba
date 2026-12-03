@@ -1,6 +1,7 @@
 {
   "modules": {
     "shallow_modality_fusion": false,
-    "region_dice": true
+    "region_dice": false,
+    "lightweight_decoder2": false
   }
 }

@@ -89,7 +89,9 @@ python -u train_brats2020.py
 
 ### 模块开关与消融
 
-在 [`configs/brats2020.json`](configs/brats2020.json) 的 `modules` 中设置实验开关。所有开关关闭时运行原始 SegMamba，默认使用 `results/brats2020/segmamba-baseline`。`shallow_modality_fusion` 控制最后一级跳跃连接的浅层模态融合，`region_dice` 控制训练时的 WT、TC、ET 区域 Dice 监督。两项可独立或同时开启，默认目录名包含启用的选项。当前配置只开启 `region_dice`，输出到 `results/brats2020/segmamba-region-dice`。
+在 [`configs/brats2020.json`](configs/brats2020.json) 的 `modules` 中设置实验开关。所有开关关闭时运行原始 SegMamba，默认使用 `results/brats2020/segmamba-baseline`。`shallow_modality_fusion` 控制最后一级跳跃连接的浅层模态融合，`region_dice` 控制训练时的 WT、TC、ET 区域 Dice 监督，`lightweight_decoder2` 控制低分辨率卷积与原分辨率相加的轻量 `decoder2`。默认目录名包含启用的选项。当前配置只开启 `region_dice`，输出到 `results/brats2020/segmamba-region-dice`。
+
+和原始基线做单因素对照时，将 `lightweight_decoder2` 设为 `true`，其余模块设为 `false`。使用下方命令训练时，默认输出到 `results/brats2020/segmamba-lightweight-decoder2`。
 
 ```bash
 python -u train_brats2020.py --config configs/brats2020.json
