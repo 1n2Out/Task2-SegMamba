@@ -4,7 +4,7 @@
 
 本仓库的研究进展、实验状态、问题追踪和历史归档统一从 [`科研文档/README.md`](科研文档/README.md) 进入。先阅读 [`当前科研状态.md`](科研文档/当前科研状态.md)，再按需查看实验索引、问题索引和具体实验记录。
 
-科研记录的字段、证据层级和更新顺序见 [`科研文档/文档规范.md`](科研文档/文档规范.md)。BraTS2020 当前阶段的共同训练与评价口径见 [`科研文档/实验协议.md`](科研文档/实验协议.md)。
+实验记录按数据集查阅。[BraTS2020 实验索引](科研文档/实验索引.md#brats2020) · [BraTS2021 实验索引](科研文档/实验索引.md#brats2021) · [实验协议](科研文档/实验协议.md) · [文档规范](科研文档/文档规范.md)
 
 **Recent news: If you are interested in the research about vision language models, please refers to the latest work: https://github.com/MrGiovanni/RadGPT (ICCV2025)**
 
