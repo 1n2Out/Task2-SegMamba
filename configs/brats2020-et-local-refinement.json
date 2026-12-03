@@ -1,0 +1,4 @@
+{
+  "modules": {"et_local_refinement": true},
+  "refinement": {"radius": 2, "margin": 0.15}
+}

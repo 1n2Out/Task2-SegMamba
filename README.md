@@ -62,6 +62,29 @@ python 0_inference.py
 
 ## Preprocessing, training, testing, inference, and metrics computation
 
+### 本地 BraTS 2021 数据
+
+原始 NIfTI 位于 `../datasets/BraTS2021/`，内含 1,251 例带标注病例。`split_seed42.json` 沿用 BraTS 2020 的划分方法，排序后以种子 42 打乱病例 ID，取前两组各 187 例分别用于验证和内部测试，其余 877 例用于训练。三个集合互斥。内部测试来自此训练发布包。
+
+预处理缓存位于 `../datasets/cache/BraTS2021/`，模态顺序为 T1、T1ce、T2、FLAIR，各自对非零体素做 z-score。缓存中的标签为 `0,1,2,4`，训练时将 ET 的 `4` 映射为 `3`，导出预测时映射回 `4`。
+
+在 `SegMamba/` 下激活 `hwh-segmanba` 环境并选择 GPU，随后可直接训练和评价。训练默认采用原始 SegMamba 及 BraTS 2020 的训练设置，`--config` 也可使用下文的模型配置。运行目录默认为 `results/brats2021/segmamba-baseline/`。
+
+```bash
+conda activate hwh-segmanba
+python -u train_brats2021.py
+python evaluate_brats2021.py evaluate --run-dir results/brats2021/segmamba-baseline
+python evaluate_brats2021.py evaluate --run-dir results/brats2021/segmamba-baseline --split test --confirm-test
+```
+
+评价读取 `best.pth` 并按 WT、TC、ET 计算 Dice 和 HD95。验证可用 `--limit 1` 检查单例，正式内部测试需要已完成或已早停的训练，将评价全部 187 例。使用 `--save-predictions` 可同时导出 NIfTI。
+
+如需重建缓存，从工作区根目录执行下列命令。默认清单缺失时会根据完整的原始数据重建，缓存按病例增量生成。
+
+```bash
+python common/brats2021/prepare.py --split train --split val --split test --workers 4
+```
+
 ### 本地 BraTS 2020 数据
 
 原始数据和固定患者清单位于 `../datasets/BraTS2020/`。训练、验证和内部测试分别为 259、55 和 55 例。各实验共用 `../datasets/cache/BraTS2020/` 的预处理缓存及 `../common/brats2020/` 的数据和评价代码。公共缓存可按[准备说明](../common/brats2020/README.md)生成。
@@ -87,6 +110,24 @@ python -u train_brats2020.py --config configs/brats2020.json
 ```
 
 实际开关会保存到 `run.json` 和 checkpoint。续跑时指定原运行目录和 `--resume` 即可恢复开关。如果同时提供配置文件，开关必须与原运行一致。评估根据 `best.pth` 中的配置重建模型。旧基线权重按全部关闭加载。
+
+### ET 局部细化与候选区检查
+
+局部细化头读取最后一级解码特征、T1ce 的局部卷积特征和四类粗分数，预测四通道残差。残差输出层从零初始化。每个滑窗内选取粗预测 ET 邻域，以及粗预测为肿瘤且最高类概率与 ET 概率之差不超过 `margin` 的位置。`radius` 是三轴立方邻域的体素半径。默认原型使用半径 2 和概率差 0.15。两个配置分别启用候选位置分类与全位置分类，两者各增加 1,092 个参数。T1ce 卷积在整窗执行，局部模式只在候选位置执行逐体素分类器。训练、续跑和独立评价沿用原入口。
+
+```bash
+python train_brats2020.py --config configs/brats2020-et-local-refinement.json
+python train_brats2020.py --config configs/brats2020-et-dense-refinement.json
+```
+
+使用冻结基线检查候选范围，`--setting` 可重复指定半径与概率差。输出目录需要为新目录。`curve.csv` 报告全卷候选占比、逐窗候选占比、被候选覆盖的漏检 ET 及候选区中原本判对的非 ET 体素数。`per_patient.csv` 可用于固定患者亚组分析。整卷统计按所有重叠滑窗候选取并集，漏检按高斯融合后的基线分割计算。
+
+```bash
+python audit_et_candidates.py --split train --limit 24 --output-dir results/brats2020/analysis/et-candidates-train24
+python audit_et_augmentation.py --steps 96 --output results/brats2020/analysis/et-spatial-96.csv
+```
+
+空间增强检查均匀抽取训练步号，按原裁剪器重放标签旋转和缩放。输出按每次进入 patch 的真值连通域记录整卷体积、变换前后体素数、变换后仍在视野内的原体素中心数，以及按缩放修正的保留比例。镜像保持各病灶体积。未进入 patch 的成分不纳入此项分母。
 
 ### 后台训练与早停
 

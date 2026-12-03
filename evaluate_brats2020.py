@@ -11,8 +11,9 @@ from pathlib import Path
 
 PROJECT = Path(__file__).resolve().parent
 sys.path.insert(0, str(PROJECT.parent / "common"))
+from brats2020 import data as brats2020_data
 from brats2020.compare import add_arguments, compare
-from brats2020.data import check_cache, load_manifest, prepare_case
+from brats2020.data import check_cache
 
 
 def sha256(path):
@@ -52,11 +53,11 @@ def training_efficiency(run_dir, planned_epochs):
     }
 
 
-def evaluate(args, *, model_factory=None, model_name=None):
+def evaluate(args, *, model_factory=None, model_name=None, data=brats2020_data):
     if args.split == "test" and (not args.confirm_test or args.limit is not None):
-        raise ValueError("Final test evaluation requires --confirm-test and all 55 patients (omit --limit)")
-    if args.limit is not None and not 1 <= args.limit <= 55:
-        raise ValueError("--limit must be between 1 and 55")
+        raise ValueError("Final test evaluation requires --confirm-test and the full test split (omit --limit)")
+    if args.limit is not None and args.limit < 1:
+        raise ValueError("--limit must be positive")
     if args.cpu_threads < 1:
         raise ValueError("--cpu-threads must be positive")
 
@@ -90,11 +91,14 @@ def evaluate(args, *, model_factory=None, model_name=None):
 
         data_root = Path(config["data_root"])
         cache_dir = checkpoint_cache_dir(config["cache_dir"])
-        manifest = load_manifest(args.manifest or data_root / "split_seed42.json")
+        manifest = data.load_manifest(args.manifest or data_root / "split_seed42.json")
         if config["manifest_sha256"] != manifest["sha256"]:
-            raise ValueError("Checkpoint and dataset must both use the fixed BraTS 2020 split")
-        case_ids = manifest["splits"][args.split][:args.limit]
-        get_metadata = prepare_case if args.split == "test" else check_cache
+            raise ValueError(f"Checkpoint and dataset must both use the fixed {data.DATASET_NAME} split")
+        split_ids = manifest["splits"][args.split]
+        if args.limit is not None and args.limit > len(split_ids):
+            raise ValueError(f"--limit must be between 1 and {len(split_ids)}")
+        case_ids = split_ids[:args.limit]
+        get_metadata = data.prepare_case if args.split == "test" else check_cache
         metadata = {case: get_metadata(cache_dir, manifest["cases"][case], data_root) for case in case_ids}
         volumes = CachedVolumes(cache_dir, case_ids, metadata)
 
@@ -106,7 +110,7 @@ def evaluate(args, *, model_factory=None, model_name=None):
         model = (model_factory or build_segmamba_model)(config)
         model.load_state_dict(checkpoint["model"])
         report = {
-            "split": args.split, "partial_evaluation": len(case_ids) < len(manifest["splits"][args.split]),
+            "split": args.split, "partial_evaluation": len(case_ids) < len(split_ids),
             "manifest_sha256": manifest["sha256"], "smoke_checkpoint": config["smoke"],
             "checkpoint": {"path": str(checkpoint_path), "epoch": checkpoint["epoch"], "sha256": sha256(checkpoint_path)},
             "training": training,
@@ -120,8 +124,10 @@ def evaluate(args, *, model_factory=None, model_name=None):
           f"Mean HD95 {summary['mean_hd95_mm']:.2f} mm | {output / 'summary.json'}")
 
 
-def main(argv=None, *, model_factory=None, model_name=None, max_cpu_threads=None):
-    parser = argparse.ArgumentParser(description=__doc__)
+def main(argv=None, *, model_factory=None, model_name=None, max_cpu_threads=None, data=brats2020_data):
+    parser = argparse.ArgumentParser(
+        description=f"Evaluate a {data.DATASET_NAME} best checkpoint or compare two patient-level reports.",
+    )
     commands = parser.add_subparsers(dest="command", required=True)
     evaluation = commands.add_parser("evaluate", help="Score and benchmark best.pth on the fixed cohort")
     evaluation.add_argument("--run-dir", required=True, type=Path)
@@ -134,7 +140,7 @@ def main(argv=None, *, model_factory=None, model_name=None, max_cpu_threads=None
                             help="CPU math threads (default: %(default)s)")
     evaluation.add_argument("--save-predictions", action="store_true")
     evaluation.add_argument("--output-dir", type=Path)
-    evaluation.set_defaults(action=partial(evaluate, model_factory=model_factory, model_name=model_name))
+    evaluation.set_defaults(action=partial(evaluate, model_factory=model_factory, model_name=model_name, data=data))
 
     comparison = commands.add_parser("compare", help="Compare two standalone evaluation directories by patient ID")
     add_arguments(comparison)

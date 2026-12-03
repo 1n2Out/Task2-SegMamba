@@ -25,14 +25,17 @@ from light_training.loss.absent_region import absent_region_loss
 from light_training.preprocessing.preprocessors.default_preprocessor import DefaultPreprocessor
 from light_training.utils.lr_scheduler import PolyLRScheduler
 from monai.inferers import SlidingWindowInferer
+from model_segmamba.et_refinement import DEFAULT_MARGIN, DEFAULT_RADIUS
 
 
 PROJECT = Path(__file__).resolve().parent
 LEGACY_CACHE_DIR = PROJECT.parent / "Seg/VM-UNet-main/data/brats2020/cache"
 EARLY_STOPPING_DEFAULTS = {"enabled": True, "patience": 5, "min_delta": 1e-4}
 DEFAULT_CPU_THREADS = 4
-MODULE_DEFAULTS = {"shallow_modality_fusion": False, "region_dice": False}
+MODULE_DEFAULTS = {"shallow_modality_fusion": False, "region_dice": False,
+                   "et_local_refinement": False, "et_dense_refinement": False}
 sys.path.insert(0, str(PROJECT.parent / "common"))
+from brats2020 import data as brats2020_data
 from brats2020.data import DEFAULT_CACHE_DIR, DEFAULT_DATA_ROOT, check_cache, load_manifest, open_case, save_prediction, write_json
 from brats2020.metrics import METRICS, REGIONS, evaluate_regions, summarize, summarize_et
 
@@ -45,13 +48,28 @@ def normalize_modules(modules):
             raise ValueError(f"Unknown SegMamba module: {name}")
         if not isinstance(enabled, bool):
             raise ValueError(f"SegMamba module {name} must be true or false")
+    if modules.get("et_local_refinement") and modules.get("et_dense_refinement"):
+        raise ValueError("Select either local refinement or its dense control")
     return {**MODULE_DEFAULTS, **modules}
 
 
 def normalize_experiment(experiment):
-    if not isinstance(experiment, dict) or "modules" not in experiment or experiment.keys() - {"modules", "loss"}:
-        raise ValueError("The SegMamba config must contain modules and an optional loss object")
+    if not isinstance(experiment, dict) or "modules" not in experiment or experiment.keys() - {"modules", "loss", "refinement"}:
+        raise ValueError("Expected modules with optional loss and refinement settings")
     settings = {"modules": normalize_modules(experiment["modules"])}
+    local = settings["modules"]["et_local_refinement"]
+    if "refinement" in experiment and not local:
+        raise ValueError("refinement parameters require et_local_refinement")
+    if local:
+        params = experiment.get("refinement", {})
+        if not isinstance(params, dict) or params.keys() - {"radius", "margin"}:
+            raise ValueError("refinement accepts radius and margin")
+        radius, margin = params.get("radius", DEFAULT_RADIUS), params.get("margin", DEFAULT_MARGIN)
+        if type(radius) is not int or radius < 0:
+            raise ValueError("refinement radius must be a nonnegative integer")
+        if type(margin) not in (int, float) or not 0 <= margin <= 1:
+            raise ValueError("refinement margin must be a probability difference in [0, 1]")
+        settings["refinement"] = {"radius": radius, "margin": margin}
     if "loss" in experiment:
         loss = experiment["loss"]
         if not isinstance(loss, dict) or loss.keys() != {"absent_region"}:
@@ -71,7 +89,9 @@ def build_segmamba_model(config):
     from model_segmamba.segmamba import SegMamba
 
     modules = normalize_modules(config.get("modules", {}))
-    return SegMamba(in_chans=4, out_chans=4, shallow_modality_fusion=modules["shallow_modality_fusion"])
+    return SegMamba(in_chans=4, out_chans=4, shallow_modality_fusion=modules["shallow_modality_fusion"],
+                    et_local_refinement=modules["et_local_refinement"],
+                    et_dense_refinement=modules["et_dense_refinement"], **config.get("refinement", {}))
 
 
 def region_dice_loss(logits, target):
@@ -464,8 +484,9 @@ def start_background(run_dir, lock, experiment):
     print(f"Started background training PID {process.pid}\nLog: {log_path}\nPID file: {run_dir / 'train.pid'}", flush=True)
 
 
-def run_training(args, config, data_root, cache_dir, manifest, run_dir, model_factory=build_segmamba_model):
-    print(f"BraTS 2020 cache: {cache_dir}", flush=True)
+def run_training(args, config, data_root, cache_dir, manifest, run_dir, model_factory=build_segmamba_model,
+                 *, dataset_name=brats2020_data.DATASET_NAME):
+    print(f"{dataset_name} cache: {cache_dir}", flush=True)
     train_ids = manifest["splits"]["train"]
     val_ids = manifest["splits"]["val"][:1] if args.smoke else manifest["splits"]["val"]
     metadata = {case_id: check_cache(cache_dir, manifest["cases"][case_id], data_root) for case_id in train_ids + val_ids}
@@ -476,13 +497,13 @@ def run_training(args, config, data_root, cache_dir, manifest, run_dir, model_fa
 
 def main(
     argv=None, *, model_factory=build_segmamba_model, model_name=None, results_dir=PROJECT / "results/brats2020",
-    max_cpu_threads=None, max_workers=None,
+    max_cpu_threads=None, max_workers=None, data=brats2020_data,
 ):
-    description = f"Train {model_name} on the fixed BraTS 2020 split." if model_name else __doc__
+    description = f"Train {model_name or 'SegMamba'} on the fixed {data.DATASET_NAME} split."
     parser = argparse.ArgumentParser(description=description, allow_abbrev=False)
-    parser.add_argument("--data-root", type=Path, default=DEFAULT_DATA_ROOT)
+    parser.add_argument("--data-root", type=Path, default=data.DEFAULT_DATA_ROOT)
     parser.add_argument("--manifest", type=Path, help="Defaults to split_seed42.json under the data root")
-    parser.add_argument("--cache-dir", type=Path, default=DEFAULT_CACHE_DIR)
+    parser.add_argument("--cache-dir", type=Path, default=data.DEFAULT_CACHE_DIR)
     parser.add_argument("--run-dir", type=Path)
     if model_name is None:
         parser.add_argument("--config", type=Path, help="JSON file with SegMamba experiment settings")
@@ -523,7 +544,10 @@ def main(
 
     data_root, cache_dir = args.data_root.resolve(), args.cache_dir.resolve()
     manifest_path = (args.manifest or data_root / "split_seed42.json").resolve()
-    manifest = load_manifest(manifest_path)
+    try:
+        manifest = data.load_manifest(manifest_path)
+    except (OSError, ValueError) as error:
+        parser.error(str(error))
     config = {
         "data_root": str(data_root), "cache_dir": str(cache_dir), "manifest_sha256": manifest["sha256"],
         "epochs": 2 if args.smoke else 100, "steps_per_epoch": 3 if args.smoke else 250,
@@ -580,6 +604,8 @@ def main(
                     experiment = requested_experiment or {"modules": MODULE_DEFAULTS.copy()}
                 else:
                     experiment = {"modules": normalize_modules(recorded.get("modules", {}))}
+                    if "refinement" in recorded:
+                        experiment["refinement"] = recorded["refinement"]
                     if "loss" in recorded:
                         experiment["loss"] = recorded["loss"]
                     if requested_experiment is not None and requested_experiment != experiment:
@@ -606,7 +632,8 @@ def main(
         try:
             with configure_cpu_threads(args.cpu_threads):
                 print(f"CPU math threads: {args.cpu_threads} | data workers: {args.workers}", flush=True)
-                run_training(args, config, data_root, cache_dir, manifest, run_dir, model_factory)
+                run_training(args, config, data_root, cache_dir, manifest, run_dir, model_factory,
+                             dataset_name=data.DATASET_NAME)
         finally:
             if fd is not None:
                 pid_path.unlink(missing_ok=True)

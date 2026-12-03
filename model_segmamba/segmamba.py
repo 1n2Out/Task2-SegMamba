@@ -17,6 +17,7 @@ from functools import partial
 from monai.networks.blocks.dynunet_block import UnetOutBlock
 from monai.networks.blocks.unetr_block import UnetrBasicBlock, UnetrUpBlock
 from mamba_ssm import Mamba
+from model_segmamba.et_refinement import DEFAULT_MARGIN, DEFAULT_RADIUS, ETRefinement
 import torch.nn.functional as F 
 
 class LayerNorm(nn.Module):
@@ -224,6 +225,10 @@ class SegMamba(nn.Module):
         res_block: bool = True,
         spatial_dims=3,
         shallow_modality_fusion=False,
+        et_local_refinement=False,
+        et_dense_refinement=False,
+        radius=DEFAULT_RADIUS,
+        margin=DEFAULT_MARGIN,
     ) -> None:
         super().__init__()
 
@@ -339,6 +344,12 @@ class SegMamba(nn.Module):
             raise ValueError("Shallow modality fusion requires four 3D MRI channels")
         self.shallow_modality_fusion = ShallowModalityFusion(self.feat_size[0]) if shallow_modality_fusion else None
 
+        self.et_refinement = None
+        if et_local_refinement or et_dense_refinement:
+            if (in_chans, out_chans, spatial_dims) != (4, 4, 3) or (et_local_refinement and et_dense_refinement):
+                raise ValueError("ET refinement requires four 3D modalities/classes and a single head")
+            self.et_refinement = ETRefinement(self.feat_size[0], et_dense_refinement, radius, margin)
+
     def proj_feat(self, x):
         new_view = [x.size(0)] + self.proj_view_shape
         x = x.view(new_view)
@@ -363,5 +374,8 @@ class SegMamba(nn.Module):
         dec0 = self.decoder2(dec1, enc1)
         out = self.decoder1(dec0)
                 
-        return self.out(out)
+        logits = self.out(out)
+        if self.et_refinement is not None:
+            logits = self.et_refinement(out, x_in[:, 1:2], logits)
+        return logits
     
