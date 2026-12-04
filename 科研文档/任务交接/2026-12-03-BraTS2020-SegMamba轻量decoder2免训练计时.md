@@ -1,6 +1,6 @@
 # BraTS2020 SegMamba 轻量 decoder2 免训练计时
 
-- **状态** 已在 Linux 服务器完成，建议安排一次正式训练
+- **状态** 免训练计时已在 Linux 服务器完成。正式训练、评估和配对复测已另行登记。[正式实验记录](../experiments/brats2020/2026-12-04-SegMamba在BraTS2020上的轻量decoder2实验.md)
 - **运行标识** `2026-12-03-segmamba-lightweight-decoder2-profile`
 - **本轮目标** 在同一张 GPU 上配对比较原版和轻量 `decoder2` 的整卷推理延迟，判断是否值得安排一次正式训练。本轮跑前向和计时，提交实测结果及建议。
 

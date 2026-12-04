@@ -4,6 +4,6 @@
     "region_dice": false,
     "et_local_refinement": false,
     "et_dense_refinement": false,
-    "lightweight_decoder2": false
+    "lightweight_decoder2": true
   }
 }
