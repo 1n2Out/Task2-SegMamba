@@ -1,8 +1,5 @@
 
 from light_training.preprocessing.preprocessors.preprocessor_mri import MultiModalityPreprocessor 
-import numpy as np 
-import pickle 
-import json 
 
 data_filename = ["t2w.nii.gz",
                  "t2f.nii.gz",

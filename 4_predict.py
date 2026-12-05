@@ -1,12 +1,9 @@
-import numpy as np
 from light_training.dataloading.dataset import get_train_val_test_loader_from_train
 import torch 
-import torch.nn as nn 
 from monai.inferers import SlidingWindowInferer
 from light_training.evaluation.metric import dice
 from light_training.trainer import Trainer
 from monai.utils import set_determinism
-from light_training.evaluation.metric import dice
 set_determinism(123)
 import os
 from light_training.prediction import Predictor
@@ -68,7 +65,6 @@ class BraTSTrainer(Trainer):
     
     def validation_step(self, batch):
         image, label, properties = self.get_input(batch)
-        ddim = False
       
         model, predictor, save_path = self.define_model_segmamba()
 

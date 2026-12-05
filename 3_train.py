@@ -7,7 +7,6 @@ from light_training.evaluation.metric import dice
 from light_training.trainer import Trainer
 from monai.utils import set_determinism
 from light_training.utils.files_helper import save_new_model_and_delete_last
-from monai.losses.dice import DiceLoss
 set_determinism(123)
 import os
 
@@ -25,9 +24,6 @@ val_every = 2
 num_gpus = 1
 device = "cuda:0"
 roi_size = [128, 128, 128]
-
-def func(m, epochs):
-    return np.exp(-10*(1- m / epochs)**2)
 
 class BraTSTrainer(Trainer):
     def __init__(self, env_type, max_epochs, batch_size, device="cpu", val_every=1, num_gpus=1, logdir="./logs/", master_ip='localhost', master_port=17750, training_script="train.py"):

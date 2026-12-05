@@ -4,7 +4,6 @@ import argparse
 import csv
 import fcntl
 import json
-import math
 import os
 import random
 import subprocess
@@ -25,84 +24,19 @@ from light_training.loss.absent_region import absent_region_loss
 from light_training.preprocessing.preprocessors.default_preprocessor import DefaultPreprocessor
 from light_training.utils.lr_scheduler import PolyLRScheduler
 from monai.inferers import SlidingWindowInferer
-from model_segmamba.et_refinement import DEFAULT_MARGIN, DEFAULT_RADIUS
+from model_segmamba.experiment import (
+    MODULE_DEFAULTS, build_segmamba_model, normalize_experiment, normalize_modules, validate_training_config,
+)
 
 
 PROJECT = Path(__file__).resolve().parent
 LEGACY_CACHE_DIR = PROJECT.parent / "Seg/VM-UNet-main/data/brats2020/cache"
 EARLY_STOPPING_DEFAULTS = {"enabled": True, "patience": 5, "min_delta": 1e-4}
 DEFAULT_CPU_THREADS = 4
-MODULE_DEFAULTS = {
-    "shallow_modality_fusion": False,
-    "region_dice": False,
-    "et_local_refinement": False,
-    "et_dense_refinement": False,
-    "lightweight_decoder2": False,
-}
 sys.path.insert(0, str(PROJECT.parent / "common"))
 from brats2020 import data as brats2020_data
 from brats2020.data import DEFAULT_CACHE_DIR, DEFAULT_DATA_ROOT, check_cache, load_manifest, open_case, save_prediction, write_json
 from brats2020.metrics import METRICS, REGIONS, evaluate_regions, summarize, summarize_et
-
-
-def normalize_modules(modules):
-    if not isinstance(modules, dict):
-        raise ValueError("SegMamba modules must be a JSON object")
-    for name, enabled in modules.items():
-        if name not in MODULE_DEFAULTS:
-            raise ValueError(f"Unknown SegMamba module: {name}")
-        if not isinstance(enabled, bool):
-            raise ValueError(f"SegMamba module {name} must be true or false")
-    if modules.get("et_local_refinement") and modules.get("et_dense_refinement"):
-        raise ValueError("Select either local refinement or its dense control")
-    return {**MODULE_DEFAULTS, **modules}
-
-
-def normalize_experiment(experiment):
-    if not isinstance(experiment, dict) or "modules" not in experiment or experiment.keys() - {"modules", "loss", "refinement"}:
-        raise ValueError("Expected modules with optional loss and refinement settings")
-    settings = {"modules": normalize_modules(experiment["modules"])}
-    local = settings["modules"]["et_local_refinement"]
-    if "refinement" in experiment and not local:
-        raise ValueError("refinement parameters require et_local_refinement")
-    if local:
-        params = experiment.get("refinement", {})
-        if not isinstance(params, dict) or params.keys() - {"radius", "margin"}:
-            raise ValueError("refinement accepts radius and margin")
-        radius, margin = params.get("radius", DEFAULT_RADIUS), params.get("margin", DEFAULT_MARGIN)
-        if type(radius) is not int or radius < 0:
-            raise ValueError("refinement radius must be a nonnegative integer")
-        if type(margin) not in (int, float) or not 0 <= margin <= 1:
-            raise ValueError("refinement margin must be a probability difference in [0, 1]")
-        settings["refinement"] = {"radius": radius, "margin": margin}
-    if "loss" in experiment:
-        loss = experiment["loss"]
-        if not isinstance(loss, dict) or loss.keys() != {"absent_region"}:
-            raise ValueError("The loss object must contain absent_region")
-        region = loss["absent_region"]
-        if not isinstance(region, dict) or region.keys() != {"labels", "channels", "weight", "topk_fraction"}:
-            raise ValueError("absent_region requires labels, channels, weight and topk_fraction")
-        if not region["labels"] or not region["channels"]:
-            raise ValueError("absent_region labels and channels must be nonempty")
-        if not math.isfinite(region["weight"]) or region["weight"] <= 0 or not 0 < region["topk_fraction"] <= 1:
-            raise ValueError("absent_region requires weight > 0 and 0 < topk_fraction <= 1")
-        settings["loss"] = loss
-    return settings
-
-
-def build_segmamba_model(config):
-    from model_segmamba.segmamba import SegMamba
-
-    modules = normalize_modules(config.get("modules", {}))
-    return SegMamba(
-        in_chans=4,
-        out_chans=4,
-        shallow_modality_fusion=modules["shallow_modality_fusion"],
-        et_local_refinement=modules["et_local_refinement"],
-        et_dense_refinement=modules["et_dense_refinement"],
-        lightweight_decoder2=modules["lightweight_decoder2"],
-        **config.get("refinement", {}),
-    )
 
 
 def region_dice_loss(logits, target):
@@ -330,6 +264,7 @@ def check_resume_config(recorded, config):
 
 
 def train(args, config, train_volumes, val_volumes, run_dir, model_factory=build_segmamba_model):
+    validate_training_config(config)
     early_stopping = EarlyStopping(**config["early_stopping"])
     first_epoch, best_dice = 1, float("-inf")
     latest = run_dir / "latest.pth"
@@ -549,7 +484,9 @@ def main(
                     parser.error("Only a background worker can use --background-config")
                 requested_experiment = normalize_experiment(json.loads(args.background_config))
             elif args.config is not None:
-                requested_experiment = normalize_experiment(json.loads(args.config.read_text(encoding="utf-8")))
+                requested_experiment = normalize_experiment(json.loads(args.config.read_text(encoding="utf-8-sig")))
+            if requested_experiment is not None:
+                validate_training_config(requested_experiment)
         except (OSError, TypeError, ValueError) as error:
             parser.error(str(error))
 
@@ -630,6 +567,7 @@ def main(
             if probability is not None:
                 config["et_absent_probability"] = probability
             config["early_stopping"] = early_stopping_settings(args, recorded)
+            validate_training_config(config)
         except ValueError as error:
             parser.error(str(error))
         if args.background:

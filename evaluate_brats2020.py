@@ -60,27 +60,41 @@ def evaluate(args, *, model_factory=None, model_name=None, data=brats2020_data):
         raise ValueError("--limit must be positive")
     if args.cpu_threads < 1:
         raise ValueError("--cpu-threads must be positive")
+    variant_path = getattr(args, "config", None)
+    if variant_path is not None and (model_name is not None or model_factory is not None):
+        raise ValueError("--config is supported only by the SegMamba evaluation entry point")
 
     import torch
 
     from train_brats2020 import (
-        CachedVolumes, build_segmamba_model, checkpoint_cache_dir, configure_cpu_threads, make_inferer, validate,
+        CachedVolumes, build_segmamba_model, checkpoint_cache_dir, configure_cpu_threads,
+        make_inferer, validate,
     )
+    from model_segmamba.experiment import load_evaluation_model, resolve_evaluation_config
 
     run_dir = args.run_dir.resolve(strict=True)
-    output = (args.output_dir or run_dir / "evaluation" / args.split).resolve()
     checkpoint_path = run_dir / "best.pth"
     with (run_dir / ".lock").open("a") as lock, configure_cpu_threads(args.cpu_threads):
         try:
             fcntl.flock(lock, fcntl.LOCK_SH | fcntl.LOCK_NB)
         except BlockingIOError:
             raise RuntimeError(f"Training or another writer is active in {run_dir}") from None
-        if output.exists():
-            raise FileExistsError(f"Evaluation output already exists: {output}")
         checkpoint = torch.load(checkpoint_path, map_location="cpu", weights_only=True)
-        config = checkpoint["config"].copy()
+        source_config = checkpoint["config"].copy()
+        config = source_config.copy()
         if config.get("model_name") != model_name:
             raise ValueError(f"Expected a checkpoint for {model_name or 'SegMamba'}")
+        requested = None
+        if variant_path is not None:
+            requested = json.loads(variant_path.read_text(encoding="utf-8-sig"))
+        if model_name is None and model_factory is None:
+            config = resolve_evaluation_config(source_config, requested)
+        output_root = run_dir / "evaluation"
+        if config.get("modules", {}).get("encoder5_projection_bypass"):
+            output_root = output_root / "encoder5-projection-bypass"
+        output = (args.output_dir or output_root / args.split).resolve()
+        if output.exists():
+            raise FileExistsError(f"Evaluation output already exists: {output}")
         training = training_efficiency(run_dir, config["epochs"])
         if args.split == "test":
             if config["smoke"] or not training["finished"]:
@@ -107,16 +121,28 @@ def evaluate(args, *, model_factory=None, model_name=None, data=brats2020_data):
             raise RuntimeError("SegMamba CUDA is unavailable in this process")
         gpu = torch.cuda.get_device_properties(device)
         torch.cuda.set_per_process_memory_fraction(min(1.0, config["allocator_gib"] * 2**30 / gpu.total_memory), device)
-        model = (model_factory or build_segmamba_model)(config)
-        model.load_state_dict(checkpoint["model"])
+        surgery = None
+        if model_name is None and model_factory is None:
+            model, surgery = load_evaluation_model(checkpoint["model"], source_config, config)
+        else:
+            model = (model_factory or build_segmamba_model)(config)
+            model.load_state_dict(checkpoint["model"], strict=True)
+        config["save_val_predictions"] = args.save_predictions
         report = {
             "split": args.split, "partial_evaluation": len(case_ids) < len(split_ids),
             "manifest_sha256": manifest["sha256"], "smoke_checkpoint": config["smoke"],
             "checkpoint": {"path": str(checkpoint_path), "epoch": checkpoint["epoch"], "sha256": sha256(checkpoint_path)},
             "training": training,
+            "variant_config": str(variant_path.resolve()) if variant_path is not None else None,
+            "source_config": source_config,
+            "source_modules": source_config.get("modules", {}),
+            "effective_modules": config.get("modules", {}),
+            "effective_config": config.copy(),
+            "checkpoint_load": "strict_parent",
+            "surgery": surgery,
+            "evaluation_optimizer_updates": 0,
         }
         del checkpoint
-        config["save_val_predictions"] = args.save_predictions
         inferer = make_inferer(config, device)
         output.mkdir(parents=True, exist_ok=False)
         summary = validate(model.to(device), volumes, inferer, config, output, report_metadata=report)
@@ -140,6 +166,8 @@ def main(argv=None, *, model_factory=None, model_name=None, max_cpu_threads=None
                             help="CPU math threads (default: %(default)s)")
     evaluation.add_argument("--save-predictions", action="store_true")
     evaluation.add_argument("--output-dir", type=Path)
+    evaluation.add_argument("--config", type=Path,
+                            help="Optional variant config; only encoder5_projection_bypass may differ from the checkpoint")
     evaluation.set_defaults(action=partial(evaluate, model_factory=model_factory, model_name=model_name, data=data))
 
     comparison = commands.add_parser("compare", help="Compare two standalone evaluation directories by patient ID")

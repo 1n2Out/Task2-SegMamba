@@ -1,5 +1,7 @@
 # SegMamba 无增强区病例 15% 采样对照
 
+> 状态：已归档（已结束实验）；归档日期：2026-12-05。四项验证条件仅满足两项，误报未减少；本轮已结束。 [当前主线](../../../../当前科研状态.md)。下文状态、命令和“下一步”保留历史语境，不构成当前任务。
+
 状态：已完成  
 训练日期：2026-11-28
 
@@ -24,7 +26,7 @@
 | 有增强区组平均 ET Dice | 74.74% | 下降 ≤1 个百分点 |
 | 有增强区组平均 ET HD95 | 6.53 mm | 增加 ≤1 mm |
 
-另保留全体验证患者的三区域 Dice、HD95 和 5 例无增强区患者的逐例预测体素数。基线对照取自[第 100 轮逐患者结果](../../../results/brats2020/segmamba-baseline/validation/epoch_100/per_patient.csv)。
+另保留全体验证患者的三区域 Dice、HD95 和 5 例无增强区患者的逐例预测体素数。基线对照取自[第 100 轮逐患者结果](../../../../../results/brats2020/segmamba-baseline/validation/epoch_100/per_patient.csv)。
 
 ## 运行与产物
 
@@ -32,13 +34,13 @@
 - 代码为分支 `eval_et`、提交 `9c6c6a17aa1a3fe2b9b4bf0acb02f07764149a37` 的工作树，包含本次对 `train_brats2020.py` 和 `light_training/dataloading/base_data_loader.py` 的未提交修改。
 - 数据划分为 `../datasets/BraTS2020/split_seed42.json`，缓存为 `../datasets/cache/BraTS2020`。
 - 启动参数为 `--et-absent-probability 0.15 --no-early-stopping --run-dir results/brats2020/segmamba-et-absent-15pct --background`。
-- [运行目录](../../../results/brats2020/segmamba-et-absent-15pct/)保存训练日志 `train.log`、环境与配置 `run.json`、权重 `best.pth` 及 `validation/epoch_*/per_patient.csv`。
+- [运行目录](../../../../../results/brats2020/segmamba-et-absent-15pct)保存训练日志 `train.log`、环境与配置 `run.json`、权重 `best.pth` 及 `validation/epoch_*/per_patient.csv`。
 
 2026-11-28 在 Linux 主机 `ps` 提交后台训练，启动 PID 为 `311282`，指定 RTX 6000 Ada（物理 GPU 4，UUID `GPU-ce18f1ea-1f14-c109-4d09-88c6bea8701e`）。
 
 ## 验证集结果
 
-训练完成 100/100 轮，共抽取病例 25,000 次，其中无增强区病例 3,854 次（15.42%）。已核对训练日志和两个检查点：`latest.pth` 为第 100 轮，`best.pth` 为第 90 轮。以下对照使用相同的 55 例验证患者，各取预设选模规则下的最佳权重。[训练日志](../../../results/brats2020/segmamba-et-absent-15pct/train.log) · [第 90 轮逐患者结果](../../../results/brats2020/segmamba-et-absent-15pct/validation/epoch_090/per_patient.csv)
+训练完成 100/100 轮，共抽取病例 25,000 次，其中无增强区病例 3,854 次（15.42%）。已核对训练日志和两个检查点：`latest.pth` 为第 100 轮，`best.pth` 为第 90 轮。以下对照使用相同的 55 例验证患者，各取预设选模规则下的最佳权重。[训练日志](../../../../../results/brats2020/segmamba-et-absent-15pct/train.log) · [第 90 轮逐患者结果](../../../../../results/brats2020/segmamba-et-absent-15pct/validation/epoch_090/per_patient.csv)
 
 | 预设指标 | 基线（第 100 轮） | 15% 采样（第 90 轮） | 判定 |
 |---|---:|---:|---|
@@ -62,13 +64,13 @@
 | 321 | 0 | 0 |
 | 330 | 240 | 126 |
 
-作为末轮核对，第 100 轮仍误报 3/5，并整例漏检了 1/50 例（尾号 086，标注 ET 为 106 个体素）。[第 100 轮逐患者结果](../../../results/brats2020/segmamba-et-absent-15pct/validation/epoch_100/per_patient.csv)
+作为末轮核对，第 100 轮仍误报 3/5，并整例漏检了 1/50 例（尾号 086，标注 ET 为 106 个体素）。[第 100 轮逐患者结果](../../../../../results/brats2020/segmamba-et-absent-15pct/validation/epoch_100/per_patient.csv)
 
 四项条件满足两项。15% 采样在本次划分和单次训练中未减少误报，阳性组平均 HD95 也超出容许增幅。按预设规则保留原基线，结束本轮采样实验。验证集仅有 5 例无增强区患者，结论限于本配置。
 
 ## 内部测试集配对比较
 
-2026-11-29，使用验证集选出的冻结权重（原始基线第 100 轮，15% 采样第 90 轮），在相同的 55 例内部测试患者上完成整卷评分。差值均按 15% 采样减去基线计算。95% 区间使用患者级配对 bootstrap（10,000 次，seed 42），描述固定权重下的患者抽样不确定性。[基线测试报告](../../../results/brats2020/segmamba-baseline/evaluation/test/summary.json) · [15% 采样测试报告](../../../results/brats2020/segmamba-et-absent-15pct/evaluation/test/summary.json) · [配对统计](../../../results/brats2020/segmamba-et-absent-15pct/comparison/test/comparison.json)
+2026-11-29，使用验证集选出的冻结权重（原始基线第 100 轮，15% 采样第 90 轮），在相同的 55 例内部测试患者上完成整卷评分。差值均按 15% 采样减去基线计算。95% 区间使用患者级配对 bootstrap（10,000 次，seed 42），描述固定权重下的患者抽样不确定性。[基线测试报告](../../../../../results/brats2020/segmamba-baseline/evaluation/test/summary.json) · [15% 采样测试报告](../../../../../results/brats2020/segmamba-et-absent-15pct/evaluation/test/summary.json) · [配对统计](../../../../../results/brats2020/segmamba-et-absent-15pct/comparison/test/comparison.json)
 
 | 区域 | 基线 Dice | 15% 采样 Dice | 差值［95% 区间］（百分点） | 基线 HD95（mm） | 15% 采样 HD95（mm） | 差值［95% 区间］（mm） |
 |---|---:|---:|---:|---:|---:|---:|
@@ -91,4 +93,4 @@
 | 304 | 112 | 292 |
 | 312 | 2,257 | 4,363 |
 
-两种设置都在同一批 4 例无增强区患者上误报，15% 采样在这 4 例上预测的 ET 体素数均多于基线。两种设置均检出了全部 51 例有增强区患者。三区域平均 Dice 和 HD95 的配对差值区间均跨零。此补充测试记录冻结权重的表现。保留原基线的决定已于 11 月 28 日依据验证集作出。[逐患者配对结果](../../../results/brats2020/segmamba-et-absent-15pct/comparison/test/paired_patients.csv)
+两种设置都在同一批 4 例无增强区患者上误报，15% 采样在这 4 例上预测的 ET 体素数均多于基线。两种设置均检出了全部 51 例有增强区患者。三区域平均 Dice 和 HD95 的配对差值区间均跨零。此补充测试记录冻结权重的表现。保留原基线的决定已于 11 月 28 日依据验证集作出。[逐患者配对结果](../../../../../results/brats2020/segmamba-et-absent-15pct/comparison/test/paired_patients.csv)

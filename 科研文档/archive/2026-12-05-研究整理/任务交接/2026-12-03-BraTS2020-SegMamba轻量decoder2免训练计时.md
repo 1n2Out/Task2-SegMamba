@@ -1,6 +1,10 @@
 # BraTS2020 SegMamba 轻量 decoder2 免训练计时
 
-- **状态** 免训练计时已在 Linux 服务器完成。正式训练、评估和配对复测已另行登记。[正式实验记录](../experiments/brats2020/2026-12-04-SegMamba在BraTS2020上的轻量decoder2实验.md)
+> 状态：已归档（已完成交接）；归档日期：2026-12-05。服务器执行及结果回填已完成，原执行说明不再是待办。 [完成结果](../../../experiments/brats2020/2026-12-04-SegMamba在BraTS2020上的轻量decoder2实验.md)。下文状态、命令和“下一步”保留历史语境，不构成当前任务。
+
+> 2026-12-05 配置迁移说明：旧文曾记载配置已移至[归档目录（缺件说明）](../../README.md#历史配置缺件)，2026-12-05 核查时该配置归档目录不存在，不能将其视为可访问快照；实际设置以运行快照或对应提交为准。下文原命令及提交号保留用于追溯，新实验请使用统一配置入口。
+
+- **状态** 免训练计时已在 Linux 服务器完成。正式训练、评估和配对复测已另行登记。[正式实验记录](../../../experiments/brats2020/2026-12-04-SegMamba在BraTS2020上的轻量decoder2实验.md)
 - **运行标识** `2026-12-03-segmamba-lightweight-decoder2-profile`
 - **本轮目标** 在同一张 GPU 上配对比较原版和轻量 `decoder2` 的整卷推理延迟，判断是否值得安排一次正式训练。本轮跑前向和计时，提交实测结果及建议。
 
@@ -17,13 +21,13 @@
 
 ## 构建原版和候选
 
-- 从 `configs/brats2020.json` 复制两份运行配置到本轮分析目录。基线组的 `shallow_modality_fusion`、`region_dice`、`lightweight_decoder2` 全设为 `false`，候选组只将 `lightweight_decoder2` 设为 `true`。解析各自的 JSON 后用 `normalize_experiment()` 校验，再用该组的 `modules` 替换基线 checkpoint 配置副本中的对应字段，交给 `build_segmamba_model()`。测量时使用这两份副本。 [建模入口](../../train_brats2020.py)
+- 从 `configs/brats2020.json` 复制两份运行配置到本轮分析目录。基线组的 `shallow_modality_fusion`、`region_dice`、`lightweight_decoder2` 全设为 `false`，候选组只将 `lightweight_decoder2` 设为 `true`。解析各自的 JSON 后用 `normalize_experiment()` 校验，再用该组的 `modules` 替换基线 checkpoint 配置副本中的对应字段，交给 `build_segmamba_model()`。测量时使用这两份副本。 [建模入口](../../../../train_brats2020.py)
 - 基线严格加载完整 `best.pth` 模型权重。候选用固定随机种子初始化，复制基线中除 `decoder2.*` 以外的全部模型状态。先核对两边共享键的集合、形状和 dtype 一致，再把共享状态更新到候选自己的 `state_dict()` 并严格加载。候选 `decoder2` 使用初始化权重，记录所用种子。
 - 检查实际实例类型和参数量。基线 `decoder2` 预期 **228,096** 个参数，候选预期 **27,072** 个。整模分别预期 **67,416,196** 和 **67,215,172** 个参数。两组切到 `eval()`，在 `torch.inference_mode()` 下跑一次真实整卷，检查预测形状、有限 logits 和原始标签编码。候选的输出检查只用于确认推理路径可运行。
 
 ## 计时与报告
 
-1. 使用 `make_inferer()` 和 `predict_volume()`。沿用验证清单前 3 例 `BraTS20_Training_011`、`BraTS20_Training_026`、`BraTS20_Training_027`，预期每例 18 个滑窗。用 `CachedVolumes.read_volume()` 预载病例，按 `validate()` 转为连续的 CPU FP32 张量供两组复用。使用 FP16 AMP、`128³` 滑窗、窗口 batch size 1、50% 重叠、高斯加权和 CPU 合并。每个计时进程通过 `configure_cpu_threads(4)` 固定 CPU 数学线程，两组使用同样的 allocator 设置和后端选项。 [推理及计时入口](../../train_brats2020.py#L188)
+1. 使用 `make_inferer()` 和 `predict_volume()`。沿用验证清单前 3 例 `BraTS20_Training_011`、`BraTS20_Training_026`、`BraTS20_Training_027`，预期每例 18 个滑窗。用 `CachedVolumes.read_volume()` 预载病例，按 `validate()` 转为连续的 CPU FP32 张量供两组复用。使用 FP16 AMP、`128³` 滑窗、窗口 batch size 1、50% 重叠、高斯加权和 CPU 合并。每个计时进程通过 `configure_cpu_threads(4)` 固定 CPU 数学线程，两组使用同样的 allocator 设置和后端选项。 [推理及计时入口](../../../../train_brats2020.py#L188)
 2. 每次只保留当前受测模型在 GPU 上。分别预热后交替运行两组，平衡先后顺序，每例每组保留至少 3 次无 hook 的有效计时。计时前后 `torch.cuda.synchronize()`，用 `time.perf_counter()` 统计从内存输入到原始标签图的时间，包含传输、合并和 `argmax`。读取缓存、评分和保存产物放在计时区间外。预热后重置峰值显存统计，记录每组峰值 `allocated`，`reserved` 可一并报告。
 3. 另做分段计时，用 `decoder2` 入口和出口的 CUDA events 统计每窗中位耗时。整卷结束后统一同步并读取事件。使用无 hook 的数据计算整卷加速率。若候选通过初筛，下一阶段可复用相同口径复测训练后的权重。
 4. 在 `results/brats2020/analysis/2026-12-03-segmamba-lightweight-decoder2-profile/` 保存配置快照、计时脚本、原始逐例重复计时、`decoder2` 每窗耗时以及汇总。回填本文末尾。汇报两组的逐例及合并中位数、Q25–Q75、滑窗数、峰值显存和参数量。合并时使用每个病例等量的有效计时。若基线相对历史 **3.688 秒/卷** 或 **22.561 ms/窗** 有明显偏移，检查 GPU 负载、版本和测量口径，并记录原因或复测结果。历史数值用于核对，收益以本轮同卡基线计算。
@@ -31,7 +35,7 @@
 ## 进入训练的条件
 
 - 预先采用 **整卷合并中位延迟下降约 5%** 的筛选线。计算方法为 `100 × (基线中位数 − 候选中位数) / 基线中位数`。若本轮基线恰为 3.688 秒，5% 对应候选约 3.50 秒。若结果贴近门槛或收益方向随重复变化，增加同卡配对计时；若明显低于门槛，汇报 `decoder2` 和整卷各自的变化后结束本轮。
-- 稳定达到速度门槛后，下一阶段只安排轻量 `decoder2` 一次正式训练。按原始基线实际设置对齐固定划分、seed 42、训练预算和评价流程，使用独立的 `results/brats2020/segmamba-lightweight-decoder2` 运行目录。训练后复测整卷延迟，并用 55 例验证集比对 WT、TC、ET 的 Dice 和 HD95。平均 Dice 以 **81.58%** 为基线，建议最多下降 **0.50 个百分点**。同时报告固定 25 例小 ET 的 Dice、召回、HD95 和 50 例阳性患者的整例漏检数。 [实验协议](../实验协议.md#brats2020)
+- 稳定达到速度门槛后，下一阶段只安排轻量 `decoder2` 一次正式训练。按原始基线实际设置对齐固定划分、seed 42、训练预算和评价流程，使用独立的 `results/brats2020/segmamba-lightweight-decoder2` 运行目录。训练后复测整卷延迟，并用 55 例验证集比对 WT、TC、ET 的 Dice 和 HD95。平均 Dice 以 **81.58%** 为基线，建议最多下降 **0.50 个百分点**。同时报告固定 25 例小 ET 的 Dice、召回、HD95 和 50 例阳性患者的整例漏检数。 [实验协议](../../../实验协议.md#brats2020)
 
 ## 服务器回填
 

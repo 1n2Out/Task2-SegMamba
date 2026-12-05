@@ -12,41 +12,14 @@
 from __future__ import annotations
 import torch.nn as nn
 import torch 
-from functools import partial
 
 from monai.networks.blocks.dynunet_block import UnetOutBlock
 from monai.networks.blocks.unetr_block import UnetrBasicBlock, UnetrUpBlock
 from monai.networks.layers import get_norm_layer
 from mamba_ssm import Mamba
+from model_segmamba.projection import Encoder5ProjectionBypass
 from model_segmamba.et_refinement import DEFAULT_MARGIN, DEFAULT_RADIUS, ETRefinement
 import torch.nn.functional as F 
-
-class LayerNorm(nn.Module):
-    r""" LayerNorm that supports two data formats: channels_last (default) or channels_first.
-    The ordering of the dimensions in the inputs. channels_last corresponds to inputs with
-    shape (batch_size, height, width, channels) while channels_first corresponds to inputs
-    with shape (batch_size, channels, height, width).
-    """
-    def __init__(self, normalized_shape, eps=1e-6, data_format="channels_last"):
-        super().__init__()
-        self.weight = nn.Parameter(torch.ones(normalized_shape))
-        self.bias = nn.Parameter(torch.zeros(normalized_shape))
-        self.eps = eps
-        self.data_format = data_format
-        if self.data_format not in ["channels_last", "channels_first"]:
-            raise NotImplementedError
-        self.normalized_shape = (normalized_shape, )
-
-    def forward(self, x):
-        if self.data_format == "channels_last":
-            return F.layer_norm(x, self.normalized_shape, self.weight, self.bias, self.eps)
-        elif self.data_format == "channels_first":
-            u = x.mean(1, keepdim=True)
-            s = (x - u).pow(2).mean(1, keepdim=True)
-            x = (x - u) / torch.sqrt(s + self.eps)
-            x = self.weight[:, None, None, None] * x + self.bias[:, None, None, None]
-
-            return x
 
 class MambaLayer(nn.Module):
     def __init__(self, dim, d_state = 16, d_conv = 4, expand = 2, num_slices=None):
@@ -145,7 +118,6 @@ class MambaEncoder(nn.Module):
         self.downsample_layers.append(stem)
         for i in range(3):
             downsample_layer = nn.Sequential(
-                # LayerNorm(dims[i], eps=1e-6, data_format="channels_first"),
                 nn.InstanceNorm3d(dims[i]),
                 nn.Conv3d(dims[i], dims[i+1], kernel_size=2, stride=2),
             )
@@ -154,7 +126,6 @@ class MambaEncoder(nn.Module):
         self.stages = nn.ModuleList()
         self.gscs = nn.ModuleList()
         num_slices_list = [64, 32, 16, 8]
-        cur = 0
         for i in range(4):
             gsc = GSC(dims[i])
 
@@ -164,7 +135,6 @@ class MambaEncoder(nn.Module):
 
             self.stages.append(stage)
             self.gscs.append(gsc)
-            cur += depths[i]
 
         self.out_indices = out_indices
 
@@ -249,6 +219,7 @@ class SegMamba(nn.Module):
         radius=DEFAULT_RADIUS,
         margin=DEFAULT_MARGIN,
         lightweight_decoder2=False,
+        encoder5_projection_bypass=False,
     ) -> None:
         super().__init__()
 
@@ -313,6 +284,10 @@ class SegMamba(nn.Module):
             norm_name=norm_name,
             res_block=res_block,
         )
+        if encoder5_projection_bypass:
+            if spatial_dims != 3:
+                raise ValueError("encoder5 projection bypass requires 3D inputs")
+            self.encoder5.layer = Encoder5ProjectionBypass(self.encoder5.layer)
 
         self.decoder5 = UnetrUpBlock(
             spatial_dims=spatial_dims,
@@ -374,12 +349,6 @@ class SegMamba(nn.Module):
             if (in_chans, out_chans, spatial_dims) != (4, 4, 3) or (et_local_refinement and et_dense_refinement):
                 raise ValueError("ET refinement requires four 3D modalities/classes and a single head")
             self.et_refinement = ETRefinement(self.feat_size[0], et_dense_refinement, radius, margin)
-
-    def proj_feat(self, x):
-        new_view = [x.size(0)] + self.proj_view_shape
-        x = x.view(new_view)
-        x = x.permute(self.proj_axes).contiguous()
-        return x
 
     def forward(self, x_in):
         outs = self.vit(x_in)

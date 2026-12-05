@@ -1,0 +1,124 @@
+{
+  "date": "2026-12-05",
+  "scope": "文档归档；未删除训练产物或修改模型代码",
+  "files": [
+    {
+      "original_path": "科研文档/experiments/2026-12-02-SegMamba局部细化候选区检查.md",
+      "archive_path": "科研文档/archive/2026-12-05-研究整理/旧目录副本/2026-12-02-SegMamba局部细化候选区检查.md",
+      "category": "旧目录副本",
+      "reason": "实验结果与按数据集记录重复；保留原有溯源文字差异，停止双份维护。",
+      "original_sha256": "cdcdc762c24db976532a3f1699ddaaeb65a565ca50cc4cd2e17ebe0e5c265b04",
+      "archived_sha256": "25c9dab95c8b4efde6ac8aa31dc36d9081bd34b343c9d975aa748de3a8dcb2b7"
+    },
+    {
+      "original_path": "科研文档/experiments/2026-12-03-SegMamba在BraTS2020上的ET局部细化实验.md",
+      "archive_path": "科研文档/archive/2026-12-05-研究整理/旧目录副本/2026-12-03-SegMamba在BraTS2020上的ET局部细化实验.md",
+      "category": "旧目录副本",
+      "reason": "实验结果与按数据集记录重复；保留原有溯源文字差异，停止双份维护。",
+      "original_sha256": "a942ce87dae789495f220a89f822aed9b699eac12cedb9104de7286d971c469e",
+      "archived_sha256": "ea2d73284870cab08ee08dc08c7e73bed432f26713dcb53cee562759692157b7"
+    },
+    {
+      "original_path": "科研文档/experiments/2026-12-03-SegMamba在BraTS2021上的基线分割实验.md",
+      "archive_path": "科研文档/archive/2026-12-05-研究整理/旧目录副本/2026-12-03-SegMamba在BraTS2021上的基线分割实验.md",
+      "category": "旧目录副本",
+      "reason": "实验结果与按数据集记录重复；保留原有溯源文字差异，停止双份维护。",
+      "original_sha256": "98837b6511281e18f0d3a5d468eab3c32d08a684f16af4ee705cde7a0c7c359c",
+      "archived_sha256": "b973f136cc04f5d8c5a4df3b39c42cee41b496486a49f0a9241113c9b269c846"
+    },
+    {
+      "original_path": "科研文档/任务交接/2026-12-02-BraTS2020小增强区漏检诊断.md",
+      "archive_path": "科研文档/archive/2026-12-05-研究整理/任务交接/2026-12-02-BraTS2020小增强区漏检诊断.md",
+      "category": "已完成交接",
+      "reason": "服务器执行及结果回填已完成，原执行说明不再是待办。",
+      "original_sha256": "e20d913b81775feb1b0cce727c37054964705e0e012d4494b819306d4ba0cdfe",
+      "archived_sha256": "37e8cb4abc5d571dbaa4a8ec65b3a3ef879c1c82a06bc0b9f5854a155fc33b26"
+    },
+    {
+      "original_path": "科研文档/任务交接/2026-12-03-BraTS2020-SegMamba分段计时与ET细化验证.md",
+      "archive_path": "科研文档/archive/2026-12-05-研究整理/任务交接/2026-12-03-BraTS2020-SegMamba分段计时与ET细化验证.md",
+      "category": "已完成交接",
+      "reason": "服务器执行及结果回填已完成，原执行说明不再是待办。",
+      "original_sha256": "3b7ac716bcde6824af8e95b2b5a0a0a6425bf3e08e2922ed3ea9025b274a8d36",
+      "archived_sha256": "ca313b87b4ea57c4f81c43f6913eee820cf195320a28ef4f59ccde2e894aed3e"
+    },
+    {
+      "original_path": "科研文档/任务交接/2026-12-03-BraTS2020-SegMamba轻量decoder2免训练计时.md",
+      "archive_path": "科研文档/archive/2026-12-05-研究整理/任务交接/2026-12-03-BraTS2020-SegMamba轻量decoder2免训练计时.md",
+      "category": "已完成交接",
+      "reason": "服务器执行及结果回填已完成，原执行说明不再是待办。",
+      "original_sha256": "5371df2beac4fbb9abf75148b5ac878fd4ba0ee8abc3e1068d03cd3b5db07f64",
+      "archived_sha256": "b0fe0f8f9b6b3e68c025e2cc57e15dcc608fa1857f2049838427f0cec2892f56"
+    },
+    {
+      "original_path": "科研文档/experiments/brats2020/2026-11-28-SegMamba无增强区病例15pct采样对照.md",
+      "archive_path": "科研文档/archive/2026-12-05-研究整理/experiments/brats2020/2026-11-28-SegMamba无增强区病例15pct采样对照.md",
+      "category": "已结束实验",
+      "reason": "四项验证条件仅满足两项，误报未减少；本轮已结束。",
+      "original_sha256": "88d353e36968290b794dffb33340f980672c38082081a751b6da9b9f2b539b21",
+      "archived_sha256": "523a64c00158be6c0930e5142421ffcd73a46d62d11214235d98fe090f1b2c9f"
+    },
+    {
+      "original_path": "科研文档/experiments/brats2020/2026-11-30-SegMamba浅层自适应模态融合.md",
+      "archive_path": "科研文档/archive/2026-12-05-研究整理/experiments/brats2020/2026-11-30-SegMamba浅层自适应模态融合.md",
+      "category": "已结束实验",
+      "reason": "验证宏 Dice 未通过预设初筛，等权融合对照暂缓。",
+      "original_sha256": "7e8db903064f459fb1fd08477ee4887f45df45d208c2456bcd467f6d2bf2b859",
+      "archived_sha256": "7f4a4fba18fab19388c35ffedbc3e5bd0e756ea2bd349cdb635ca83ae304f47f"
+    },
+    {
+      "original_path": "科研文档/experiments/brats2020/2026-12-01-SegMamba区域Dice监督.md",
+      "archive_path": "科研文档/archive/2026-12-05-研究整理/experiments/brats2020/2026-12-01-SegMamba区域Dice监督.md",
+      "category": "已结束实验",
+      "reason": "验证和内部测试整体 Dice 均下降，与浅层融合的组合暂缓。",
+      "original_sha256": "3ece31a5c79b48936013999604cad57c6466480f968be6f773787ccebf9f6928",
+      "archived_sha256": "d0d0def2e2f122c2f061617dbc8dcfe5b9ee7b6fbd9d162c69ab098985213759"
+    },
+    {
+      "original_path": "科研文档/experiments/brats2020/2026-12-01-SegMamba缺失区域假阳性抑制损失.md",
+      "archive_path": "科研文档/archive/2026-12-05-研究整理/experiments/brats2020/2026-12-01-SegMamba缺失区域假阳性抑制损失.md",
+      "category": "已结束实验",
+      "reason": "减少阴性误报的同时增加阳性整例漏检，该方向已有暂停决策。",
+      "original_sha256": "6c001ba11fa3fbdb7ea9db787a576c276e29c74f1ea46061ae023ce8124bce6b",
+      "archived_sha256": "c7436e7ab693a47ca80dcb4b39316fe5b5801878ab6e210d1fe1cd1c824efdbe"
+    },
+    {
+      "original_path": "科研文档/experiments/brats2020/2026-12-02-SegMamba局部细化候选区检查.md",
+      "archive_path": "科研文档/archive/2026-12-05-研究整理/experiments/brats2020/2026-12-02-SegMamba局部细化候选区检查.md",
+      "category": "已结束实验",
+      "reason": "候选区和增强检查已完成，后续局部细化正式实验也已结束；保留诊断证据。",
+      "original_sha256": "2eaf2787a9c4605beca83ca88275fc2ebb587689f6120c672e461679c6931620",
+      "archived_sha256": "01fa6e67ab5d7d825d3b174226229122c8c8cb6c914876a454c5b4d9195e9da6"
+    },
+    {
+      "original_path": "科研文档/experiments/brats2020/2026-12-03-SegMamba在BraTS2020上的ET局部细化实验.md",
+      "archive_path": "科研文档/archive/2026-12-05-研究整理/experiments/brats2020/2026-12-03-SegMamba在BraTS2020上的ET局部细化实验.md",
+      "category": "已结束实验",
+      "reason": "首轮及同权重复盘已完成，整体精度代价仍在，专项训练和等参数对照暂缓。",
+      "original_sha256": "6cdb874284908dc3b0ab0bd4f893f0478e9cfd0266b2f8d7de2e6bd46ffd83c9",
+      "archived_sha256": "6cf92abfe63332757f22732df056fb7dac571935e9c4fd4d9072dcfcd47a3fae"
+    },
+    {
+      "original_path": "科研文档/experiments/brats2020/2026-12-04-SegMamba深层压缩与小ET零训练验证.md",
+      "archive_path": "科研文档/archive/2026-12-05-研究整理/experiments/brats2020/2026-12-04-SegMamba深层压缩与小ET零训练验证.md",
+      "category": "已结束实验",
+      "reason": "未达到速度参考线，小 ET 加权未显示额外保护；保留替代方案证据。",
+      "original_sha256": "54eb74db8fb23f6d092b9c3f85dc050077e86e913939089794d6afec3d7ffbe5",
+      "archived_sha256": "44d4234818dcaa0bcca6bf44bd5c1f8faa610800d4d4faa1f20d57ab41876636"
+    }
+  ],
+  "snapshots": [
+    {
+      "path": "科研文档/archive/2026-12-05-研究整理/整理前快照/实验索引.md.txt",
+      "sha256": "e01f173ee95dbef1920bcf39d1a3c31a950337407e06417d37b6bc72feccba2a"
+    },
+    {
+      "path": "科研文档/archive/2026-12-05-研究整理/整理前快照/当前科研状态.md.txt",
+      "sha256": "a04e1bc1ad2e8451222333d0eb37fb95c2b80c54067a647ce105d0a7fbed1418"
+    },
+    {
+      "path": "科研文档/archive/2026-12-05-研究整理/整理前快照/研究路线图.md.txt",
+      "sha256": "2d065df9ef4e5a6892cc732d6647e8fb9d6dac53872583fca34a7cdc9beb5d8a"
+    }
+  ]
+}

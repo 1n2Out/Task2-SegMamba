@@ -112,23 +112,39 @@ python -u train_brats2020.py
 
 ### 模块开关与消融
 
-在 [`configs/brats2020.json`](configs/brats2020.json) 的 `modules` 中设置实验开关。仓库中的配置关闭了所有开关，运行原始 SegMamba，默认使用 `results/brats2020/segmamba-baseline`。`shallow_modality_fusion` 控制最后一级跳跃连接的浅层模态融合，`region_dice` 控制训练时的 WT、TC、ET 区域 Dice 监督，`lightweight_decoder2` 控制低分辨率卷积与原分辨率相加的轻量 `decoder2`。ET 细化的两个开关见下文。启用实验开关时，默认目录名包含启用的选项。
+统一入口为 [`configs/segmamba.json`](configs/segmamba.json)，BraTS2020 和 BraTS2021 共用这一份配置，用 `--config` 显式读取。该文件初始全部关闭，对应原始 SegMamba；新训练不传 `--config` 也默认全部关闭。`configs/` 仅保留该文件和使用说明；旧配置归档目前缺件，见 [历史配置归档（缺件说明）](科研文档/archive/README.md#历史配置缺件)，后续组合直接修改统一文件。
+
+`shallow_modality_fusion` 控制最后一级跳跃连接的浅层模态融合，`region_dice` 控制训练时的 WT、TC、ET 区域 Dice 监督，`lightweight_decoder2` 控制低分辨率卷积与原分辨率相加的轻量 `decoder2`，`encoder5_projection_bypass` 控制深层投影旁路。ET 细化的两个开关见下文。启用实验开关时，默认训练目录名包含启用的选项。
 
 和原始基线做单因素对照时，将 `lightweight_decoder2` 设为 `true`，其余模块设为 `false`。使用下方命令训练时，默认输出到 `results/brats2020/segmamba-lightweight-decoder2`。
 
 ```bash
-python -u train_brats2020.py --config configs/brats2020.json
+python -u train_brats2020.py --config configs/segmamba.json
 ```
 
 实际开关会保存到 `run.json` 和 checkpoint。续跑时指定原运行目录和 `--resume` 即可恢复开关。如果同时提供配置文件，开关必须与原运行一致。评估根据 `best.pth` 中的配置重建模型。旧基线权重按全部关闭加载。
 
-### ET 局部细化与候选区检查
+`encoder5_projection_bypass` 保持当前研究协议中的冻结分析语义：先严格加载完整父模型权重，再替换 `encoder5` 主路径，核验保留状态逐值一致，并冻结参数用于推理，不执行优化器更新。训练入口会拒绝该开关为 `true` 的配置。评估配置中只有这一项可以不同于父模型，其他模块、损失和细化参数必须与 checkpoint 一致。
 
-局部细化头读取最后一级解码特征、T1ce 的局部卷积特征和四类粗分数，预测四通道残差。残差输出层从零初始化。每个滑窗内选取粗预测 ET 邻域，以及粗预测为肿瘤且最高类概率与 ET 概率之差不超过 `margin` 的位置。`radius` 是三轴立方邻域的体素半径。默认原型使用半径 2 和概率差 0.15。两个配置分别启用候选位置分类与全位置分类，两者各增加 1,092 个参数。T1ce 卷积在整窗执行，局部模式只在候选位置执行逐体素分类器。训练、续跑和独立评价沿用原入口。
+例如，使用原始基线 checkpoint 评估仅深层旁路：先在统一文件中仅将 `encoder5_projection_bypass` 设为 `true`，其他模块设为 `false`，且不添加 `loss` 或 `refinement`，再执行：
 
 ```bash
-python train_brats2020.py --config configs/brats2020-et-local-refinement.json
-python train_brats2020.py --config configs/brats2020-et-dense-refinement.json
+python evaluate_brats2020.py evaluate \
+  --run-dir results/brats2020/segmamba-baseline \
+  --config configs/segmamba.json \
+  --split val
+```
+
+评估联合模型时，在同一文件中将 `lightweight_decoder2` 和 `encoder5_projection_bypass` 都设为 `true`，并将上述 `--run-dir` 改为轻量父模型目录 `results/brats2020/segmamba-lightweight-decoder2`。旁路结果默认保存到父运行目录的 `evaluation/encoder5-projection-bypass/val`，普通结果仍保存到 `evaluation/val`；已存在的输出会拒绝覆盖，复跑请用 `--output-dir` 指定新目录。评估报告记录父权重路径及 SHA-256、有效配置、删除状态键、保留状态核验、参数变化和本次评估零更新标记。两年入口、四种开关组合及组合消融步骤见 [统一配置使用说明](configs/README.md)。
+
+### ET 局部细化与候选区检查
+
+局部细化头读取最后一级解码特征、T1ce 的局部卷积特征和四类粗分数，预测四通道残差。残差输出层从零初始化。每个滑窗内选取粗预测 ET 邻域，以及粗预测为肿瘤且最高类概率与 ET 概率之差不超过 `margin` 的位置。`radius` 是三轴立方邻域的体素半径。默认原型使用半径 2 和概率差 0.15。候选位置分类与全位置分类各增加 1,092 个参数。T1ce 卷积在整窗执行，局部模式只在候选位置执行逐体素分类器。训练、续跑和独立评价沿用原入口。
+
+单因素实验时，局部模式仅开启 `et_local_refinement`，全位置对照仅开启 `et_dense_refinement`，其他模块均关闭，两者不能同时开启。每次修改并保存 `configs/segmamba.json` 后使用同一条命令。局部参数可写入顶层 `refinement`；切换为全位置对照或关闭细化时需删除该字段，详见 [可选参数说明](configs/README.md#其他模块和可选参数)。
+
+```bash
+python train_brats2020.py --config configs/segmamba.json
 ```
 
 使用冻结基线检查候选范围，`--setting` 可重复指定半径与概率差。输出目录需要为新目录。`curve.csv` 报告全卷候选占比、逐窗候选占比、被候选覆盖的漏检 ET 及候选区中原本判对的非 ET 体素数。`per_patient.csv` 可用于固定患者亚组分析。整卷统计按所有重叠滑窗候选取并集，漏检按高斯融合后的基线分割计算。
@@ -175,7 +191,11 @@ python evaluate_brats2020.py compare \
 
 `comparison.json` 输出候选模型减去基线的 Mean Dice 差值（百分点）、Mean HD95 差值（mm）和 95% 区间。另附 ET 分组结果及 `paired_patients.csv`。报告会标明两次效率实测的配置是否一致。
 
-下方示例脚本使用 BraTS 2023 的文件结构。
+### 项目测试与历史脚本
+
+项目回归测试保存在 `tests/`。在已安装项目依赖的环境中运行 `python -m pytest -q`；`pytest.ini` 将默认收集范围限定为该目录，第三方 Mamba、causal-conv1d 的 CUDA 测试按需指定路径单独运行。`test_scale_lightweight.py` 检查配置、严格父权重加载和冻结旁路，`test_et_refinement.py` 检查候选区与空候选反传；结构测试用 Identity 替代 CUDA Mamba，不能代替真实 GPU 推理验证。
+
+`0_inference.py` 至 `5_compute_metrics.py` 来自原始仓库示例，下面的流程使用 BraTS 2023 文件结构。当前两年实验使用 `train_brats2020.py` / `train_brats2021.py` 和对应评估入口。`audit_et_*.py` 与科研文档中的分析脚本保留用于复核历史实验，不属于临时调试文件。
 
 ### Data downloading 
 
@@ -250,4 +270,3 @@ Many thanks for these repos for their great contribution!
 [https://github.com/hustvl/Vim](https://github.com/hustvl/Vim)
 
 [https://github.com/bowang-lab/U-Mamba](https://github.com/bowang-lab/U-Mamba)
-
