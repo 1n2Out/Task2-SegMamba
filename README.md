@@ -116,6 +116,8 @@ python -u train_brats2020.py
 
 `shallow_modality_fusion` 控制最后一级跳跃连接的浅层模态融合，`region_dice` 控制训练时的 WT、TC、ET 区域 Dice 监督，`lightweight_decoder2` 控制低分辨率卷积与原分辨率相加的轻量 `decoder2`，`encoder5_projection_bypass` 控制深层投影旁路。ET 细化的两个开关见下文。启用实验开关时，默认训练目录名包含启用的选项。
 
+病灶均衡与困难区域联合监督使用独立的顶层 `"loss": {"lesion_hard": {}}`，不属于六个结构/区域监督开关。默认关闭，仅影响训练，两个年份共用实现；首轮保持六个模块为 false。默认参数会完整保存到运行快照，支持仅病灶、仅困难区域消融及分项日志。[配置与运行说明](configs/README.md#病灶均衡与困难区域联合监督2026-12-05-新增) · [首轮实验登记](科研文档/experiments/brats2020/2026-12-05-SegMamba病灶均衡与困难区域联合监督.md)。当前已通过本地合成测试，服务器冒烟及正式训练尚未执行。
+
 和原始基线做单因素对照时，将 `lightweight_decoder2` 设为 `true`，其余模块设为 `false`。使用下方命令训练时，默认输出到 `results/brats2020/segmamba-lightweight-decoder2`。
 
 ```bash

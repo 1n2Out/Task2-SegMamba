@@ -13,14 +13,14 @@ from pathlib import Path
 
 import numpy as np
 import torch
-import torch.nn.functional as F
 from threadpoolctl import threadpool_limits
 from torch.utils.data import DataLoader, Dataset
 
 from light_training.augment.train_augment import get_train_transforms
 from light_training.dataloading.base_data_loader import DataLoaderMultiProcess
 from light_training.early_stopping import EarlyStopping
-from light_training.loss.absent_region import absent_region_loss
+from light_training.loss.lesion_hard import prepare_lesion_hard_targets
+from light_training.loss.segmamba import compute_training_loss, region_dice_loss
 from light_training.preprocessing.preprocessors.default_preprocessor import DefaultPreprocessor
 from light_training.utils.lr_scheduler import PolyLRScheduler
 from monai.inferers import SlidingWindowInferer
@@ -37,23 +37,6 @@ sys.path.insert(0, str(PROJECT.parent / "common"))
 from brats2020 import data as brats2020_data
 from brats2020.data import DEFAULT_CACHE_DIR, DEFAULT_DATA_ROOT, check_cache, load_manifest, open_case, save_prediction, write_json
 from brats2020.metrics import METRICS, REGIONS, evaluate_regions, summarize, summarize_et
-
-
-def region_dice_loss(logits, target):
-    """Average soft Dice loss over present WT, TC and ET regions within each patch."""
-    # TrainingBatches remaps raw ET label 4 to softmax channel 3.
-    probs = logits.softmax(dim=1, dtype=torch.float32)
-    core = probs[:, 1] + probs[:, 3]
-    region_probs = torch.stack((core + probs[:, 2], core, probs[:, 3]), dim=1)
-    region_masks = torch.stack((target != 0, (target == 1) | (target == 3), target == 3), dim=1)
-    spatial_axes = tuple(range(2, region_probs.ndim))
-    target_mass = region_masks.sum(dim=spatial_axes, dtype=torch.float32)
-    intersection = (region_probs * region_masks).sum(dim=spatial_axes)
-    total_mass = region_probs.sum(dim=spatial_axes) + target_mass
-    dice = (2 * intersection + 1e-5) / (total_mass + 1e-5)
-    present = target_mass > 0
-    patch_loss = ((1 - dice) * present).sum(dim=1) / present.sum(dim=1).clamp_min(1)
-    return patch_loss.mean()
 
 
 class CachedVolumes:
@@ -103,6 +86,7 @@ class TrainingBatches(Dataset):
                 elif mass:
                     raise ValueError("Cannot assign sampling probability to an empty ET case group")
         self.region_absent = None
+        self.lesion_hard = config.get("loss", {}).get("lesion_hard")
         absent_region = config.get("loss", {}).get("absent_region")
         if absent_region is not None:
             self.region_absent = np.array([
@@ -138,6 +122,8 @@ class TrainingBatches(Dataset):
             result += (int(self.et_absent[sampled["keys"]].sum()),)
         if self.region_absent is not None:
             result += (self.region_absent[sampled["keys"]],)
+        if self.lesion_hard is not None:
+            result += (prepare_lesion_hard_targets(target, self.lesion_hard),)
         return result
 
 
@@ -325,12 +311,13 @@ def train(args, config, train_volumes, val_volumes, run_dir, model_factory=build
     inferer = make_inferer(config, device)
     print(f"{gpu.name} | train={len(train_volumes)} val={len(val_volumes)} | epochs {first_epoch}–{last_epoch}/{config['epochs']}", flush=True)
     batch_iterator = iter(loader)
-    use_region_dice = config.get("modules", {}).get("region_dice", False)
     absent_config = config.get("loss", {}).get("absent_region")
+    lesion_config = config.get("loss", {}).get("lesion_hard")
     for epoch in range(first_epoch, last_epoch + 1):
         model.train()
         started = time.perf_counter()
         loss_sum, updates = 0.0, 0
+        loss_components = {}
         et_absent_draws = 0
         for step in range(1, steps_per_epoch + 1):
             batch = next(batch_iterator)
@@ -342,12 +329,11 @@ def train(args, config, train_volumes, val_volumes, run_dir, model_factory=build
             optimizer.zero_grad(set_to_none=True)
             with torch.autocast("cuda", dtype=torch.float16):
                 logits = model(image)
-                loss = F.cross_entropy(logits, target)
-                if use_region_dice:
-                    loss = loss + region_dice_loss(logits, target)
-                if absent_config is not None:
-                    loss = loss + absent_config["weight"] * absent_region_loss(
-                        logits, batch[-1], absent_config["channels"], absent_config["topk_fraction"])
+                loss, details = compute_training_loss(
+                    logits, target, config,
+                    absent=(batch[2 + int(batches.et_absent is not None)] if absent_config is not None else None),
+                    lesion_targets=batch[-1] if lesion_config is not None else None,
+                )
             value = float(loss.detach())
             if not np.isfinite(value):
                 raise RuntimeError(f"Nonfinite loss at epoch {epoch}, step {step}")
@@ -360,6 +346,9 @@ def train(args, config, train_volumes, val_volumes, run_dir, model_factory=build
             updates += scaler.get_scale() >= scale
             scheduler.step()
             loss_sum += value
+            if lesion_config is not None:
+                for name, component in details.items():
+                    loss_components[name] = loss_components.get(name, 0.0) + float(component)
             if step == 1 or step % 25 == 0:
                 print(f"epoch {epoch}/{config['epochs']} step {step}/{steps_per_epoch} loss={value:.5f}", flush=True)
         if not updates:
@@ -368,6 +357,8 @@ def train(args, config, train_volumes, val_volumes, run_dir, model_factory=build
         epoch_data = {"epoch": epoch, "train_loss": loss_sum / steps_per_epoch, "optimizer_updates": updates,
                       "seconds": time.perf_counter() - started, "lr": optimizer.param_groups[0]["lr"],
                       "validation_seconds": 0.0}
+        if lesion_config is not None:
+            epoch_data["loss_components"] = {name: total / steps_per_epoch for name, total in loss_components.items()}
         if batches.et_absent is not None:
             epoch_data["case_draws"] = {"et_absent": et_absent_draws,
                                         "et_present": steps_per_epoch * config["batch_size"] - et_absent_draws}
@@ -516,7 +507,15 @@ def main(
     requested_modules = (requested_experiment or {}).get("modules", {})
     enabled_modules = [name.replace("_", "-") for name, enabled in requested_modules.items() if enabled]
     if requested_experiment and "loss" in requested_experiment:
-        enabled_modules.append("absent-region")
+        for loss_name in sorted(requested_experiment["loss"]):
+            suffix = loss_name.replace("_", "-")
+            if loss_name == "lesion_hard":
+                params = requested_experiment["loss"][loss_name]
+                if params["hard_weight"] == 0:
+                    suffix += "-lesion-only"
+                elif params["lesion_weight"] == 0:
+                    suffix += "-hard-only"
+            enabled_modules.append(suffix)
     if enabled_modules:
         prefix = "smoke" if args.smoke else "segmamba"
         run_name = "-".join([prefix, *enabled_modules])

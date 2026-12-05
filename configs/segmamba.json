@@ -9,7 +9,8 @@
     "encoder5_projection_bypass": "深层投影旁路：仅用于冻结评估，加载完整父权重后保留投影分支、移除主路，不更新权重；训练时必须为 false。",
     "evaluation": "评估时除深层旁路外，其余模块及 loss、refinement 必须匹配父 checkpoint；--run-dir 指向对应父模型目录。",
     "refinement": "可选顶层字段，仅在局部细化开启时使用，例如 {\"radius\": 2, \"margin\": 0.15}；关闭局部细化时删除该字段。",
-    "loss": "可选顶层字段，用于缺失区域辅助损失；删除整个 loss 字段即关闭。具体格式见同目录 README.md。"
+    "loss": "可选顶层字段，可包含 absent_region 或 lesion_hard；删除整个 loss 字段即关闭。具体格式见同目录 README.md。",
+    "lesion_hard": "病灶均衡与困难区域联合监督：添加顶层 loss: {lesion_hard: {}} 启用默认参数，只影响训练；默认关闭。参数与独立消融见同目录 README.md。"
   },
   "modules": {
     "shallow_modality_fusion": false,
