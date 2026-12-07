@@ -350,7 +350,7 @@ class SegMamba(nn.Module):
                 raise ValueError("ET refinement requires four 3D modalities/classes and a single head")
             self.et_refinement = ETRefinement(self.feat_size[0], et_dense_refinement, radius, margin)
 
-    def forward(self, x_in):
+    def forward(self, x_in, return_features=False):
         outs = self.vit(x_in)
         enc1 = self.encoder1(x_in)
         x2 = outs[0]
@@ -371,5 +371,7 @@ class SegMamba(nn.Module):
         logits = self.out(out)
         if self.et_refinement is not None:
             logits = self.et_refinement(out, x_in[:, 1:2], logits)
+        if return_features:
+            return logits, out
         return logits
     

@@ -20,6 +20,7 @@ from light_training.augment.train_augment import get_train_transforms
 from light_training.dataloading.base_data_loader import DataLoaderMultiProcess
 from light_training.early_stopping import EarlyStopping
 from light_training.loss.lesion_hard import prepare_lesion_hard_targets
+from light_training.loss.confusion_contrast import contrast_weight, make_contrast_head
 from light_training.loss.segmamba import compute_training_loss, region_dice_loss
 from light_training.preprocessing.preprocessors.default_preprocessor import DefaultPreprocessor
 from light_training.utils.lr_scheduler import PolyLRScheduler
@@ -282,13 +283,21 @@ def train(args, config, train_volumes, val_volumes, run_dir, model_factory=build
     torch.manual_seed(config["seed"])
 
     model = model_factory(config).to(device)
-    optimizer = torch.optim.SGD(model.parameters(), lr=config["learning_rate"], weight_decay=config["weight_decay"],
+    contrast_config = config.get("loss", {}).get("confusion_contrast")
+    contrast_head = (make_contrast_head(model.feat_size[0], contrast_config, config["seed"]).to(device)
+                     if contrast_config is not None else None)
+    train_parameters = list(model.parameters()) + (list(contrast_head.parameters()) if contrast_head is not None else [])
+    optimizer = torch.optim.SGD(train_parameters, lr=config["learning_rate"], weight_decay=config["weight_decay"],
                                 momentum=0.99, nesterov=True)
     steps_per_epoch = config["steps_per_epoch"]
     scheduler = PolyLRScheduler(optimizer, config["learning_rate"], config["epochs"] * steps_per_epoch)
     scaler = torch.cuda.amp.GradScaler()
     if checkpoint is not None:
         model.load_state_dict(checkpoint["model"])
+        if contrast_head is not None:
+            if "contrast_head" not in checkpoint:
+                raise ValueError("The contrastive training checkpoint is missing its auxiliary head")
+            contrast_head.load_state_dict(checkpoint["contrast_head"], strict=True)
         optimizer.load_state_dict(checkpoint["optimizer"])
         scheduler.load_state_dict(checkpoint["scheduler"])
         scaler.load_state_dict(checkpoint["scaler"])
@@ -296,7 +305,11 @@ def train(args, config, train_volumes, val_volumes, run_dir, model_factory=build
         torch.cuda.set_rng_state(checkpoint["cuda_rng"], device)
         del checkpoint
     if not args.resume:
-        write_json(run_metadata, {"config": config, "gpu": gpu.name, "torch": torch.__version__, "cuda": torch.version.cuda})
+        metadata = {"config": config, "gpu": gpu.name, "torch": torch.__version__, "cuda": torch.version.cuda}
+        if contrast_head is not None:
+            metadata["segmentation_parameters"] = sum(p.numel() for p in model.parameters())
+            metadata["training_auxiliary_parameters"] = sum(p.numel() for p in contrast_head.parameters())
+        write_json(run_metadata, metadata)
 
     batches = TrainingBatches(train_volumes, config)
     loader = DataLoader(
@@ -315,9 +328,12 @@ def train(args, config, train_volumes, val_volumes, run_dir, model_factory=build
     lesion_config = config.get("loss", {}).get("lesion_hard")
     for epoch in range(first_epoch, last_epoch + 1):
         model.train()
+        if contrast_head is not None:
+            contrast_head.train()
         started = time.perf_counter()
         loss_sum, updates = 0.0, 0
         loss_components = {}
+        component_observations = {}
         et_absent_draws = 0
         for step in range(1, steps_per_epoch + 1):
             batch = next(batch_iterator)
@@ -328,11 +344,18 @@ def train(args, config, train_volumes, val_volumes, run_dir, model_factory=build
             target = target.to(device, dtype=torch.long, non_blocking=True)
             optimizer.zero_grad(set_to_none=True)
             with torch.autocast("cuda", dtype=torch.float16):
-                logits = model(image)
+                features = None
+                if contrast_config is not None and contrast_weight(contrast_config, epoch):
+                    logits, features = model(image, return_features=True)
+                else:
+                    logits = model(image)
                 loss, details = compute_training_loss(
                     logits, target, config,
                     absent=(batch[2 + int(batches.et_absent is not None)] if absent_config is not None else None),
                     lesion_targets=batch[-1] if lesion_config is not None else None,
+                    features=features, contrast_head=contrast_head, epoch=epoch,
+                    absolute_step=(epoch - 1) * steps_per_epoch + step - 1,
+                    gradient_scale=scaler.get_scale(),
                 )
             value = float(loss.detach())
             if not np.isfinite(value):
@@ -340,15 +363,16 @@ def train(args, config, train_volumes, val_volumes, run_dir, model_factory=build
             scale = scaler.get_scale()
             scaler.scale(loss).backward()
             scaler.unscale_(optimizer)
-            torch.nn.utils.clip_grad_norm_(model.parameters(), 12)
+            torch.nn.utils.clip_grad_norm_(train_parameters, 12)
             scaler.step(optimizer)
             scaler.update()
             updates += scaler.get_scale() >= scale
             scheduler.step()
             loss_sum += value
-            if lesion_config is not None:
+            if lesion_config is not None or contrast_config is not None:
                 for name, component in details.items():
                     loss_components[name] = loss_components.get(name, 0.0) + float(component)
+                    component_observations[name] = component_observations.get(name, 0) + 1
             if step == 1 or step % 25 == 0:
                 print(f"epoch {epoch}/{config['epochs']} step {step}/{steps_per_epoch} loss={value:.5f}", flush=True)
         if not updates:
@@ -357,8 +381,10 @@ def train(args, config, train_volumes, val_volumes, run_dir, model_factory=build
         epoch_data = {"epoch": epoch, "train_loss": loss_sum / steps_per_epoch, "optimizer_updates": updates,
                       "seconds": time.perf_counter() - started, "lr": optimizer.param_groups[0]["lr"],
                       "validation_seconds": 0.0}
-        if lesion_config is not None:
-            epoch_data["loss_components"] = {name: total / steps_per_epoch for name, total in loss_components.items()}
+        if lesion_config is not None or contrast_config is not None:
+            epoch_data["loss_components"] = {
+                name: total / component_observations[name] for name, total in loss_components.items()}
+            epoch_data["loss_component_observations"] = component_observations
         if batches.et_absent is not None:
             epoch_data["case_draws"] = {"et_absent": et_absent_draws,
                                         "et_present": steps_per_epoch * config["batch_size"] - et_absent_draws}
@@ -379,6 +405,8 @@ def train(args, config, train_volumes, val_volumes, run_dir, model_factory=build
                  "optimizer": optimizer.state_dict(), "scheduler": scheduler.state_dict(), "scaler": scaler.state_dict(),
                  "early_stopping": epoch_data["early_stopping"],
                  "torch_rng": torch.get_rng_state(), "cuda_rng": torch.cuda.get_rng_state(device)}
+        if contrast_head is not None:
+            state["contrast_head"] = contrast_head.state_dict()
         if improved:
             save_checkpoint(run_dir / "best.pth", state)
         save_checkpoint(latest, state)
@@ -442,6 +470,7 @@ def main(
     parser.add_argument("--manifest", type=Path, help="Defaults to split_seed42.json under the data root")
     parser.add_argument("--cache-dir", type=Path, default=data.DEFAULT_CACHE_DIR)
     parser.add_argument("--run-dir", type=Path)
+    parser.add_argument("--seed", type=int, help="Training seed (default 42; resume inherits it); patient split stays fixed")
     if model_name is None:
         parser.add_argument("--config", type=Path, help="JSON file with SegMamba experiment settings")
         parser.add_argument("--background-config", help=argparse.SUPPRESS)
@@ -464,6 +493,8 @@ def main(
     parser.add_argument("--patience", type=int, help="Validation checks without sufficient improvement, default 5")
     parser.add_argument("--min-delta", type=float, help="Minimum meaningful Mean Dice increase, default 0.0001")
     args = parser.parse_args(argv)
+    if args.seed is not None and not 0 <= args.seed < 2**32:
+        parser.error("--seed must be an integer in [0, 2**32)")
     if args.et_absent_probability is not None and not 0 <= args.et_absent_probability <= 1:
         parser.error("--et-absent-probability must be between 0 and 1")
 
@@ -478,6 +509,11 @@ def main(
                 requested_experiment = normalize_experiment(json.loads(args.config.read_text(encoding="utf-8-sig")))
             if requested_experiment is not None:
                 validate_training_config(requested_experiment)
+                if args.smoke and "confusion_contrast" in requested_experiment.get("loss", {}):
+                    # Two short smoke epochs must exercise the auxiliary path.
+                    # The override is saved in the smoke config, never the formal JSON.
+                    requested_experiment["loss"]["confusion_contrast"].update(
+                        warmup_epochs=0, ramp_epochs=1, gradient_interval=1)
         except (OSError, TypeError, ValueError) as error:
             parser.error(str(error))
 
@@ -492,7 +528,7 @@ def main(
         "epochs": 2 if args.smoke else 100, "steps_per_epoch": 3 if args.smoke else 250,
         "val_interval": 1 if args.smoke else 10, "patch_size": [128, 128, 128], "batch_size": 1,
         "allocator_gib": 18, "learning_rate": 0.01, "weight_decay": 3e-5, "foreground_probability": 0.33,
-        "seed": 42, "smoke": args.smoke, "save_val_predictions": args.save_val_predictions,
+        "seed": 42 if args.seed is None else args.seed, "smoke": args.smoke, "save_val_predictions": args.save_val_predictions,
     }
     if model_name is not None:
         config["model_name"] = model_name
@@ -515,12 +551,17 @@ def main(
                     suffix += "-lesion-only"
                 elif params["lesion_weight"] == 0:
                     suffix += "-hard-only"
+            elif loss_name == "confusion_contrast":
+                suffix = ("confusion-pair" if requested_experiment["loss"][loss_name]["sampling"] == "pair_balanced"
+                          else "hard-contrast")
             enabled_modules.append(suffix)
     if enabled_modules:
         prefix = "smoke" if args.smoke else "segmamba"
         run_name = "-".join([prefix, *enabled_modules])
     if args.et_absent_probability is not None:
         run_name += f"-et-absent-{args.et_absent_probability}"
+    if config["seed"] != 42 or "confusion_contrast" in (requested_experiment or {}).get("loss", {}):
+        run_name += f"-seed{config['seed']}"
     run_dir = (args.run_dir or results_dir / run_name).resolve()
     run_dir.mkdir(parents=True, exist_ok=True)
     lock_path = run_dir / ".lock"
@@ -558,6 +599,10 @@ def main(
                     if requested_experiment is not None and requested_experiment != experiment:
                         parser.error("SegMamba experiment settings differ from the recorded run")
                 config.update(experiment)
+            if recorded is not None:
+                if args.seed is not None and args.seed != recorded["seed"]:
+                    parser.error("Training seed differs from the recorded run")
+                config["seed"] = recorded["seed"]
             probability = args.et_absent_probability
             if recorded is not None:
                 if probability is not None and probability != recorded.get("et_absent_probability"):

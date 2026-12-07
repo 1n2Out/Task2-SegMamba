@@ -183,7 +183,12 @@ class StructuralSmokeTests(unittest.TestCase):
                         counts[light, bypass] = sum(p.numel() for p in model.parameters())
                         self.assertEqual(isinstance(model.encoder5.layer, Encoder5ProjectionBypass), bypass)
                         with torch.no_grad():
-                            out = model(torch.randn(1, 4, 32, 32, 32))
+                            image = torch.randn(1, 4, 32, 32, 32)
+                            out = model(image)
+                            if not light and not bypass:
+                                paired_logits, features = model(image, return_features=True)
+                                torch.testing.assert_close(paired_logits, out, rtol=0, atol=0)
+                                self.assertEqual(features.shape, (1, 48, 32, 32, 32))
                         self.assertEqual(out.shape, (1, 4, 32, 32, 32))
                         self.assertTrue(torch.isfinite(out).all())
                         if bypass:

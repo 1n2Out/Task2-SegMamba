@@ -112,11 +112,11 @@ python -u train_brats2020.py
 
 ### 模块开关与消融
 
-统一入口为 [`configs/segmamba.json`](configs/segmamba.json)，BraTS2020 和 BraTS2021 共用这一份配置，用 `--config` 显式读取。该文件初始全部关闭，对应原始 SegMamba；新训练不传 `--config` 也默认全部关闭。`configs/` 仅保留该文件和使用说明；旧配置归档目前缺件，见 [历史配置归档（缺件说明）](科研文档/archive/README.md#历史配置缺件)，后续组合直接修改统一文件。
+统一入口为 [`configs/segmamba.json`](configs/segmamba.json)，BraTS2020 和 BraTS2021 共用这一份配置，用 `--config` 显式读取。当前文件为 **B 首轮混淆类别对均衡对比学习**：六个结构开关关闭，启用 loss.confusion_contrast；[启动与续跑说明](configs/README.md#b-首轮混淆类别对均衡对比学习)。新训练不传 `--config` 仍为原始基线。`configs/` 仅保留该文件和使用说明；旧配置归档目前缺件，见 [历史配置归档（缺件说明）](科研文档/archive/README.md#历史配置缺件)，后续组合直接修改统一文件。
 
 `lightweight_decoder2` 启用轻量末级解码器，`encoder5_projection_bypass` 启用深层投影旁路。启用实验开关时，默认训练目录名包含启用的选项。浅层融合、区域监督、ET 细化及辅助损失的历史配置见[其他模块和可选参数](configs/README.md#其他模块和可选参数)。
 
-和原始基线做单因素对照时，将 `lightweight_decoder2` 设为 `true`，其余模块设为 `false`。使用下方命令训练时，默认输出到 `results/brats2020/segmamba-lightweight-decoder2`。
+复现轻量 decoder2 单因素对照时，先删除当前 B 的 loss 字段，将 `lightweight_decoder2` 设为 `true`，其余模块设为 `false`。使用下方命令训练时，默认输出到 `results/brats2020/segmamba-lightweight-decoder2`。
 
 ```bash
 python -u train_brats2020.py --config configs/segmamba.json

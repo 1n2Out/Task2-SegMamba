@@ -4,6 +4,53 @@
 
 `segmamba.json` 是可编辑的统一配置入口，BraTS2020 和 BraTS2021 都可使用。数据集由训练或评估脚本选择，配置文件仅描述实验模块以及可选的 `loss`、`refinement`。必须通过 `--config` 显式传入文件；不传时，新训练使用原始基线，评估恢复 checkpoint 中记录的设置。
 
+**当前文件已配置 B 首轮候选**：六个结构开关为 false，loss.confusion_contrast.sampling 为 pair_balanced。直接传入当前文件会训练一个候选；不会同时启动普通困难采样对照。复现下方轻量化或其他历史实验前，应先删除当前 loss 字段，再按相应说明设置。
+
+## B 首轮混淆类别对均衡对比学习
+
+当前方案只增加训练期辅助约束。原分割网络的参数键与普通推理返回值保持兼容；每步按需返回 decoder1 特征。投影头为 48→64→32，共 5,216 个训练参数，单独保存在 checkpoint 的 contrast_head 中；model 中只保存分割网络。优化器和续跑包含辅助头，评估严格加载 model，不构建或调用辅助头。
+
+    "loss": {
+      "confusion_contrast": {
+        "sampling": "pair_balanced",
+        "samples_per_class": 128,
+        "hidden_channels": 64,
+        "projection_channels": 32,
+        "temperature": 0.1,
+        "weight": 0.01,
+        "warmup_epochs": 10,
+        "ramp_epochs": 10,
+        "gradient_interval": 250
+      }
+    }
+
+首轮保持上述参数。sampling=hard 为后续普通困难采样对照，除此之外保持相同。每类至多 128 个体素，错分/判对目标各半，数量不足时在该类内部补齐，不重复抽样。pair_balanced 在错分池内按误预测类别分配名额。首版与 region_dice、其他辅助损失互斥。
+
+正式训练前 10 轮只使用 CE；第 11–20 轮将辅助权重从 0.001 增至 0.01，后续保持 0.01。gradient_interval=250 表示每 250 个绝对训练步采样一次共享特征梯度诊断；0 关闭诊断。它只影响诊断开销，不改变损失。
+
+Linux 服务器上先运行独立的两轮短程检查：
+
+    python -u train_brats2020.py --config configs/segmamba.json --smoke --seed 42
+
+该命令默认写入 results/brats2020/smoke-confusion-pair-seed42。为了使两轮检查实际覆盖辅助损失，smoke 运行快照会将 warmup_epochs/ramp_epochs/gradient_interval 改为 0/1/1；正式 JSON 不变。smoke 的更新次数、学习率过程和结果不能作为正式方法效果。
+
+真实短程检查通过后，第一阶段仅启动这一次完整训练：
+
+    python -u train_brats2020.py --config configs/segmamba.json --seed 42 --background
+
+默认正式目录为 results/brats2020/segmamba-confusion-pair-seed42，完整预算 100 轮×250 步，沿用早停与验证宏 Dice 选模。日志为该目录下的 train.log。已有目录不会覆盖；改参数的新运行须用新 --run-dir。
+
+    python -u train_brats2020.py --resume --run-dir results/brats2020/segmamba-confusion-pair-seed42 --background
+    python evaluate_brats2020.py evaluate --run-dir results/brats2020/segmamba-confusion-pair-seed42 --split val --save-predictions
+
+续跑可省略 --config 和 --seed，恢复运行快照；显式改变采样方式、参数或训练 seed 会被拒绝。短程检查的续跑还需 --smoke。辅助采样随机流由训练 seed 与绝对步号派生，不消费患者裁剪、增强或全局 Torch 随机流；辅助头在独立 CPU 随机流内初始化。
+
+仅当第一轮通过筛选，才把 sampling 改为 hard，另行启动对照，默认目录为 segmamba-hard-contrast-seed42。新种子配对可使用 --seed 17，但患者 manifest 始终为原 split_seed42.json；训练种子不改变划分。原版新种子训练省略 --config，默认目录为 segmamba-baseline-seed17。
+
+逐轮 history 记录损失分项、可用/实际选中的 4×4 类别对体素数、有效锚点、辅助权重及稀疏梯度诊断。loss_component_observations 给出每个量的实际观测步数；梯度诊断不按整轮步数稀释。若 AMP 缩放梯度非有限，该诊断步只记录 gradient_finite=0，其余梯度统计不作为有效观测。
+
+当前本地检查使用 CPU/合成数据；真实 CUDA/Mamba 与 BraTS 数据检查需按[服务器交接](../科研文档/任务交接/2026-12-07-BraTS2020混淆对比学习首轮训练.md)执行。[设计与筛选标准](../科研文档/experiments/brats2020/2026-12-07-SegMamba混淆类别对均衡对比学习方案.md)
+
 ## 一份文件，四种组合
 
 文件顶部的 `_comments` 保存各开关的中文说明，格式为名称到说明字符串的映射。该字段可修改或删除，解析后不会进入有效实验配置，也不参与父模型配置匹配。实际开关仍修改 `modules` 中的布尔值。文件保持标准 JSON，不支持 `//`、`#` 或 `/* ... */` 注释。
@@ -15,7 +62,7 @@
 | 仅深层旁路 | false | true | 原始基线权重，零更新转换 |
 | 联合模型 | true | true | 轻量模型权重，零更新转换 |
 
-`configs/` 仅保留 `segmamba.json` 和本说明。每次运行前修改同一份 JSON 的开关，不再为组合维护额外文件。初始六个模块均为 false；上表四组实验中其他模块均保持 false。省略字段表示 false，不表示继承父权重中该字段的值。新增旁路字段缺省时为 false，旧 checkpoint 无需转换。
+`configs/` 仅保留 `segmamba.json` 和本说明。每次运行前修改同一份 JSON 的开关，不再为组合维护额外文件。上表四组实验需删除当前 B 的 loss 字段，其他模块均保持 false。省略字段表示 false，不表示继承父权重中该字段的值。新增旁路字段缺省时为 false，旧 checkpoint 无需转换。
 
 旧说明曾记载四份配置已移至 [历史配置归档（缺件说明）](../科研文档/archive/README.md#历史配置缺件)，但当前工作树未找到该归档目录，原文件内容尚待从运行快照或历史版本核对；三个重复组合示例已移除。实际运行设置以各自的 `run.json` 和 checkpoint 为准，后续修改统一文件不会改变已完成实验的记录。
 

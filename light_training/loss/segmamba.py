@@ -5,6 +5,9 @@ import torch.nn.functional as F
 
 from light_training.loss.absent_region import absent_region_loss
 from light_training.loss.lesion_hard import lesion_hard_loss
+from light_training.loss.confusion_contrast import (
+    confusion_contrast_loss, contrast_weight, feature_gradient_diagnostics,
+)
 
 
 def region_dice_loss(logits, target):
@@ -23,7 +26,9 @@ def region_dice_loss(logits, target):
     return patch_loss.mean()
 
 
-def compute_training_loss(logits, target, config, *, absent=None, lesion_targets=None):
+def compute_training_loss(logits, target, config, *, absent=None, lesion_targets=None,
+                          features=None, contrast_head=None, epoch=None, absolute_step=None,
+                          gradient_scale=1.0):
     """Keep the baseline CE path and old loss addition order exactly as before."""
     loss = F.cross_entropy(logits, target)
     diagnostics = {"ce": loss.detach()}
@@ -46,4 +51,21 @@ def compute_training_loss(logits, target, config, *, absent=None, lesion_targets
         auxiliary, details = lesion_hard_loss(logits, target, lesion_targets, lesion_config)
         loss = loss + auxiliary
         diagnostics.update({"lesion_hard/" + key: value for key, value in details.items()})
+    contrast_config = config.get("loss", {}).get("confusion_contrast")
+    if contrast_config is not None:
+        weight = contrast_weight(contrast_config, epoch)
+        diagnostics["confusion_contrast/weight"] = logits.new_tensor(weight, dtype=torch.float32)
+        if weight:
+            if features is None or contrast_head is None or absolute_step is None:
+                raise ValueError("confusion_contrast requires features, a training head and an absolute step")
+            raw, details = confusion_contrast_loss(
+                features, logits, target, contrast_head, contrast_config,
+                seed=(config["seed"] + 1000003 * absolute_step) % (2**63 - 1))
+            auxiliary = weight * raw
+            interval = contrast_config["gradient_interval"]
+            if interval and absolute_step % interval == 0:
+                details.update(feature_gradient_diagnostics(loss, auxiliary, features, gradient_scale))
+            loss = loss + auxiliary
+            details["auxiliary"] = auxiliary.detach()
+            diagnostics.update({"confusion_contrast/" + key: value for key, value in details.items()})
     return loss, diagnostics
