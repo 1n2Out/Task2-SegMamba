@@ -44,13 +44,13 @@ B、C 分别拟合；线性分数大于 0 输出 4，小于 0 输出 1，恰为 
 
 回读 6 份 NIfTI，形状和仿射与原始真值匹配。B/C 相对同次 A 的 WT、TC 逐体素相同。两例合计 C 进行了 391 个 1→4 和 816 个 4→1 的翻转，计数与逐例表一致。A 对历史基线的两例三区域 Dice 最大绝对差约 0.00843 个百分点。冒烟模式的汇总不产生筛选结论。服务器测试套件通过 56 项。 [冒烟汇总](../../../results/brats2020/analysis/2026-12-06-core-et-t1ce-smoke/replay/evaluation/summary.json) · [掩膜回读](../../../results/brats2020/analysis/2026-12-06-core-et-t1ce-smoke/mask_verification.json)
 
-以下命令在仓库根目录运行，`$OUT` 指向新的冒烟目录，使用已选定的可见 GPU：
+以下为历史复现命令。先[恢复归档源码](../../archive/2026-12-07-ET探索/README.md#恢复运行目录)，`$OUT` 指向新的冒烟目录，`$BASELINE` 指向服务器原版权重所在的运行目录。
 
 ```bash
-python export_core_et.py --split train --limit 2 --output-dir "$OUT/train"
-python export_core_et.py --split val --limit 2 --output-dir "$OUT/val"
+python export_core_et.py --run-dir "$BASELINE" --split train --limit 2 --output-dir "$OUT/train"
+python export_core_et.py --run-dir "$BASELINE" --split val --limit 2 --output-dir "$OUT/val"
 python fit_core_et.py --train-export "$OUT/train" --output "$OUT/fit.json" --smoke
-python evaluate_core_et.py --export-dir "$OUT/val" --calibrator "$OUT/fit.json" --output-dir "$OUT/evaluation" --smoke
+python evaluate_core_et.py --reference-dir "$BASELINE/evaluation/val" --export-dir "$OUT/val" --calibrator "$OUT/fit.json" --output-dir "$OUT/evaluation" --smoke
 ```
 
 完整开发集运行使用独立目录，省略两个导出命令中的 `--limit` 及拟合、评价命令中的 `--smoke`。源队列与模型指纹在入口处校验。本轮全量结果如下。

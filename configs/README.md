@@ -1,6 +1,6 @@
 # SegMamba 统一配置
 
-更新：2026-12-05
+更新：2026-12-07
 
 `segmamba.json` 是可编辑的统一配置入口，BraTS2020 和 BraTS2021 都可使用。数据集由训练或评估脚本选择，配置文件仅描述实验模块以及可选的 `loss`、`refinement`。必须通过 `--config` 显式传入文件；不传时，新训练使用原始基线，评估恢复 checkpoint 中记录的设置。
 
@@ -21,7 +21,7 @@
 
 ## 训练父模型
 
-在 Linux 服务器项目根目录、现有训练环境中运行。以下为命令示例，本次改造未启动训练。
+命令示例在 Linux 服务器的项目根目录和训练环境中运行。
 
 训练原始基线时全部关闭；训练轻量父模型时仅将 `lightweight_decoder2` 设为 true。设置完成后，两者使用同一条命令：
 
@@ -58,9 +58,9 @@ BraTS2021 使用同一份 `segmamba.json`，将命令中的脚本和运行目录
 
 缺失区域损失仍使用可选的顶层 `loss` 字段。例如 BraTS2020 历史设置为 `"loss": {"absent_region": {"labels": [4], "channels": [3], "weight": 1.0, "topk_fraction": 0.0001}}`。删除整个 `loss` 字段即关闭该辅助损失；这项配置不属于六个模块布尔开关。添加字段时需在前一字段后补逗号，保持合法 JSON。参数调整后，训练、评估仍传入同一份 `configs/segmamba.json`。
 
-## 病灶均衡与困难区域联合监督（2026-12-05 新增）
+## 病灶均衡与困难区域联合监督
 
-这是待验证的第二项设计，仅修改训练损失，不增加推理参数。默认 `segmamba.json` 不含 `loss`，仍为原始基线。在同一文件中、`modules` 后添加顶层 `"loss": {"lesion_hard": {}}` 即可启用首轮默认值。六个模块保持 false，首轮不同时启用旧辅助损失。解析器会将下列全部默认参数写入有效配置、`run.json` 和 checkpoint；空对象不是未记录超参数。
+BraTS2020 首轮正式训练和 55 例验证集筛选已完成，当前配置未达参考门槛并已结项。这项可选配置只影响训练损失。复现时使用顶层 `"loss": {"lesion_hard": {}}` 启用首轮默认值，六个模块设为 false。解析器会将下列参数写入有效配置、`run.json` 和 checkpoint。[首轮验证结果](../科研文档/experiments/brats2020/2026-12-05-SegMamba病灶均衡与困难区域联合监督.md#正式验证与筛选结果)
 
 ```json
 "loss": {
@@ -78,7 +78,7 @@ BraTS2021 使用同一份 `segmamba.json`，将命令中的脚本和运行目录
 
 上面是需要合并到统一 JSON 的字段片段。`weight` 控制辅助总权重；`lesion_weight` / `hard_weight` 分别控制病灶和困难区域项。将 `hard_weight` 设为 0 得到仅病灶监督，将 `lesion_weight` 设为 0 得到仅困难区域监督，两者不能同时为 0。彻底关闭请删除 `loss.lesion_hard`；若没有其他损失，删除整个 `loss`。参数校验拒绝未知字段、非有限值和非法范围。
 
-同一配置适用于两个年份。训练、冒烟、评估示例（仅提供命令，尚未执行服务器训练）：
+同一配置适用于两个年份。以下为历史配置的复现命令。
 
 ```bash
 python -u train_brats2020.py --config configs/segmamba.json --smoke
@@ -106,12 +106,6 @@ python evaluate_brats2020.py evaluate --run-dir results/brats2020/segmamba-lesio
 
 `training.optimizer_updates` 是父模型历史训练更新数；`evaluation_optimizer_updates` 以及旁路 `surgery.optimizer_updates` 均为 0。冻结旁路的 `trainable_parameters` 为 0，实际模型大小看 `parameters`。当前实现不会用新 JSON 修改已保存的 checkpoint 配置。
 
-## 本次实现验证
+## 回归测试
 
-2026-12-05 新监督开发后，在完整 Conda 环境运行 `conda run -n segmamba-dev python -m pytest tests -q --disable-warnings`：54 项通过，另有 9 项 subtests 通过。新增 42 项检查覆盖独立损失数值、梯度方向、26 邻域与平滑权重、空/满 ET、单项消融、FP16 输入下的 FP32 计算、基线值及梯度精确一致、合成模型更新和 checkpoint，以及实际训练入口的批次附加字段、配置恢复、运行命名和后台配置传递。涉及训练入口的测试替换仓外数据 I/O；本地仅有 CPU，未执行 CUDA AMP 或真实 BraTS 冒烟。
-
-直接调用环境内 `python.exe` 跑完整套件时，曾在 MONAI 导入的 SciPy/skimage 依赖处发生进程中止；使用上述 `conda run` 完整环境后通过，未修改第三方库或放宽测试断言。
-
-本地 `segmamba-dev` 环境中，`python -m pytest tests/test_scale_lightweight.py tests/test_et_refinement.py -q` 通过 12 项测试。覆盖配置校验、旧配置缺省行为、组合配置匹配、严格父权重加载、旁路投影数值一致、保留权重一致、关闭后恢复父模型，以及原有 ET 细化回归。
-
-四组合结构检查使用真实卷积模块，Mamba 部分因本机没有 CUDA 扩展而使用 Identity 测试替身；各组合输出形状及有限值通过，旁路删除参数量为 23,887,872。此检查不代表完整 Mamba 推理或真实患者结果复现。服务器上的 CUDA 前向、正式权重和数据集复核尚未运行，本次未启动训练或重新评价内部测试集。
+在项目环境运行 `python -m pytest -q`，覆盖统一配置、父权重加载、冻结旁路和历史模块兼容性。数据与 CUDA 前向使用真实患者和父权重的证据见[实验索引](../科研文档/实验索引.md)。
