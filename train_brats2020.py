@@ -19,6 +19,7 @@ from torch.utils.data import DataLoader, Dataset
 from light_training.augment.train_augment import get_train_transforms
 from light_training.dataloading.base_data_loader import DataLoaderMultiProcess
 from light_training.early_stopping import EarlyStopping
+from light_training.loss.boundary_interface import prepare_boundary_interface_targets
 from light_training.loss.lesion_hard import prepare_lesion_hard_targets
 from light_training.loss.confusion_contrast import contrast_weight, make_contrast_head
 from light_training.loss.segmamba import compute_training_loss, region_dice_loss
@@ -88,6 +89,7 @@ class TrainingBatches(Dataset):
                     raise ValueError("Cannot assign sampling probability to an empty ET case group")
         self.region_absent = None
         self.lesion_hard = config.get("loss", {}).get("lesion_hard")
+        self.boundary_interface = "boundary_interface" in config.get("loss", {})
         absent_region = config.get("loss", {}).get("absent_region")
         if absent_region is not None:
             self.region_absent = np.array([
@@ -125,6 +127,8 @@ class TrainingBatches(Dataset):
             result += (self.region_absent[sampled["keys"]],)
         if self.lesion_hard is not None:
             result += (prepare_lesion_hard_targets(target, self.lesion_hard),)
+        if self.boundary_interface:
+            result += (prepare_boundary_interface_targets(target),)
         return result
 
 
@@ -154,8 +158,24 @@ def predict_volume(model, image, inferer):
     return np.moveaxis(prediction, 0, -1)
 
 
+def interface_surface_dice(prediction, label, spacing):
+    from monai.metrics import compute_surface_dice
+
+    regions = ("WT", "TC")
+    pred_masks, label_masks = (
+        torch.from_numpy(np.stack([np.isin(volume, REGIONS[region]) for region in regions]))[None]
+        for volume in (prediction, label)
+    )
+    values = compute_surface_dice(
+        pred_masks, label_masks, [2.0, 2.0], spacing=tuple(float(value) for value in spacing),
+        include_background=True,
+        use_subvoxels=False,
+    )[0].tolist()
+    return dict(zip(regions, (value if np.isfinite(value) else None for value in values)))
+
+
 @torch.inference_mode()
-def validate(model, volumes, inferer, config, epoch_dir, report_metadata=None):
+def validate(model, volumes, inferer, config, epoch_dir, report_metadata=None, *, surface_dice=False):
     model.eval()
     rows, timings = [], []
     benchmark = report_metadata is not None
@@ -176,6 +196,9 @@ def validate(model, volumes, inferer, config, epoch_dir, report_metadata=None):
         metadata = volumes.metadata[case_id]
         label_xyz = np.moveaxis(label, 0, -1)
         scores = evaluate_regions(prediction_xyz, label_xyz, metadata["spacing_xyz_mm"])
+        if surface_dice:
+            for region, value in interface_surface_dice(prediction_xyz, label_xyz, metadata["spacing_xyz_mm"]).items():
+                scores[region]["surface_dice_2mm"] = value
         scores["ET"]["target_voxels"] = int(np.count_nonzero(label_xyz == 4))
         scores["ET"]["prediction_voxels"] = int(np.count_nonzero(prediction_xyz == 4))
         rows.append(scores)
@@ -216,6 +239,17 @@ def validate(model, volumes, inferer, config, epoch_dir, report_metadata=None):
 
     columns = [(region, metric) for metric in METRICS for region in REGIONS]
     columns += [("ET", name) for name in ("target_voxels", "prediction_voxels")]
+    if surface_dice:
+        summary["surface_dice_2mm"] = {
+            "both_empty": "excluded", "one_empty": 0.0, "surface_weights": "voxel counts",
+        }
+        for region in ("WT", "TC"):
+            values = [row[region]["surface_dice_2mm"] for row in rows
+                      if row[region]["surface_dice_2mm"] is not None]
+            summary["surface_dice_2mm"][region] = {
+                "mean": float(np.mean(values)) if values else None, "n_valid": len(values),
+            }
+            columns.append((region, "surface_dice_2mm"))
     epoch_dir.mkdir(parents=True, exist_ok=True)
     with (epoch_dir / "per_patient.csv.tmp").open("w", newline="", encoding="utf-8") as stream:
         writer = csv.writer(stream)
@@ -326,6 +360,8 @@ def train(args, config, train_volumes, val_volumes, run_dir, model_factory=build
     batch_iterator = iter(loader)
     absent_config = config.get("loss", {}).get("absent_region")
     lesion_config = config.get("loss", {}).get("lesion_hard")
+    interface_config = config.get("loss", {}).get("boundary_interface")
+    log_loss_components = lesion_config is not None or contrast_config is not None or interface_config is not None
     for epoch in range(first_epoch, last_epoch + 1):
         model.train()
         if contrast_head is not None:
@@ -356,6 +392,7 @@ def train(args, config, train_volumes, val_volumes, run_dir, model_factory=build
                     features=features, contrast_head=contrast_head, epoch=epoch,
                     absolute_step=(epoch - 1) * steps_per_epoch + step - 1,
                     gradient_scale=scaler.get_scale(),
+                    interface_targets=batch[-1] if interface_config is not None else None,
                 )
             value = float(loss.detach())
             if not np.isfinite(value):
@@ -369,7 +406,7 @@ def train(args, config, train_volumes, val_volumes, run_dir, model_factory=build
             updates += scaler.get_scale() >= scale
             scheduler.step()
             loss_sum += value
-            if lesion_config is not None or contrast_config is not None:
+            if log_loss_components:
                 for name, component in details.items():
                     loss_components[name] = loss_components.get(name, 0.0) + float(component)
                     component_observations[name] = component_observations.get(name, 0) + 1
@@ -381,7 +418,7 @@ def train(args, config, train_volumes, val_volumes, run_dir, model_factory=build
         epoch_data = {"epoch": epoch, "train_loss": loss_sum / steps_per_epoch, "optimizer_updates": updates,
                       "seconds": time.perf_counter() - started, "lr": optimizer.param_groups[0]["lr"],
                       "validation_seconds": 0.0}
-        if lesion_config is not None or contrast_config is not None:
+        if log_loss_components:
             epoch_data["loss_components"] = {
                 name: total / component_observations[name] for name, total in loss_components.items()}
             epoch_data["loss_component_observations"] = component_observations
@@ -554,13 +591,16 @@ def main(
             elif loss_name == "confusion_contrast":
                 suffix = ("confusion-pair" if requested_experiment["loss"][loss_name]["sampling"] == "pair_balanced"
                           else "hard-contrast")
+            elif loss_name == "boundary_interface" and requested_experiment["loss"][loss_name]["normalization"] == "pooled":
+                suffix += "-pooled"
             enabled_modules.append(suffix)
     if enabled_modules:
         prefix = "smoke" if args.smoke else "segmamba"
         run_name = "-".join([prefix, *enabled_modules])
     if args.et_absent_probability is not None:
         run_name += f"-et-absent-{args.et_absent_probability}"
-    if config["seed"] != 42 or "confusion_contrast" in (requested_experiment or {}).get("loss", {}):
+    requested_losses = (requested_experiment or {}).get("loss", {})
+    if config["seed"] != 42 or {"confusion_contrast", "boundary_interface"} & requested_losses.keys():
         run_name += f"-seed{config['seed']}"
     run_dir = (args.run_dir or results_dir / run_name).resolve()
     run_dir.mkdir(parents=True, exist_ok=True)

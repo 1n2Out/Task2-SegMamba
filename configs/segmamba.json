@@ -1,6 +1,6 @@
 {
   "_comments": {
-    "usage": "当前配置用于 B 首轮唯一候选 P42：混淆类别对均衡对比学习，六个结构开关均关闭，启动时指定 --seed 42。第一阶段只新增这一组正式训练。删除 loss 字段恢复原始基线；本说明字段不参与实验配置。",
+    "usage": "当前配置用于 B 的 WT 外边界与 TC 内边界监督候选。六个结构开关均关闭，训练种子为 42。删除 loss 字段恢复原始基线。",
     "shallow_modality_fusion": "浅层自适应模态融合：在最后一级跳跃连接融合多模态信息；开启后需训练对应父模型。",
     "region_dice": "区域 Dice 监督：训练时增加 WT、TC、ET 区域监督；开启后需训练对应父模型。",
     "et_local_refinement": "ET 局部细化：仅在候选位置执行分类器；与 et_dense_refinement 互斥。",
@@ -9,10 +9,10 @@
     "encoder5_projection_bypass": "深层投影旁路：仅用于冻结评估，加载完整父权重后保留投影分支、移除主路，不更新权重；训练时必须为 false。",
     "evaluation": "评估时除深层旁路外，其余模块及 loss、refinement 必须匹配父 checkpoint；--run-dir 指向对应父模型目录。",
     "refinement": "可选顶层字段，仅在局部细化开启时使用，例如 {\"radius\": 2, \"margin\": 0.15}；关闭局部细化时删除该字段。",
-    "loss": "可选顶层字段，支持 absent_region、lesion_hard 或 confusion_contrast。confusion_contrast 首轮与其他辅助损失互斥；删除整个 loss 字段即关闭。",
+    "loss": "可选顶层字段，支持 absent_region、lesion_hard、confusion_contrast 和 boundary_interface。删除整个 loss 字段关闭辅助损失。",
     "lesion_hard": "病灶均衡与困难区域联合监督：历史候选已结束筛选，当前不启用。",
-    "confusion_contrast": "B 首轮固定 sampling=pair_balanced；hard 对照留待首轮结果后另行安排，本次不启动。辅助头仅参与训练，单独保存在 checkpoint 中。正式训练前 10 轮 CE，之后 10 轮逐渐启用。",
-    "smoke": "--smoke 会在独立运行快照中将对比预热改为 0、渐增改为 1、梯度诊断间隔改为 1，以便两轮检查覆盖辅助路径，不修改本文件。"
+    "confusion_contrast": "先前的混淆类别对均衡对比学习候选已结束筛选，复现时使用原运行快照。",
+    "boundary_interface": "训练期对增强后的真值界面构造欧氏半径 2 体素边界带。per_interface 分别归一化，pooled 合并求均值作为对照。"
   },
   "modules": {
     "shallow_modality_fusion": false,
@@ -23,16 +23,9 @@
     "encoder5_projection_bypass": false
   },
   "loss": {
-    "confusion_contrast": {
-      "sampling": "pair_balanced",
-      "samples_per_class": 128,
-      "hidden_channels": 64,
-      "projection_channels": 32,
-      "temperature": 0.1,
-      "weight": 0.01,
-      "warmup_epochs": 10,
-      "ramp_epochs": 10,
-      "gradient_interval": 250
+    "boundary_interface": {
+      "normalization": "per_interface",
+      "weight": 0.05
     }
   }
 }

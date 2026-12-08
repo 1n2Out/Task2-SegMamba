@@ -145,7 +145,8 @@ def evaluate(args, *, model_factory=None, model_name=None, data=brats2020_data):
         del checkpoint
         inferer = make_inferer(config, device)
         output.mkdir(parents=True, exist_ok=False)
-        summary = validate(model.to(device), volumes, inferer, config, output, report_metadata=report)
+        summary = validate(model.to(device), volumes, inferer, config, output, report_metadata=report,
+                           surface_dice=getattr(args, "surface_dice", False))
     print(f"{args.split} | {summary['n_patients']} patients | Mean Dice {summary['mean_dice']:.4f} | "
           f"Mean HD95 {summary['mean_hd95_mm']:.2f} mm | {output / 'summary.json'}")
 
@@ -165,6 +166,8 @@ def main(argv=None, *, model_factory=None, model_name=None, max_cpu_threads=None
                             choices=None if max_cpu_threads is None else range(1, max_cpu_threads + 1),
                             help="CPU math threads (default: %(default)s)")
     evaluation.add_argument("--save-predictions", action="store_true")
+    evaluation.add_argument("--surface-dice", action="store_true",
+                            help="Include 2 mm Surface Dice for WT and TC")
     evaluation.add_argument("--output-dir", type=Path)
     evaluation.add_argument("--config", type=Path,
                             help="Optional variant config; only encoder5_projection_bypass may differ from the checkpoint")

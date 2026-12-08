@@ -112,7 +112,7 @@ python -u train_brats2020.py
 
 ### 模块开关与消融
 
-统一入口为 [`configs/segmamba.json`](configs/segmamba.json)，BraTS2020 和 BraTS2021 共用这一份配置，用 `--config` 显式读取。当前文件为 **B 首轮混淆类别对均衡对比学习**：六个结构开关关闭，启用 loss.confusion_contrast；[启动与续跑说明](configs/README.md#b-首轮混淆类别对均衡对比学习)。新训练不传 `--config` 仍为原始基线。`configs/` 仅保留该文件和使用说明；旧配置归档目前缺件，见 [历史配置归档（缺件说明）](科研文档/archive/README.md#历史配置缺件)，后续组合直接修改统一文件。
+统一入口为 [`configs/segmamba.json`](configs/segmamba.json)，BraTS2020 和 BraTS2021 通过 `--config` 读取。当前配置启用 **WT 外边界与 TC 内边界监督**，六个结构开关均关闭。省略 `--config` 启动原始基线。 [分界监督配置及运行说明](configs/README.md#wt-外边界与-tc-内边界监督) · [历史配置归档](科研文档/archive/README.md#历史配置缺件)
 
 `lightweight_decoder2` 启用轻量末级解码器，`encoder5_projection_bypass` 启用深层投影旁路。启用实验开关时，默认训练目录名包含启用的选项。浅层融合、区域监督、ET 细化及辅助损失的历史配置见[其他模块和可选参数](configs/README.md#其他模块和可选参数)。
 

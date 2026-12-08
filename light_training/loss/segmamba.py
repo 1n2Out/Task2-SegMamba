@@ -4,6 +4,7 @@ import torch
 import torch.nn.functional as F
 
 from light_training.loss.absent_region import absent_region_loss
+from light_training.loss.boundary_interface import boundary_interface_loss
 from light_training.loss.lesion_hard import lesion_hard_loss
 from light_training.loss.confusion_contrast import (
     confusion_contrast_loss, contrast_weight, feature_gradient_diagnostics,
@@ -28,7 +29,7 @@ def region_dice_loss(logits, target):
 
 def compute_training_loss(logits, target, config, *, absent=None, lesion_targets=None,
                           features=None, contrast_head=None, epoch=None, absolute_step=None,
-                          gradient_scale=1.0):
+                          gradient_scale=1.0, interface_targets=None):
     """Keep the baseline CE path and old loss addition order exactly as before."""
     loss = F.cross_entropy(logits, target)
     diagnostics = {"ce": loss.detach()}
@@ -68,4 +69,11 @@ def compute_training_loss(logits, target, config, *, absent=None, lesion_targets
             loss = loss + auxiliary
             details["auxiliary"] = auxiliary.detach()
             diagnostics.update({"confusion_contrast/" + key: value for key, value in details.items()})
+    interface_config = config.get("loss", {}).get("boundary_interface")
+    if interface_config is not None:
+        if interface_targets is None:
+            raise ValueError("boundary_interface requires targets prepared after spatial augmentation")
+        auxiliary, details = boundary_interface_loss(logits, target, interface_targets, interface_config)
+        loss = loss + auxiliary
+        diagnostics.update({"boundary_interface/" + key: value for key, value in details.items()})
     return loss, diagnostics

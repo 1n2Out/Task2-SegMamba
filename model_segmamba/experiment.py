@@ -3,6 +3,7 @@
 import math
 from copy import deepcopy
 
+from light_training.loss.boundary_interface import normalize_boundary_interface
 from light_training.loss.lesion_hard import normalize_lesion_hard
 from light_training.loss.confusion_contrast import normalize_confusion_contrast
 from model_segmamba.et_refinement import DEFAULT_MARGIN, DEFAULT_RADIUS
@@ -54,8 +55,9 @@ def normalize_experiment(experiment):
         settings["refinement"] = {"radius": radius, "margin": margin}
     if "loss" in experiment:
         loss = experiment["loss"]
-        if not isinstance(loss, dict) or not loss or loss.keys() - {"absent_region", "lesion_hard", "confusion_contrast"}:
-            raise ValueError("The loss object accepts absent_region, lesion_hard or confusion_contrast; omit it to disable")
+        supported_losses = {"absent_region", "lesion_hard", "confusion_contrast", "boundary_interface"}
+        if not isinstance(loss, dict) or not loss or loss.keys() - supported_losses:
+            raise ValueError("The loss object accepts " + ", ".join(sorted(supported_losses)) + "; omit it to disable")
         settings["loss"] = deepcopy(loss)
         if "absent_region" in loss:
             region = loss["absent_region"]
@@ -71,6 +73,10 @@ def normalize_experiment(experiment):
             settings["loss"]["confusion_contrast"] = normalize_confusion_contrast(loss["confusion_contrast"])
             if len(loss) != 1 or settings["modules"]["region_dice"]:
                 raise ValueError("confusion_contrast first-stage runs require CE without other auxiliary losses")
+        if "boundary_interface" in loss:
+            settings["loss"]["boundary_interface"] = normalize_boundary_interface(loss["boundary_interface"])
+            if len(loss) != 1 or settings["modules"]["region_dice"]:
+                raise ValueError("boundary_interface requires CE without other auxiliary losses")
     return settings
 
 

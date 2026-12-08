@@ -1,14 +1,35 @@
 # SegMamba 统一配置
 
-更新：2026-12-07
+更新日期 2026-12-08
 
 `segmamba.json` 是可编辑的统一配置入口，BraTS2020 和 BraTS2021 都可使用。数据集由训练或评估脚本选择，配置文件仅描述实验模块以及可选的 `loss`、`refinement`。必须通过 `--config` 显式传入文件；不传时，新训练使用原始基线，评估恢复 checkpoint 中记录的设置。
 
-**当前文件已配置 B 首轮候选**：六个结构开关为 false，loss.confusion_contrast.sampling 为 pair_balanced。直接传入当前文件会训练一个候选；不会同时启动普通困难采样对照。复现下方轻量化或其他历史实验前，应先删除当前 loss 字段，再按相应说明设置。
+当前配置启用 B 的分界监督候选，六个结构开关为 false。复现轻量化或其他历史实验时，按相应说明替换或删除当前 `loss` 字段。
 
-## B 首轮混淆类别对均衡对比学习
+## WT 外边界与 TC 内边界监督
 
-当前方案只增加训练期辅助约束。原分割网络的参数键与普通推理返回值保持兼容；每步按需返回 decoder1 特征。投影头为 48→64→32，共 5,216 个训练参数，单独保存在 checkpoint 的 contrast_head 中；model 中只保存分割网络。优化器和续跑包含辅助头，评估严格加载 model，不构建或调用辅助头。
+外界面取增强后真值中肿瘤与背景的共面相邻体素，内界面取水肿与核心的共面相邻体素。将两个界面各扩展到欧氏距离 2 个体素，内界面的监督限于真值 WT 内。复用四类 logits 计算二元交叉熵，外界面区分背景与肿瘤，内界面在肿瘤内区分水肿与核心。总损失为四类 CE 加 0.05 倍的界面辅助损失。2 个体素指增强后网格中的距离，验证仍以原始图像几何计算 2 mm Surface Dice。
+
+`per_interface` 分别求两个界面的均值，并在存在的界面上等权平均。`pooled` 将两个界面的所有监督项合并求均值。两个配置使用相同的界面带、分类目标和权重。若一个体素同时位于两个界面带内，它参与两种分类目标。逐轮记录 `boundary_interface/wt_outer`、`tc_inner`、两类有效体素数及加权辅助损失。辅助项直接使用分割输出，评估只加载分割模型。
+
+当前配置的独立短程检查及正式训练命令如下。正式目录为 `results/brats2020/segmamba-boundary-interface-seed42`。
+
+```bash
+python -u train_brats2020.py --config configs/segmamba.json --seed 42 --smoke
+python -u train_brats2020.py --config configs/segmamba.json --seed 42 --background
+```
+
+续跑使用 `--resume --run-dir results/brats2020/segmamba-boundary-interface-seed42`。候选通过初筛后，将 `normalization` 改为 `pooled` 可运行对照，默认目录为 `segmamba-boundary-interface-pooled-seed42`。
+
+```bash
+python evaluate_brats2020.py evaluate --run-dir results/brats2020/segmamba-boundary-interface-seed42 --split val --surface-dice --save-predictions
+```
+
+`--surface-dice` 将 WT 和 TC 的 2 mm Surface Dice 写入逐例表及汇总，按表面体素等权，双空病例排除，单侧为空记 0。验证选模仍使用三区域宏 Dice。
+
+## 历史混淆类别对均衡对比学习
+
+P42 已结束筛选。复现时先用下面的参数替换统一配置的 `loss` 字段。训练按需返回 decoder1 特征，投影头 48→64→32，共 5,216 个训练参数，单独保存在 checkpoint 的 `contrast_head` 中。续跑恢复投影头，评估加载 checkpoint 的 `model`。
 
     "loss": {
       "confusion_contrast": {
@@ -34,7 +55,7 @@ Linux 服务器上先运行独立的两轮短程检查：
 
 该命令默认写入 results/brats2020/smoke-confusion-pair-seed42。为了使两轮检查实际覆盖辅助损失，smoke 运行快照会将 warmup_epochs/ramp_epochs/gradient_interval 改为 0/1/1；正式 JSON 不变。smoke 的更新次数、学习率过程和结果不能作为正式方法效果。
 
-真实短程检查通过后，第一阶段仅启动这一次完整训练：
+历史首轮完整训练命令如下。
 
     python -u train_brats2020.py --config configs/segmamba.json --seed 42 --background
 
@@ -49,7 +70,7 @@ Linux 服务器上先运行独立的两轮短程检查：
 
 逐轮 history 记录损失分项、可用/实际选中的 4×4 类别对体素数、有效锚点、辅助权重及稀疏梯度诊断。loss_component_observations 给出每个量的实际观测步数；梯度诊断不按整轮步数稀释。若 AMP 缩放梯度非有限，该诊断步只记录 gradient_finite=0，其余梯度统计不作为有效观测。
 
-当前本地检查使用 CPU/合成数据；真实 CUDA/Mamba 与 BraTS 数据检查需按[服务器交接](../科研文档/任务交接/2026-12-07-BraTS2020混淆对比学习首轮训练.md)执行。[设计与筛选标准](../科研文档/experiments/brats2020/2026-12-07-SegMamba混淆类别对均衡对比学习方案.md)
+短程检查、完整运行及筛选结果已记录。 [服务器交接](../科研文档/任务交接/2026-12-07-BraTS2020混淆对比学习首轮训练.md) · [设计与筛选结果](../科研文档/experiments/brats2020/2026-12-07-SegMamba混淆类别对均衡对比学习方案.md)
 
 ## 一份文件，四种组合
 
