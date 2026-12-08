@@ -1,0 +1,535 @@
+{
+  "split": "val",
+  "n_patients": 55,
+  "manifest_sha256": "947f8678605903ce2abf686cf93eddfb4a4357d9c6539ddd67f983fddd5d8ca7",
+  "bootstrap": {
+    "draws": 10000,
+    "seed": 42,
+    "direction": "P42 minus baseline"
+  },
+  "checkpoints": {
+    "baseline": {
+      "path": "results/brats2020/segmamba-baseline/best.pth",
+      "epoch": 100,
+      "sha256": "c169a9a70ec315ef1ad2528b53e9da6422b0e46f4409f9d44766c61ec83d047d"
+    },
+    "candidate": {
+      "path": "results/brats2020/segmamba-confusion-pair-seed42/best.pth",
+      "epoch": 100,
+      "sha256": "e6727b94b6c5950cf31c7a9c9abc8a4b05cef382b9fa2ccb4f23d9829ea322de"
+    }
+  },
+  "scoring_sources": {
+    "baseline": "results/brats2020/analysis/2026-12-02-small-et-val/baseline",
+    "candidate": "results/brats2020/segmamba-confusion-pair-seed42/evaluation/val"
+  },
+  "fixed_et_groups": {
+    "path": "科研文档/experiments/brats2020/2026-12-02-BraTS2020小增强区漏检诊断/patients.csv",
+    "sha256": "5b0b27c83f5c0f03389ccbc9fad15f86b7af188b197cf304dc93b7c58e2a1023"
+  },
+  "overall": {
+    "macro_dice_percent": {
+      "baseline": 81.57637590156943,
+      "candidate": 81.76867707180664,
+      "n_patients": 55,
+      "mean_delta": 0.19230117023723256,
+      "ci95": [
+        -0.3895833321204877,
+        0.8549186064142624
+      ]
+    },
+    "macro_hd95_mm": {
+      "baseline": 12.626558214757441,
+      "candidate": 12.499884195692722,
+      "n_patients": 55,
+      "mean_delta": -0.12667401906472073,
+      "ci95": [
+        -0.372956808195986,
+        0.11159462679210143
+      ]
+    },
+    "WT_dice_percent": {
+      "baseline": 90.99952009386426,
+      "candidate": 90.87768881601328,
+      "n_patients": 55,
+      "mean_delta": -0.12183127785101017,
+      "ci95": [
+        -0.8436072649921218,
+        0.4677961517860722
+      ]
+    },
+    "WT_hd95_mm": {
+      "baseline": 4.292253261260508,
+      "candidate": 4.2937553829300175,
+      "n_patients": 55,
+      "mean_delta": 0.0015021216695095072,
+      "ci95": [
+        -0.3376829741393726,
+        0.429029016879907
+      ]
+    },
+    "TC_dice_percent": {
+      "baseline": 82.14678117072312,
+      "candidate": 81.88115995139265,
+      "n_patients": 55,
+      "mean_delta": -0.26562121933046384,
+      "ci95": [
+        -1.4149269977054224,
+        0.7271209877513244
+      ]
+    },
+    "TC_hd95_mm": {
+      "baseline": 7.297272239579872,
+      "candidate": 7.160893090545651,
+      "n_patients": 55,
+      "mean_delta": -0.13637914903422227,
+      "ci95": [
+        -0.6106348316045199,
+        0.29103369901827325
+      ]
+    },
+    "ET_dice_percent": {
+      "baseline": 71.58282644012087,
+      "candidate": 72.54718244801403,
+      "n_patients": 55,
+      "mean_delta": 0.9643560078931658,
+      "ci95": [
+        -0.027210431123885926,
+        2.202147893646373
+      ]
+    },
+    "ET_hd95_mm": {
+      "baseline": 26.290149143431943,
+      "candidate": 26.0450041136025,
+      "n_patients": 55,
+      "mean_delta": -0.24514502982944827,
+      "ci95": [
+        -0.6426186671378156,
+        0.07270690885254708
+      ]
+    }
+  },
+  "positive_et": {
+    "macro_dice_percent": {
+      "baseline": 82.8874869754243,
+      "candidate": 83.30555511778657,
+      "n_patients": 50,
+      "mean_delta": 0.41806814236228496,
+      "ci95": [
+        -0.12833774066709205,
+        1.0713760588210377
+      ]
+    },
+    "ET_dice_percent": {
+      "baseline": 74.74110908413294,
+      "candidate": 75.80190069281544,
+      "n_patients": 50,
+      "mean_delta": 1.0607916086824825,
+      "ci95": [
+        -0.021097017460736618,
+        2.422287656750477
+      ]
+    },
+    "ET_hd95_mm": {
+      "baseline": 6.531444209608376,
+      "candidate": 6.261784676795982,
+      "n_patients": 50,
+      "mean_delta": -0.26965953281239313,
+      "ci95": [
+        -0.705795177571259,
+        0.07651310544995234
+      ]
+    }
+  },
+  "small_et": {
+    "ET_dice_percent": {
+      "baseline": 63.31890254094017,
+      "candidate": 65.62200143850666,
+      "n_patients": 25,
+      "mean_delta": 2.3030988975664943,
+      "ci95": [
+        0.21567667881964453,
+        4.913922276694113
+      ]
+    },
+    "ET_precision_percent": {
+      "baseline": 72.93247365025285,
+      "candidate": 72.39313817526133,
+      "n_patients": 25,
+      "mean_delta": -0.5393354749915338,
+      "ci95": [
+        -3.6554280605502654,
+        2.3872724513935792
+      ]
+    },
+    "ET_recall_percent": {
+      "baseline": 64.75281031542508,
+      "candidate": 65.96704317498288,
+      "n_patients": 25,
+      "mean_delta": 1.2142328595578018,
+      "ci95": [
+        -0.453932359629978,
+        3.367122466724012
+      ]
+    },
+    "ET_hd95_mm": {
+      "baseline": 10.755079731845749,
+      "candidate": 10.219530527261979,
+      "n_patients": 25,
+      "mean_delta": -0.5355492045837706,
+      "ci95": [
+        -1.368703858703437,
+        0.1454832147740816
+      ]
+    }
+  },
+  "et_events": {
+    "positive_empty_prediction": {
+      "denominator": 50,
+      "baseline": 0,
+      "candidate": 0,
+      "new": [],
+      "resolved": [],
+      "persistent": [],
+      "rate_delta_pp": {
+        "n_patients": 50,
+        "mean_delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "positive_zero_overlap": {
+      "denominator": 50,
+      "baseline": 0,
+      "candidate": 1,
+      "new": [
+        "BraTS20_Training_323"
+      ],
+      "resolved": [],
+      "persistent": [],
+      "rate_delta_pp": {
+        "n_patients": 50,
+        "mean_delta": 2.0,
+        "ci95": [
+          0.0,
+          6.0
+        ]
+      }
+    },
+    "negative_false_positive": {
+      "denominator": 5,
+      "baseline": 3,
+      "candidate": 3,
+      "new": [],
+      "resolved": [],
+      "persistent": [
+        "BraTS20_Training_272",
+        "BraTS20_Training_281",
+        "BraTS20_Training_330"
+      ],
+      "rate_delta_pp": {
+        "n_patients": 5,
+        "mean_delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    }
+  },
+  "negative_et_fp_mm3": {
+    "baseline": 8827.0,
+    "candidate": 7221.0,
+    "limit": 9709.7,
+    "total_delta": -1606.0,
+    "total_delta_ci95": [
+      -4916.0,
+      76.0
+    ],
+    "by_case": {
+      "BraTS20_Training_268": {
+        "baseline": 0.0,
+        "candidate": 0.0
+      },
+      "BraTS20_Training_272": {
+        "baseline": 418.0,
+        "candidate": 440.0
+      },
+      "BraTS20_Training_281": {
+        "baseline": 8169.0,
+        "candidate": 6525.0
+      },
+      "BraTS20_Training_321": {
+        "baseline": 0.0,
+        "candidate": 0.0
+      },
+      "BraTS20_Training_330": {
+        "baseline": 240.0,
+        "candidate": 256.0
+      }
+    }
+  },
+  "macro_dice_patient_deltas_pp": {
+    "improved": 28,
+    "declined": 27,
+    "tied": 0,
+    "quantiles": {
+      "min": -6.012383618043984,
+      "q25": -0.416087405073732,
+      "median": 0.024675374211639678,
+      "q75": 0.26452274968130496,
+      "max": 10.110694673189784
+    },
+    "top_three": [
+      {
+        "patient_id": "BraTS20_Training_148",
+        "delta_pp": 10.110694673189784
+      },
+      {
+        "patient_id": "BraTS20_Training_250",
+        "delta_pp": 9.187693701020578
+      },
+      {
+        "patient_id": "BraTS20_Training_086",
+        "delta_pp": 3.8407355310542606
+      }
+    ],
+    "worst_three": [
+      {
+        "patient_id": "BraTS20_Training_268",
+        "delta_pp": -6.012383618043984
+      },
+      {
+        "patient_id": "BraTS20_Training_330",
+        "delta_pp": -4.538265055316856
+      },
+      {
+        "patient_id": "BraTS20_Training_298",
+        "delta_pp": -3.9555390251493137
+      }
+    ],
+    "after_excluding_top_three": {
+      "baseline": 83.91420277425317,
+      "candidate": 83.67261509074902,
+      "n_patients": 52,
+      "mean_delta": -0.24158768350416984,
+      "ci95": [
+        -0.6432439718222137,
+        0.12211918772279637
+      ]
+    }
+  },
+  "confusion_mean_percent_by_true_label": [
+    {
+      "true_label": 0,
+      "predicted_label": 0,
+      "n_patients": 55,
+      "baseline_percent": 99.92714354282921,
+      "candidate_percent": 99.93678287622825,
+      "mean_delta": 0.009639333399000418,
+      "ci95": [
+        0.002924368186860336,
+        0.02068812642964098
+      ]
+    },
+    {
+      "true_label": 0,
+      "predicted_label": 1,
+      "n_patients": 55,
+      "baseline_percent": 0.0063954896788784785,
+      "candidate_percent": 0.004228736414394095,
+      "mean_delta": -0.002166753264484382,
+      "ci95": [
+        -0.004115531918733389,
+        -0.0008196714794965271
+      ]
+    },
+    {
+      "true_label": 0,
+      "predicted_label": 2,
+      "n_patients": 55,
+      "baseline_percent": 0.05463642402266281,
+      "candidate_percent": 0.05094628909054901,
+      "mean_delta": -0.0036901349321137936,
+      "ci95": [
+        -0.0063965303892291984,
+        -0.0012071175389805255
+      ]
+    },
+    {
+      "true_label": 0,
+      "predicted_label": 4,
+      "n_patients": 55,
+      "baseline_percent": 0.011824543469219989,
+      "candidate_percent": 0.008042098266818641,
+      "mean_delta": -0.00378244520240135,
+      "ci95": [
+        -0.010687161248831277,
+        -0.00012542939569476348
+      ]
+    },
+    {
+      "true_label": 1,
+      "predicted_label": 0,
+      "n_patients": 55,
+      "baseline_percent": 5.192460178307475,
+      "candidate_percent": 4.831190251153567,
+      "mean_delta": -0.3612699271539081,
+      "ci95": [
+        -2.315394482782204,
+        0.8425292329194948
+      ]
+    },
+    {
+      "true_label": 1,
+      "predicted_label": 1,
+      "n_patients": 55,
+      "baseline_percent": 68.19724969643882,
+      "candidate_percent": 66.98609580155289,
+      "mean_delta": -1.2111538948859448,
+      "ci95": [
+        -3.176183752891686,
+        0.9065088314084652
+      ]
+    },
+    {
+      "true_label": 1,
+      "predicted_label": 2,
+      "n_patients": 55,
+      "baseline_percent": 14.018001527580823,
+      "candidate_percent": 15.329560369806337,
+      "mean_delta": 1.3115588422255198,
+      "ci95": [
+        0.03563875482617159,
+        2.790316390237491
+      ]
+    },
+    {
+      "true_label": 1,
+      "predicted_label": 4,
+      "n_patients": 55,
+      "baseline_percent": 12.592288597672887,
+      "candidate_percent": 12.853153577487223,
+      "mean_delta": 0.26086497981433315,
+      "ci95": [
+        -0.09967472014803444,
+        0.668101645480524
+      ]
+    },
+    {
+      "true_label": 2,
+      "predicted_label": 0,
+      "n_patients": 55,
+      "baseline_percent": 15.934510559616454,
+      "candidate_percent": 16.72220022042901,
+      "mean_delta": 0.7876896608125592,
+      "ci95": [
+        0.1175961797210534,
+        1.5744234425319787
+      ]
+    },
+    {
+      "true_label": 2,
+      "predicted_label": 1,
+      "n_patients": 55,
+      "baseline_percent": 4.841326640434129,
+      "candidate_percent": 4.142496338344048,
+      "mean_delta": -0.6988303020900801,
+      "ci95": [
+        -1.3025404505360647,
+        -0.16237570009718622
+      ]
+    },
+    {
+      "true_label": 2,
+      "predicted_label": 2,
+      "n_patients": 55,
+      "baseline_percent": 76.31123149962228,
+      "candidate_percent": 76.0025552717976,
+      "mean_delta": -0.30867622782467613,
+      "ci95": [
+        -1.169907966861909,
+        0.4542218581558623
+      ]
+    },
+    {
+      "true_label": 2,
+      "predicted_label": 4,
+      "n_patients": 55,
+      "baseline_percent": 2.9129313003271315,
+      "candidate_percent": 3.132748169429331,
+      "mean_delta": 0.21981686910219753,
+      "ci95": [
+        0.036267335751235974,
+        0.42353039390753044
+      ]
+    },
+    {
+      "true_label": 4,
+      "predicted_label": 0,
+      "n_patients": 50,
+      "baseline_percent": 9.467947879688124,
+      "candidate_percent": 9.296625794550831,
+      "mean_delta": -0.17132208513729374,
+      "ci95": [
+        -1.1899413437082529,
+        0.6828891118927862
+      ]
+    },
+    {
+      "true_label": 4,
+      "predicted_label": 1,
+      "n_patients": 50,
+      "baseline_percent": 6.9627274037824485,
+      "candidate_percent": 6.8717858823843825,
+      "mean_delta": -0.09094152139806605,
+      "ci95": [
+        -0.7011265504271341,
+        0.48451085088451
+      ]
+    },
+    {
+      "true_label": 4,
+      "predicted_label": 2,
+      "n_patients": 50,
+      "baseline_percent": 6.635860236412896,
+      "candidate_percent": 6.312645798275269,
+      "mean_delta": -0.3232144381376267,
+      "ci95": [
+        -1.0502851949538992,
+        0.4157066230402814
+      ]
+    },
+    {
+      "true_label": 4,
+      "predicted_label": 4,
+      "n_patients": 50,
+      "baseline_percent": 76.93346448011654,
+      "candidate_percent": 77.51894252478952,
+      "mean_delta": 0.5854780446729877,
+      "ci95": [
+        -0.28854401993020007,
+        1.686646798513853
+      ]
+    }
+  ],
+  "screening": {
+    "all_passed": false,
+    "checks": {
+      "overall_macro_dice_gain_at_least_0_50_pp": false,
+      "positive_macro_dice_improves": true,
+      "small_et_dice_delta_at_least_minus_0_50_pp": true,
+      "positive_empty_prediction_does_not_increase": true,
+      "positive_zero_overlap_does_not_increase": false,
+      "negative_false_positive_does_not_increase": true,
+      "negative_fp_volume_at_most_110_percent": true,
+      "positive_et_hd95_at_most_110_percent": true
+    }
+  },
+  "server_report": {
+    "path": "results/brats2020/segmamba-confusion-pair-seed42/comparison/validation/comparison.json",
+    "sha256": "14eac4d004ca7eab8f3d952593b4173f7c44639e068b486f3995b357b0e6771c"
+  }
+}
