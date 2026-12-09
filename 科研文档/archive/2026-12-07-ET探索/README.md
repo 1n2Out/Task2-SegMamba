@@ -2,7 +2,7 @@
 
 归档日期：2026-12-07
 
-病灶均衡与困难区域联合监督、核心内 T1ce 校正、固定 2 mm 分数差加距离校正均已结束筛选。2 mm 校正的五折留出小 ET Dice 相对原版 −0.153 个百分点、相对仅用分数差 +0.035 个百分点，两项均未达继续投入门槛。保留原始 SegMamba，完整训练使用 0/4 是指 12 月 7 日登记的这轮探索。[探索实验索引](../../实验索引.md#第二项创新候选) · [2 mm 去留判断](../../experiments/brats2020/2026-12-07-BraTS2020-2mm候选可分性诊断.md#去留判断)
+病灶均衡与困难区域联合监督、核心内 T1ce 校正、固定 2 mm 分数差加距离校正均已结束筛选。2 mm 校正的五折留出小 ET Dice 相对原版 −0.153 个百分点、相对仅用分数差 +0.035 个百分点，两项均未达继续投入门槛。保留原始 SegMamba，完整训练使用 0/4 是指 12 月 7 日登记的这轮探索。[探索实验索引](../../实验索引.md#第二项创新候选) · [2 mm 去留判断](../../experiments/B/brats2020/2026-12-07-BraTS2020-2mm候选可分性诊断.md#去留判断)
 
 ## 已完成的服务器交接
 
@@ -16,9 +16,9 @@
 | 用途 | 归档文件 | 运行产物与口径 |
 |---|---|---|
 | 早期逐滑窗候选与增强审计 | [audit_et_candidates.py](scripts/audit_et_candidates.py) · [audit_et_augmentation.py](scripts/audit_et_augmentation.py) | [候选区检查](../2026-12-05-研究整理/experiments/brats2020/2026-12-02-SegMamba局部细化候选区检查.md) |
-| 冻结核心内 T1ce 校正 | [export_core_et.py](scripts/export_core_et.py) · [fit_core_et.py](scripts/fit_core_et.py) · [evaluate_core_et.py](scripts/evaluate_core_et.py) · [回归测试](scripts/tests/test_core_et.py) | [核心内校正记录](../../experiments/brats2020/2026-12-06-SegMamba核心内T1ce增强区校正方案.md) |
-| 2 mm 可达性与错误归因 | [audit_et_reachability.py](scripts/audit_et_reachability.py) · [回归测试](scripts/tests/test_et_reachability.py) | [第一阶段记录](../../experiments/brats2020/2026-12-07-BraTS2020局部纠错可达性诊断与一周计划.md) |
-| 2 mm 冻结阈值与五折筛选 | [export_et_candidate_scores.py](scripts/export_et_candidate_scores.py) · [audit_et_separability.py](scripts/audit_et_separability.py) | [第二阶段记录](../../experiments/brats2020/2026-12-07-BraTS2020-2mm候选可分性诊断.md) |
+| 冻结核心内 T1ce 校正 | [export_core_et.py](scripts/export_core_et.py) · [fit_core_et.py](scripts/fit_core_et.py) · [evaluate_core_et.py](scripts/evaluate_core_et.py) · [回归测试](scripts/tests/test_core_et.py) | [核心内校正记录](../../experiments/B/brats2020/2026-12-06-SegMamba核心内T1ce增强区校正方案.md) |
+| 2 mm 可达性与错误归因 | [audit_et_reachability.py](scripts/audit_et_reachability.py) · [回归测试](scripts/tests/test_et_reachability.py) | [第一阶段记录](../../experiments/B/brats2020/2026-12-07-BraTS2020局部纠错可达性诊断与一周计划.md) |
+| 2 mm 冻结阈值与五折筛选 | [export_et_candidate_scores.py](scripts/export_et_candidate_scores.py) · [audit_et_separability.py](scripts/audit_et_separability.py) | [第二阶段记录](../../experiments/B/brats2020/2026-12-07-BraTS2020-2mm候选可分性诊断.md) |
 
 服务器结果目录为 `/home/hzh/hwh/SegMamba/results/brats2020/analysis/`。核对结果时可直接读取 `2026-12-07-et-reachability/summary.json` 和 `2026-12-07-et-separability/summary.json`，以及相应的逐患者表。第二阶段的分数和登记快照位于同级 `2026-12-07-et-separability-scores/`。
 
