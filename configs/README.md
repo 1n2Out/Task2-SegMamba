@@ -1,10 +1,10 @@
 # SegMamba 统一配置
 
-更新日期 2026-12-08
+更新日期 2026-12-09
 
 `segmamba.json` 是可编辑的统一配置入口，BraTS2020 和 BraTS2021 都可使用。数据集由训练或评估脚本选择，配置文件仅描述实验模块以及可选的 `loss`、`refinement`。必须通过 `--config` 显式传入文件；不传时，新训练使用原始基线，评估恢复 checkpoint 中记录的设置。
 
-当前配置启用 B 的分界监督候选，六个结构开关为 false。复现轻量化或其他历史实验时，按相应说明替换或删除当前 `loss` 字段。
+统一 JSON 保留已结项的分界监督配置，六个结构开关为 false，便于复现完成的 seed 42 运行。复现轻量化或其他历史实验时，按相应说明替换或删除 `loss` 字段。 [正式训练与筛选结果](../科研文档/experiments/2026-12-08-SegMamba分界监督与两年验证集诊断.md#独立验证与配对结果)
 
 ## WT 外边界与 TC 内边界监督
 
@@ -12,14 +12,14 @@
 
 `per_interface` 分别求两个界面的均值，并在存在的界面上等权平均。`pooled` 将两个界面的所有监督项合并求均值。两个配置使用相同的界面带、分类目标和权重。若一个体素同时位于两个界面带内，它参与两种分类目标。逐轮记录 `boundary_interface/wt_outer`、`tc_inner`、两类有效体素数及加权辅助损失。辅助项直接使用分割输出，评估只加载分割模型。
 
-当前配置的独立短程检查及正式训练命令如下。正式目录为 `results/brats2020/segmamba-boundary-interface-seed42`。
+复现该候选的短程检查和正式训练命令如下。已有正式结果位于 `results/brats2020/segmamba-boundary-interface-seed42`，重新运行使用新的 `--run-dir`。
 
 ```bash
 python -u train_brats2020.py --config configs/segmamba.json --seed 42 --smoke
 python -u train_brats2020.py --config configs/segmamba.json --seed 42 --background
 ```
 
-续跑使用 `--resume --run-dir results/brats2020/segmamba-boundary-interface-seed42`。候选通过初筛后，将 `normalization` 改为 `pooled` 可运行对照，默认目录为 `segmamba-boundary-interface-pooled-seed42`。
+续跑时使用 `--resume --run-dir` 指向实际运行目录。`pooled` 对照保留在配置接口中。正式候选未达到初筛线，本轮在分别归一化候选处结项。
 
 ```bash
 python evaluate_brats2020.py evaluate --run-dir results/brats2020/segmamba-boundary-interface-seed42 --split val --surface-dice --save-predictions

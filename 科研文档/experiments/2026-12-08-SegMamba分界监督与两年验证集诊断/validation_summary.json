@@ -1,0 +1,356 @@
+{
+  "dataset": "BraTS2020",
+  "split": "val",
+  "n_patients": 55,
+  "manifest_sha256": "947f8678605903ce2abf686cf93eddfb4a4357d9c6539ddd67f983fddd5d8ca7",
+  "candidate_git_commit": "71d1531b83045c1ec545456c0c21ded3d7acbd21",
+  "source_reports": {
+    "comparison": {
+      "path": "results/brats2020/segmamba-boundary-interface-seed42/comparison/validation/comparison.json",
+      "sha256": "0f8ca0a517d5cd2b939997444615518214227683c840f9cbaf1226267beb555b"
+    },
+    "baseline": "results/brats2020/analysis/2026-12-02-small-et-val/baseline/summary.json",
+    "candidate": "results/brats2020/segmamba-boundary-interface-seed42/evaluation/val/summary.json"
+  },
+  "checkpoint": {
+    "baseline": {
+      "epoch": 100,
+      "sha256": "c169a9a70ec315ef1ad2528b53e9da6422b0e46f4409f9d44766c61ec83d047d"
+    },
+    "candidate": {
+      "epoch": 100,
+      "sha256": "a2f11330595ae487975a0ddbfc809bd9f1e6b6ab5a88f71fee43335a6191c30a"
+    }
+  },
+  "training": {
+    "epochs_completed": 100,
+    "epochs_planned": 100,
+    "optimizer_updates": 24990,
+    "best_validation_epoch": 100,
+    "training_gpu_hours": 5.8898762667505595,
+    "seed": 42,
+    "loss": {
+      "boundary_interface": {
+        "normalization": "per_interface",
+        "weight": 0.05
+      }
+    },
+    "exact_reproduction_of_training_validation": true
+  },
+  "bootstrap": {
+    "draws": 10000,
+    "seed": 42,
+    "direction": "boundary-interface candidate minus baseline"
+  },
+  "overall": {
+    "macro_dice_percent": {
+      "baseline": 81.57637590156943,
+      "candidate": 81.12145701732302,
+      "n_patients": 55,
+      "mean_delta": -0.45491888424637106,
+      "ci95": [
+        -1.2837762281050125,
+        0.2696140445186876
+      ]
+    },
+    "macro_hd95_mm": {
+      "baseline": 12.626558214757441,
+      "candidate": 12.882777644285143,
+      "n_patients": 55,
+      "mean_delta": 0.25621942952770094,
+      "ci95": [
+        -0.23969356194904085,
+        0.745449473569247
+      ]
+    },
+    "WT_dice_percent": {
+      "baseline": 90.99952009386426,
+      "candidate": 91.189551699187,
+      "n_patients": 55,
+      "mean_delta": 0.19003160532273206,
+      "ci95": [
+        -0.07343498257046673,
+        0.4618881267431196
+      ]
+    },
+    "WT_hd95_mm": {
+      "baseline": 4.292253261260508,
+      "candidate": 4.831380845153516,
+      "n_patients": 55,
+      "mean_delta": 0.5391275838930081,
+      "ci95": [
+        -0.084805107134039,
+        1.4414237337789675
+      ]
+    },
+    "TC_dice_percent": {
+      "baseline": 82.14678117072312,
+      "candidate": 81.00540463900853,
+      "n_patients": 55,
+      "mean_delta": -1.1413765317145792,
+      "ci95": [
+        -2.714595947042217,
+        0.1370732598039589
+      ]
+    },
+    "TC_hd95_mm": {
+      "baseline": 7.297272239579872,
+      "candidate": 7.157792916735861,
+      "n_patients": 55,
+      "mean_delta": -0.13947932284401118,
+      "ci95": [
+        -1.2285931443268896,
+        0.6489864642065684
+      ]
+    },
+    "ET_dice_percent": {
+      "baseline": 71.58282644012087,
+      "candidate": 71.16941471377358,
+      "n_patients": 55,
+      "mean_delta": -0.41341172634727474,
+      "ci95": [
+        -1.7802882353960945,
+        0.9703394837719369
+      ]
+    },
+    "ET_hd95_mm": {
+      "baseline": 26.290149143431943,
+      "candidate": 26.659159170966053,
+      "n_patients": 55,
+      "mean_delta": 0.36901002753410717,
+      "ci95": [
+        -0.17439408224710076,
+        1.0691575417795343
+      ]
+    }
+  },
+  "nsd_2mm": {
+    "WT": {
+      "baseline": 87.28049305352297,
+      "candidate": 87.66318321228027,
+      "n_patients": 55,
+      "mean_delta": 0.38269015875729645,
+      "ci95": [
+        -0.340208194472573,
+        1.1580212034962387
+      ]
+    },
+    "TC": {
+      "baseline": 78.06827198375355,
+      "candidate": 77.33910202980042,
+      "n_patients": 55,
+      "mean_delta": -0.7291699539531361,
+      "ci95": [
+        -2.4460252022201363,
+        0.7957693687216789
+      ]
+    }
+  },
+  "positive_et": {
+    "macro_dice_percent": {
+      "baseline": 82.8874869754243,
+      "candidate": 82.51123419612179,
+      "n_patients": 50,
+      "mean_delta": -0.37625277930250833,
+      "ci95": [
+        -1.2878582265783143,
+        0.39404317018350016
+      ]
+    },
+    "ET_dice_percent": {
+      "baseline": 74.74110908413294,
+      "candidate": 74.28635618515095,
+      "n_patients": 50,
+      "mean_delta": -0.4547528989820022,
+      "ci95": [
+        -1.9864574053225899,
+        1.0781254246497498
+      ]
+    },
+    "ET_hd95_mm": {
+      "baseline": 6.531444209608376,
+      "candidate": 6.937355239895894,
+      "n_patients": 50,
+      "mean_delta": 0.4059110302875179,
+      "ci95": [
+        -0.18571202879440615,
+        1.1971455730030112
+      ]
+    }
+  },
+  "small_et": {
+    "ET_dice_percent": {
+      "baseline": 63.31890254094017,
+      "candidate": 61.99573424609287,
+      "n_patients": 25,
+      "mean_delta": -1.3231682948472923,
+      "ci95": [
+        -4.1417074418947655,
+        1.7045706386908974
+      ]
+    },
+    "ET_hd95_mm": {
+      "baseline": 10.755079731845749,
+      "candidate": 11.676381065182282,
+      "n_patients": 25,
+      "mean_delta": 0.9213013333365329,
+      "ci95": [
+        -0.2546040471701989,
+        2.3732281403879414
+      ]
+    },
+    "ET_recall_percent": {
+      "baseline": 64.75281031542508,
+      "candidate": 64.44610695582074,
+      "n_patients": 25,
+      "mean_delta": -0.30670335960433576,
+      "ci95": [
+        -2.343559081624982,
+        1.882991132540396
+      ]
+    },
+    "ET_precision_percent": {
+      "baseline": 72.93247365025285,
+      "candidate": 72.41855347695065,
+      "n_patients": 25,
+      "mean_delta": -0.5139201733022019,
+      "ci95": [
+        -1.8822083682857909,
+        0.6283127176445412
+      ]
+    }
+  },
+  "geometry": {
+    "WT_errors": {
+      "baseline": 16823.345454545455,
+      "candidate": 16684.01818181818,
+      "n_patients": 55,
+      "mean_delta": -139.3272727272727,
+      "ci95": [
+        -554.6527272727272,
+        260.822727272727
+      ],
+      "baseline_total": 925284,
+      "candidate_total": 917621
+    },
+    "TC_errors": {
+      "baseline": 11545.636363636364,
+      "candidate": 11559.818181818182,
+      "n_patients": 55,
+      "mean_delta": 14.181818181818182,
+      "ci95": [
+        -688.7304545454546,
+        765.0218181818178
+      ],
+      "baseline_total": 635010,
+      "candidate_total": 635790
+    },
+    "TC_pair": {
+      "baseline": 8267.290909090909,
+      "candidate": 8300.781818181818,
+      "n_patients": 55,
+      "mean_delta": 33.49090909090909,
+      "ci95": [
+        -606.1940909090908,
+        700.4645454545454
+      ],
+      "baseline_total": 454701,
+      "candidate_total": 456543
+    },
+    "TC_pair_near": {
+      "baseline": 4911.127272727273,
+      "candidate": 4825.018181818182,
+      "n_patients": 55,
+      "mean_delta": -86.10909090909091,
+      "ci95": [
+        -253.27636363636364,
+        84.860909090909
+      ],
+      "baseline_total": 270112,
+      "candidate_total": 265376
+    }
+  },
+  "screening": {
+    "all_passed": false,
+    "checks": {
+      "macro_dice_gain_at_least_0_50_pp": false,
+      "WT_nsd_improves": true,
+      "TC_nsd_improves": false,
+      "small_et_dice_drop_at_most_0_50_pp": false,
+      "positive_empty_prediction_does_not_increase": true,
+      "positive_zero_overlap_does_not_increase": false,
+      "negative_false_positive_does_not_increase": true,
+      "negative_et_fp_volume_at_most_110_percent": false,
+      "positive_et_hd95_at_most_110_percent": true
+    }
+  },
+  "et_events": {
+    "positive_empty_prediction": {
+      "denominator": 50,
+      "baseline": 0,
+      "candidate": 0,
+      "rate_delta_pp": {
+        "n_patients": 50,
+        "mean_delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "positive_zero_overlap": {
+      "denominator": 50,
+      "baseline": 0,
+      "candidate": 1,
+      "rate_delta_pp": {
+        "n_patients": 50,
+        "mean_delta": 2.0,
+        "ci95": [
+          0.0,
+          6.0
+        ]
+      }
+    },
+    "negative_false_positive": {
+      "denominator": 5,
+      "baseline": 3,
+      "candidate": 3,
+      "rate_delta_pp": {
+        "n_patients": 5,
+        "mean_delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    }
+  },
+  "negative_et_fp_mm3": {
+    "baseline": 8827.0,
+    "candidate": 17948.0,
+    "limit": 9709.7
+  },
+  "low_baseline_tc": {
+    "TC_dice_percent": {
+      "baseline": 45.04487376182482,
+      "candidate": 40.46385871828783,
+      "n_patients": 11,
+      "mean_delta": -4.581015043536986,
+      "ci95": [
+        -9.831823718301672,
+        -0.3103933790755094
+      ]
+    },
+    "TC_nsd_percent": {
+      "baseline": 37.946587800979614,
+      "candidate": 34.65054143558849,
+      "n_patients": 11,
+      "mean_delta": -3.2960463653911245,
+      "ci95": [
+        -7.78486687859351,
+        0.35405933856964067
+      ]
+    }
+  },
+  "internal_test_started": false
+}
