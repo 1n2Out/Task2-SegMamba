@@ -60,7 +60,7 @@
 ## 环境与输入
 
 - 从 Linux 工作树 `/home/hzh/hwh/SegMamba` 执行，使用 Conda 环境 `hwh-segmanba`。用 `nvidia-smi` 选一张空闲 GPU，优先用与历史记录一致的 RTX 6000 Ada。记录 GPU UUID、工作树提交、未提交改动、PyTorch 和 CUDA 版本。局部头实现和配置见 `3be1bfc`，所用工作树需包含该实现。 [运行环境与研究位置](../../../运行环境与研究位置.md#brats2020)
-- 清单为 `/home/hzh/hwh/datasets/BraTS2020/split_seed42.json`，沿用 checkpoint 指定的预处理缓存。以 `load_manifest()` 返回的规范化摘要核对清单，期望值为 `947f8678605903ce2abf686cf93eddfb4a4357d9c6539ddd67f983fddd5d8ca7`。验证集有 55 例，ET 阳性 50 例，无 ET 标注 5 例。 [固定划分与核对记录](../../../experiments/B/brats2020/2026-12-02-BraTS2020小增强区漏检诊断.md#数据权重与复现检查)
+- 清单为 `/home/hzh/hwh/datasets/BraTS2020/split_seed42.json`，沿用 checkpoint 指定的预处理缓存。以 `load_manifest()` 返回的规范化摘要核对清单，期望值为 `947f8678605903ce2abf686cf93eddfb4a4357d9c6539ddd67f983fddd5d8ca7`。验证集有 55 例，ET 阳性 50 例，无 ET 标注 5 例。 [固定划分与核对记录](../../B第一阶段/brats2020/2026-12-02-BraTS2020小增强区漏检诊断.md#数据权重与复现检查)
 - 新产物集中保存到 `results/brats2020/analysis/2026-12-03-segmamba-profile-et-review/`。下列命令从项目根目录运行，示例默认已激活环境并让选定 GPU 对当前进程可见。`evaluate` 要求输出子目录尚不存在，重跑时可以复用已核对的产物或另设子目录。 [评估入口](../../../../evaluate_brats2020.py)
 
 | 权重 | 运行目录中的文件 | 最佳轮 | 权重 SHA-256 |
@@ -68,7 +68,7 @@
 | 原始 SegMamba | `results/brats2020/segmamba-baseline/best.pth` | 100 | `c169a9a70ec315ef1ad2528b53e9da6422b0e46f4409f9d44766c61ec83d047d` |
 | ET 局部细化 | `results/brats2020/segmamba-et-local-refinement/best.pth` | 80 | `64261aed0da51aa2a840abca893356e519128889cbac11f68a2543592b2ac406` |
 
-权重和已有掩膜按运行摘要核对来源及患者清单。若其中一项缺少输入，先完成另一项，并在报告中记下具体缺口。 [原始基线权重记录](../../../experiments/B/brats2020/2026-12-02-BraTS2020小增强区漏检诊断.md#数据权重与复现检查) · [局部细化权重记录](../experiments/brats2020/2026-12-03-SegMamba在BraTS2020上的ET局部细化实验.md#实验设计与溯源)
+权重和已有掩膜按运行摘要核对来源及患者清单。若其中一项缺少输入，先完成另一项，并在报告中记下具体缺口。 [原始基线权重记录](../../B第一阶段/brats2020/2026-12-02-BraTS2020小增强区漏检诊断.md#数据权重与复现检查) · [局部细化权重记录](../experiments/brats2020/2026-12-03-SegMamba在BraTS2020上的ET局部细化实验.md#实验设计与溯源)
 
 ## A. 原始 SegMamba 分段计时
 

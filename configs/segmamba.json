@@ -1,18 +1,13 @@
 {
   "_comments": {
-    "usage": "当前配置用于 B 的 WT 外边界与 TC 内边界监督候选。六个结构开关均关闭，训练种子为 42。删除 loss 字段恢复原始基线。",
+    "usage": "默认对应原始 SegMamba。B 的 TC 漏分诊断读取已有预测和真值，入口为 audit_brats_tc.py。",
     "shallow_modality_fusion": "浅层自适应模态融合：在最后一级跳跃连接融合多模态信息；开启后需训练对应父模型。",
     "region_dice": "区域 Dice 监督：训练时增加 WT、TC、ET 区域监督；开启后需训练对应父模型。",
     "et_local_refinement": "ET 局部细化：仅在候选位置执行分类器；与 et_dense_refinement 互斥。",
     "et_dense_refinement": "ET 全位置细化：局部细化的全位置分类对照；与 et_local_refinement 互斥。",
     "lightweight_decoder2": "轻量解码器：替换 decoder2，使用低分辨率卷积和原分辨率相加；开启后需训练对应父模型。",
     "encoder5_projection_bypass": "深层投影旁路：仅用于冻结评估，加载完整父权重后保留投影分支、移除主路，不更新权重；训练时必须为 false。",
-    "evaluation": "评估时除深层旁路外，其余模块及 loss、refinement 必须匹配父 checkpoint；--run-dir 指向对应父模型目录。",
-    "refinement": "可选顶层字段，仅在局部细化开启时使用，例如 {\"radius\": 2, \"margin\": 0.15}；关闭局部细化时删除该字段。",
-    "loss": "可选顶层字段，支持 absent_region、lesion_hard、confusion_contrast 和 boundary_interface。删除整个 loss 字段关闭辅助损失。",
-    "lesion_hard": "病灶均衡与困难区域联合监督：历史候选已结束筛选，当前不启用。",
-    "confusion_contrast": "先前的混淆类别对均衡对比学习候选已结束筛选，复现时使用原运行快照。",
-    "boundary_interface": "训练期对增强后的真值界面构造欧氏半径 2 体素边界带。per_interface 分别归一化，pooled 合并求均值作为对照。"
+    "evaluation": "评估时除深层旁路外，其余模块及 loss、refinement 必须匹配父 checkpoint；--run-dir 指向对应父模型目录。"
   },
   "modules": {
     "shallow_modality_fusion": false,
@@ -21,11 +16,5 @@
     "et_dense_refinement": false,
     "lightweight_decoder2": false,
     "encoder5_projection_bypass": false
-  },
-  "loss": {
-    "boundary_interface": {
-      "normalization": "per_interface",
-      "weight": 0.05
-    }
   }
 }

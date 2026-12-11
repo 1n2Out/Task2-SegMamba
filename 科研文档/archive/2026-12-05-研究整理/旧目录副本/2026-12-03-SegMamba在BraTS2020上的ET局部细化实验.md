@@ -47,7 +47,7 @@ Linux 工作树 `/home/hzh/hwh/SegMamba`，基于 `b20ef08aa6712a78f99cd10fe76d4
 
 基线命中 50/171 个病灶，局部细化命中 56/171 个，新命中 12 个、失去 6 个。逐例核对真值和两组掩膜的形状、仿射矩阵后计数，局部细化补回 13,949 个 ET 体素，同时新漏 2,088 个。新增误报 38,580 个，消除原误报 14,924 个，小 ET 组假阳性总体积由 80,040 变为 103,696 体素。这些是两次独立训练最终预测的差异，包含联合训练对主干的影响。[逐例体素转换](../../../../results/brats2020/segmamba-et-local-refinement/comparison/val-small-et/patients.csv) · [固定病灶清单与覆盖](../../../../results/brats2020/segmamba-et-local-refinement/comparison/val-small-et/lesions.csv) · [复核脚本](../../../../results/brats2020/segmamba-et-local-refinement/comparison/val-small-et/measure.py)
 
-病例 086 的 ET Dice 从 21.85% 升至 62.96%，召回率从 12.26% 升至 48.11%。病例 148 的 ET Dice 从 34.59% 升至 49.57%，剔除该例后其余 24 例的 ET Dice 均值差为 +1.61 个百分点。病例 323 的 ET 召回率仍只有 0.51%。无 ET 的 3 个误报患者与基线相同，但其中病例 281 的假阳性体积从 8,169 增至 32,185 体素。[原基线诊断](../../../experiments/B/brats2020/2026-12-02-BraTS2020小增强区漏检诊断.md) · [本轮验证配对明细](../../../../results/brats2020/segmamba-et-local-refinement/comparison/val/paired_patients.csv)
+病例 086 的 ET Dice 从 21.85% 升至 62.96%，召回率从 12.26% 升至 48.11%。病例 148 的 ET Dice 从 34.59% 升至 49.57%，剔除该例后其余 24 例的 ET Dice 均值差为 +1.61 个百分点。病例 323 的 ET 召回率仍只有 0.51%。无 ET 的 3 个误报患者与基线相同，但其中病例 281 的假阳性体积从 8,169 增至 32,185 体素。[原基线诊断](../../B第一阶段/brats2020/2026-12-02-BraTS2020小增强区漏检诊断.md) · [本轮验证配对明细](../../../../results/brats2020/segmamba-et-local-refinement/comparison/val/paired_patients.csv)
 
 ## 内部测试集（55 例）
 

@@ -112,11 +112,11 @@ python -u train_brats2020.py
 
 ### 模块开关与消融
 
-统一入口为 `configs/segmamba.json`，BraTS2020 和 BraTS2021 通过 `--config` 读取。当前文件保留已结项的 WT 外边界与 TC 内边界监督配置供复现。省略 `--config` 启动原始基线。 [分界监督配置及运行说明](configs/README.md#wt-外边界与-tc-内边界监督) · [历史配置归档](科研文档/archive/README.md#历史配置缺件)
+统一入口为 `configs/segmamba.json`，BraTS2020 和 BraTS2021 通过 `--config` 读取。当前文件和省略 `--config` 启动的新训练均使用原始基线。 [统一配置说明](configs/README.md) · [B 第一阶段归档与配置](科研文档/archive/B第一阶段/README.md)
 
 `lightweight_decoder2` 启用轻量末级解码器，`encoder5_projection_bypass` 启用深层投影旁路。启用实验开关时，默认训练目录名包含启用的选项。浅层融合、区域监督、ET 细化及辅助损失的历史配置见[其他模块和可选参数](configs/README.md#其他模块和可选参数)。
 
-复现轻量 decoder2 单因素对照时，先删除当前 B 的 loss 字段，将 `lightweight_decoder2` 设为 `true`，其余模块设为 `false`。使用下方命令训练时，默认输出到 `results/brats2020/segmamba-lightweight-decoder2`。
+复现轻量 decoder2 单因素对照时，将 `lightweight_decoder2` 设为 `true`，其余模块保持默认值。使用下方命令训练时，默认输出到 `results/brats2020/segmamba-lightweight-decoder2`。
 
 ```bash
 python -u train_brats2020.py --config configs/segmamba.json
@@ -171,6 +171,10 @@ python evaluate_brats2020.py compare \
 ```
 
 `comparison.json` 输出候选模型减去基线的 Mean Dice 差值（百分点）、Mean HD95 差值（mm）和 95% 区间。另附 ET 分组结果及 `paired_patients.csv`。报告会标明两次效率实测的配置是否一致。
+
+### B 的 TC 漏分诊断
+
+`audit_brats_tc.py` 用 CPU 读取原始 SegMamba 固定验证集的整卷预测和真值。输出患者级漏分与误报、三维漏分连通域、原始空间的界面距离，以及两类漏分的理想补回增益。先在 BraTS2021 执行。 [实验设计](科研文档/experiments/B/brats2021/2026-12-11-BraTS2021低分TC漏分诊断.md) · [服务器任务单](科研文档/任务单/2026-12-11-BraTS2021低分TC漏分诊断.md)
 
 ### 项目测试与历史脚本
 

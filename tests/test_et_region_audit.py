@@ -6,7 +6,7 @@ import numpy as np
 import pytest
 
 
-SCRIPT = (Path(__file__).resolve().parents[1] / "科研文档/experiments/B/brats2020"
+SCRIPT = (Path(__file__).resolve().parents[1] / "科研文档/archive/B第一阶段/brats2020"
           / "2026-12-10-BraTS2020小ET区域证据复核/region_audit.py")
 spec = importlib.util.spec_from_file_location("et_region_audit", SCRIPT)
 audit = importlib.util.module_from_spec(spec)
