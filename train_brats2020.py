@@ -148,14 +148,22 @@ def configure_cpu_threads(threads):
     return threadpool_limits(limits=threads, user_api="blas")
 
 
-def predict_volume(model, image, inferer):
+def predict_logits(model, image, inferer):
     with torch.autocast("cuda", dtype=torch.float16):
         logits = inferer(image, model)
     if not torch.isfinite(logits).all().item():
         raise RuntimeError("Nonfinite sliding-window logits")
+    return logits
+
+
+def logits_to_prediction(logits):
     prediction = logits.argmax(dim=1)[0].to(torch.uint8).numpy()
     prediction[prediction == 3] = 4
     return np.moveaxis(prediction, 0, -1)
+
+
+def predict_volume(model, image, inferer):
+    return logits_to_prediction(predict_logits(model, image, inferer))
 
 
 def interface_surface_dice(prediction, label, spacing):

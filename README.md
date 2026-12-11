@@ -174,7 +174,7 @@ python evaluate_brats2020.py compare \
 
 ### B 的 TC 漏分诊断
 
-`audit_brats_tc.py` 用 CPU 读取原始 SegMamba 固定验证集的整卷预测和真值。输出患者级漏分与误报、三维漏分连通域、原始空间的界面距离，以及两类漏分的理想补回增益。先在 BraTS2021 执行。 [实验设计](科研文档/experiments/B/brats2021/2026-12-11-BraTS2021低分TC漏分诊断.md) · [服务器任务单](科研文档/任务单/2026-12-11-BraTS2021低分TC漏分诊断.md)
+`audit_brats_tc.py` 用 CPU 读取原始 SegMamba 固定验证集的整卷预测和真值。输出患者级漏分与误报、三维漏分连通域、原始空间的界面距离，以及两类漏分的理想补回增益。已完成 BraTS2021 的 187 例固定验证复算。 [实验记录](科研文档/experiments/B/brats2021/2026-12-11-BraTS2021低分TC漏分诊断.md) · [已完成任务单](科研文档/archive/已完成任务交接/2026-12-11-BraTS2021低分TC漏分诊断.md)
 
 ### 项目测试与历史脚本
 
