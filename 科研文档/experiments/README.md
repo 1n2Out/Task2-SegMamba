@@ -4,7 +4,7 @@
 |---|---|---|
 | 共同基线和模型对照 | [baseline](baseline/) | [Baseline 实验索引](../实验索引.md#baseline) |
 | A 按尺度轻量化 | [A](A/) | [A 研究记录](../ideas/A/README.md) · [A 实验索引](../实验索引.md#a) |
-| B 分割精度探索 | [B](B/) | [B 研究记录](../ideas/B/README.md) · [B 实验索引](../实验索引.md#b) |
+| B 层间互补扫描 | [B](B/) | [B 研究记录](../ideas/B/README.md) · [B 实验索引](../实验索引.md#b) |
 
 各方向按数据集存放记录，涉及多个数据集的结果报告放在该方向的 cross-dataset/。查看历史负结果和旧运行说明可从[归档](../archive/README.md)进入。
 

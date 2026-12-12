@@ -12,7 +12,7 @@ import numpy as np
 from scipy import ndimage
 
 
-PROJECT = Path(__file__).resolve().parent
+PROJECT = Path(__file__).resolve().parents[4]
 DATASETS = {
     "brats2020": ("BraTS2020", 55, "947f8678605903ce2abf686cf93eddfb4a4357d9c6539ddd67f983fddd5d8ca7"),
     "brats2021": ("BraTS2021", 187, "a27e07f4fb5a1290ee0c4542c21993249afc73d399cb43d67e83fdb648ac1def"),

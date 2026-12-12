@@ -1,10 +1,18 @@
 # SegMamba 统一配置
 
-更新日期 2026-12-11
+更新日期 2026-12-12
 
 `segmamba.json` 是可编辑的统一配置入口，BraTS2020 和 BraTS2021 都可使用。数据集由训练或评估脚本选择，配置文件仅描述实验模块以及可选的 `loss`、`refinement`。必须通过 `--config` 显式传入文件；不传时，新训练使用原始基线，评估恢复 checkpoint 中记录的设置。
 
 统一 JSON 默认使用原始 SegMamba。已结项的 B 损失和模块说明集中在[第一阶段历史配置](../科研文档/archive/B第一阶段/configs/README.md)，包括分界监督与 P42 原配置快照。
+
+## B 层间互补扫描
+
+首轮只把 `modules.complementary_scan` 设为 true，其他开关全部为 false，不加 loss 或 refinement。默认 false，旧配置和旧权重缺省时沿用原顺序。每个阶段的第二层执行空间重排，要求 128³ 输入对应各级 D 分别为 64、32、16、8。禁用扫描开关不影响原版及 A。
+
+从头训练用 `python -u train_brats2021.py --config configs/segmamba.json`，前提是已按上文设置。正式目录为 `results/brats2021/segmamba-complementary-scan`，冒烟目录为 `results/brats2021/smoke-complementary-scan`。也可按[任务单](../科研文档/任务单/2026-12-12-BraTS2021层间互补扫描.md)生成单次运行快照，避免修改默认文件。
+
+扫描开关没有对应的参数键。续跑与评估从原配置恢复，禁止在评估时切换。后续若做 A+B，先同时开启轻量解码和互补扫描训练父模型；深层旁路只在评估时开启。
 
 ## 一份文件，四种组合
 

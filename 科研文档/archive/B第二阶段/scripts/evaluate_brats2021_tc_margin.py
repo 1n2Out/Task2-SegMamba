@@ -16,7 +16,9 @@ import numpy as np
 from audit_brats_tc import dice, fingerprint, load_masks, read_baseline
 
 
-PROJECT = Path(__file__).resolve().parent
+SCRIPTS = Path(__file__).resolve().parent
+PROJECT = SCRIPTS.parents[3]
+sys.path.insert(0, str(PROJECT))
 sys.path.insert(0, str(PROJECT.parent / "common"))
 from brats2020.compare import paired_interval
 from brats2020.data import UNIT_SCALE_MM, check_cache, save_prediction, write_json
@@ -54,8 +56,8 @@ def design(args, patients, report, scores):
         "dataset": "brats2021", "split": "val", "manifest": fingerprint(args.manifest),
         "manifest_split_sha256": FIXED_SPLIT_SHA256, "checkpoint": {**weight, "epoch": 100},
         "source": {name: fingerprint(args.baseline_report / name) for name in ("summary.json", "per_patient.csv")},
-        "code": [fingerprint(PROJECT / name)
-                 for name in (Path(__file__).name, "train_brats2020.py", "audit_brats_tc.py")],
+        "code": [fingerprint(path) for path in (
+            Path(__file__), PROJECT / "train_brats2020.py", SCRIPTS / "audit_brats_tc.py")],
         "historical_inference": report["efficiency"]["protocol"], "seed": SEED, "low_tc": low,
         "discovery": sorted(discovery), "holdout": sorted(holdout), "smoke_patient": min(discovery),
         "rule": "On original label 2, assign label 1 if FP32 merged logit[1] - logit[2] > threshold.",

@@ -22,9 +22,11 @@ from model_segmamba.et_refinement import DEFAULT_MARGIN, DEFAULT_RADIUS, ETRefin
 import torch.nn.functional as F 
 
 class MambaLayer(nn.Module):
-    def __init__(self, dim, d_state = 16, d_conv = 4, expand = 2, num_slices=None):
+    def __init__(self, dim, d_state = 16, d_conv = 4, expand = 2, num_slices=None, complementary_scan=False):
         super().__init__()
         self.dim = dim
+        self.complementary_scan = complementary_scan
+        self.num_slices = num_slices
         self.norm = nn.LayerNorm(dim)
         self.mamba = Mamba(
                 d_model=dim, # Model dimension d_model
@@ -39,6 +41,11 @@ class MambaLayer(nn.Module):
         B, C = x.shape[:2]
         x_skip = x
         assert C == self.dim
+        if self.complementary_scan:
+            # v3 interleaves num_slices equal chunks. Each must be one D plane.
+            if x.ndim != 5 or x.shape[2] != self.num_slices:
+                raise ValueError(f"Complementary scan expects B,C,D,H,W with D={self.num_slices}")
+            x = x.transpose(3, 4).flip(2)
         n_tokens = x.shape[2:].numel()
         img_dims = x.shape[2:]
         x_flat = x.reshape(B, C, n_tokens).transpose(-1, -2)
@@ -46,6 +53,9 @@ class MambaLayer(nn.Module):
         x_mamba = self.mamba(x_norm)
 
         out = x_mamba.transpose(-1, -2).reshape(B, C, *img_dims)
+        if self.complementary_scan:
+            # Restore spatial coordinates before adding the original residual.
+            out = out.flip(2).transpose(3, 4)
         out = out + x_skip
         
         return out
@@ -108,7 +118,8 @@ class GSC(nn.Module):
 
 class MambaEncoder(nn.Module):
     def __init__(self, in_chans=1, depths=[2, 2, 2, 2], dims=[48, 96, 192, 384],
-                 drop_path_rate=0., layer_scale_init_value=1e-6, out_indices=[0, 1, 2, 3]):
+                 drop_path_rate=0., layer_scale_init_value=1e-6, out_indices=[0, 1, 2, 3],
+                 complementary_scan=False):
         super().__init__()
 
         self.downsample_layers = nn.ModuleList() # stem and 3 intermediate downsampling conv layers
@@ -130,7 +141,9 @@ class MambaEncoder(nn.Module):
             gsc = GSC(dims[i])
 
             stage = nn.Sequential(
-                *[MambaLayer(dim=dims[i], num_slices=num_slices_list[i]) for j in range(depths[i])]
+                *[MambaLayer(dim=dims[i], num_slices=num_slices_list[i],
+                             complementary_scan=complementary_scan and j == 1)
+                  for j in range(depths[i])]
             )
 
             self.stages.append(stage)
@@ -220,6 +233,7 @@ class SegMamba(nn.Module):
         margin=DEFAULT_MARGIN,
         lightweight_decoder2=False,
         encoder5_projection_bypass=False,
+        complementary_scan=False,
     ) -> None:
         super().__init__()
 
@@ -233,6 +247,7 @@ class SegMamba(nn.Module):
 
         self.spatial_dims = spatial_dims
         self.vit = MambaEncoder(in_chans, 
+                                complementary_scan=complementary_scan,
                                 depths=depths,
                                 dims=feat_size,
                                 drop_path_rate=drop_path_rate,

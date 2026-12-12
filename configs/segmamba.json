@@ -1,6 +1,7 @@
 {
   "_comments": {
-    "usage": "默认对应原始 SegMamba。B 的 TC 漏分诊断读取已有预测和真值，入口为 audit_brats_tc.py。",
+    "usage": "默认对应原始 SegMamba。B 首轮只开启 complementary_scan，保留四类交叉熵。",
+    "complementary_scan": "四个阶段各自的第二层 Mamba 交换 H、W 并反转 D，输出恢复原坐标。使用 128³ 输入，从头训练。",
     "shallow_modality_fusion": "浅层自适应模态融合：在最后一级跳跃连接融合多模态信息；开启后需训练对应父模型。",
     "region_dice": "区域 Dice 监督：训练时增加 WT、TC、ET 区域监督；开启后需训练对应父模型。",
     "et_local_refinement": "ET 局部细化：仅在候选位置执行分类器；与 et_dense_refinement 互斥。",
@@ -10,6 +11,7 @@
     "evaluation": "评估时除深层旁路外，其余模块及 loss、refinement 必须匹配父 checkpoint；--run-dir 指向对应父模型目录。"
   },
   "modules": {
+    "complementary_scan": false,
     "shallow_modality_fusion": false,
     "region_dice": false,
     "et_local_refinement": false,

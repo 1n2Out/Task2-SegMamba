@@ -16,6 +16,7 @@ MODULE_DEFAULTS = {
     "et_dense_refinement": False,
     "lightweight_decoder2": False,
     "encoder5_projection_bypass": False,
+    "complementary_scan": False,
 }
 
 
@@ -92,6 +93,7 @@ def build_segmamba_model(config):
         et_dense_refinement=modules["et_dense_refinement"],
         lightweight_decoder2=modules["lightweight_decoder2"],
         encoder5_projection_bypass=modules["encoder5_projection_bypass"],
+        complementary_scan=modules["complementary_scan"],
         **config.get("refinement", {}),
     )
 

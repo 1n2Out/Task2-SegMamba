@@ -114,7 +114,7 @@ python -u train_brats2020.py
 
 统一入口为 `configs/segmamba.json`，BraTS2020 和 BraTS2021 通过 `--config` 读取。当前文件和省略 `--config` 启动的新训练均使用原始基线。 [统一配置说明](configs/README.md) · [B 第一阶段归档与配置](科研文档/archive/B第一阶段/README.md)
 
-`lightweight_decoder2` 启用轻量末级解码器，`encoder5_projection_bypass` 启用深层投影旁路。启用实验开关时，默认训练目录名包含启用的选项。浅层融合、区域监督、ET 细化及辅助损失的历史配置见[其他模块和可选参数](configs/README.md#其他模块和可选参数)。
+`lightweight_decoder2` 启用轻量末级解码器，`encoder5_projection_bypass` 启用深层投影旁路。启用实验开关时，默认训练目录名包含启用的选项。浅层融合、区域监督、ET 细化及辅助损失的历史配置见[第一阶段配置归档](科研文档/archive/B第一阶段/configs/README.md)。
 
 复现轻量 decoder2 单因素对照时，将 `lightweight_decoder2` 设为 `true`，其余模块保持默认值。使用下方命令训练时，默认输出到 `results/brats2020/segmamba-lightweight-decoder2`。
 
@@ -172,13 +172,15 @@ python evaluate_brats2020.py compare \
 
 `comparison.json` 输出候选模型减去基线的 Mean Dice 差值（百分点）、Mean HD95 差值（mm）和 95% 区间。另附 ET 分组结果及 `paired_patients.csv`。报告会标明两次效率实测的配置是否一致。
 
-### B 的 TC 漏分诊断
+### B 的 Mamba 层间互补扫描
 
-`audit_brats_tc.py` 用 CPU 读取原始 SegMamba 固定验证集的整卷预测和真值。输出患者级漏分与误报、三维漏分连通域、原始空间的界面距离，以及两类漏分的理想补回增益。已完成 BraTS2021 的 187 例固定验证复算。 [实验记录](科研文档/experiments/B/brats2021/2026-12-11-BraTS2021低分TC漏分诊断.md) · [已完成任务单](科研文档/archive/已完成任务交接/2026-12-11-BraTS2021低分TC漏分诊断.md)
+BraTS2021 首轮只开启 `modules.complementary_scan`。每个编码阶段的第二层 Mamba 交换 H、W 轴并反转 D，输出在残差相加前恢复原坐标。使用与基线相同的 128³ 输入和 v3 后端。该开关需在训练前设置，默认关闭，评估从权重配置恢复。当前已实现，真实 GPU 验证和精度筛选待执行。
+
+[方法与进度](科研文档/ideas/B/README.md) · [单因素实验](科研文档/experiments/B/brats2021/2026-12-12-BraTS2021层间互补扫描.md) · [服务器任务单](科研文档/任务单/2026-12-12-BraTS2021层间互补扫描.md) · [旧 TC 校正归档](科研文档/archive/B第二阶段/README.md)
 
 ### 项目测试与历史脚本
 
-项目回归测试保存在 `tests/`。在已安装项目依赖的环境中运行 `python -m pytest -q`；`pytest.ini` 将默认收集范围限定为该目录，第三方 Mamba、causal-conv1d 的 CUDA 测试按需指定路径单独运行。`test_scale_lightweight.py` 检查配置、严格父权重加载和冻结旁路，`test_et_refinement.py` 检查候选区与空候选反传；结构测试用 Identity 替代 CUDA Mamba，不能代替真实 GPU 推理验证。
+项目回归测试保存在 `tests/`。在已安装项目依赖的环境中运行 `python -m pytest -q`；`pytest.ini` 将默认收集范围限定为该目录，第三方 Mamba、causal-conv1d 的 CUDA 测试按需指定路径单独运行。`test_scale_lightweight.py` 检查配置、严格父权重加载和冻结旁路，`test_et_refinement.py` 检查候选区与空候选反传；轻量化结构测试用 Identity 替代 CUDA Mamba。`test_complementary_scan.py` 用顺序敏感的探针检查序列与梯度，并单独提供真实 CUDA 前后向测试。
 
 `0_inference.py` 至 `5_compute_metrics.py` 为下文的原始 BraTS2023 示例。BraTS2020/2021 实验使用 `train_brats2020.py`、`train_brats2021.py` 及对应评估入口。已结项的 ET 候选、增强、校正及五折诊断脚本可从[探索归档](科研文档/archive/2026-12-07-ET探索/README.md)复现。
 
