@@ -1,0 +1,327 @@
+{
+  "protocol": {
+    "path": "/home/hzh/hwh/SegMamba/results/brats2021/analysis/2026-12-11-tc-reference-probe/protocol.json",
+    "sha256": "7467320f354a16bccde9c806d66dff27369eb0dd2db06bd60b024747c5060d6c"
+  },
+  "frozen_models": {
+    "path": "/home/hzh/hwh/SegMamba/results/brats2021/analysis/2026-12-11-tc-reference-probe/models.json",
+    "sha256": "596b906fc6a3d15f9c7abe78f71e4f9a8d8d82c45982c3af6331f4188e916b4e"
+  },
+  "per_patient": {
+    "path": "/home/hzh/hwh/SegMamba/results/brats2021/analysis/2026-12-11-tc-reference-probe/per_patient.csv",
+    "sha256": "5672c4ffc368ac0baae046842962b24d03cd4a8c148a7d8ec165ae9bffc0dbb9"
+  },
+  "packbits": "changes/<patient>.npz keys score/local/reference. np.unpackbits(arr,bitorder='big')[:(pred==2).sum()] is the vector of promotions, in XYZ C-order of original edema mask.",
+  "all": {
+    "patients": 93,
+    "matched_patients": 67,
+    "matched_pairs": 24476,
+    "missing_reference": 11,
+    "baseline_tc_dice": 0.8739088384840568,
+    "baseline_tc_hd95_mm": 6.065813673318196,
+    "baseline_macro_dice": 0.8777567138590009,
+    "score": {
+      "tc_dice": 0.8719507203614779,
+      "tc_dice_delta": {
+        "n_patients": 93,
+        "mean_delta": -0.1958118122578711,
+        "ci95": [
+          -0.8554446583664604,
+          0.46570683692664383
+        ]
+      },
+      "tc_hd95_mm": 6.258581349415327,
+      "tc_hd95_mm_delta": {
+        "n_patients": 93,
+        "mean_delta": 0.19276767609713158,
+        "ci95": [
+          -0.02672336524355656,
+          0.4541895324311012
+        ]
+      },
+      "macro_dice": 0.8771040078181414,
+      "macro_dice_delta": {
+        "n_patients": 93,
+        "mean_delta": -0.06527060408595727,
+        "ci95": [
+          -0.28514821945548735,
+          0.155235612308881
+        ]
+      },
+      "added_tp": 124370,
+      "added_fp": 126408,
+      "added_true_1": 101381,
+      "added_true_4": 22989,
+      "added_false_2": 121130,
+      "added_false_0": 5278,
+      "match": 0.5498586643705956,
+      "improved_worsened_tied": [
+        34,
+        48,
+        11
+      ]
+    },
+    "local": {
+      "tc_dice": 0.8710913666947404,
+      "tc_dice_delta": {
+        "n_patients": 93,
+        "mean_delta": -0.28174717893160006,
+        "ci95": [
+          -0.732522461567905,
+          0.16900819951132498
+        ]
+      },
+      "tc_hd95_mm": 6.302265931584097,
+      "tc_hd95_mm_delta": {
+        "n_patients": 93,
+        "mean_delta": 0.23645225826590005,
+        "ci95": [
+          0.0005278323567420904,
+          0.5024774019717889
+        ]
+      },
+      "macro_dice": 0.8768175565958956,
+      "macro_dice_delta": {
+        "n_patients": 93,
+        "mean_delta": -0.09391572631053366,
+        "ci95": [
+          -0.24417415385596872,
+          0.05633606650377473
+        ]
+      },
+      "added_tp": 83974,
+      "added_fp": 109025,
+      "added_true_1": 58406,
+      "added_true_4": 25568,
+      "added_false_2": 103479,
+      "added_false_0": 5546,
+      "match": 0.5768579285698264,
+      "improved_worsened_tied": [
+        30,
+        52,
+        11
+      ]
+    },
+    "reference": {
+      "tc_dice": 0.870291432038612,
+      "tc_dice_delta": {
+        "n_patients": 93,
+        "mean_delta": -0.36174064454444044,
+        "ci95": [
+          -0.8142387865526496,
+          0.07658376692786546
+        ]
+      },
+      "tc_hd95_mm": 6.3161982901515366,
+      "tc_hd95_mm_delta": {
+        "n_patients": 93,
+        "mean_delta": 0.25038461683334057,
+        "ci95": [
+          0.0055846955676065934,
+          0.5299874420370154
+        ]
+      },
+      "macro_dice": 0.8765509117105198,
+      "macro_dice_delta": {
+        "n_patients": 93,
+        "mean_delta": -0.12058021484814654,
+        "ci95": [
+          -0.2714129288508835,
+          0.025527922309288617
+        ]
+      },
+      "added_tp": 76916,
+      "added_fp": 111617,
+      "added_true_1": 50865,
+      "added_true_4": 26051,
+      "added_false_2": 105708,
+      "added_false_0": 5909,
+      "match": 0.5948179857797751,
+      "improved_worsened_tied": [
+        30,
+        52,
+        11
+      ]
+    },
+    "reference_minus_local_match_pp": {
+      "n_patients": 67,
+      "mean_delta": 1.796005720994865,
+      "ci95": [
+        -1.4828002828629057,
+        5.85778266237367
+      ]
+    },
+    "reference_minus_score_match_pp": {
+      "n_patients": 67,
+      "mean_delta": 4.495932140917948,
+      "ci95": [
+        -2.0045828339951055,
+        10.771851770552402
+      ]
+    },
+    "local_minus_score_match_pp": {
+      "n_patients": 67,
+      "mean_delta": 2.6999264199230826,
+      "ci95": [
+        -4.776726620934263,
+        9.808976986870196
+      ]
+    }
+  },
+  "historical_low_tc": {
+    "patients": 18,
+    "matched_patients": 10,
+    "matched_pairs": 9240,
+    "missing_reference": 6,
+    "baseline_tc_dice": 0.5972841966883419,
+    "baseline_tc_hd95_mm": 12.852307736110312,
+    "baseline_macro_dice": 0.6883878333550394,
+    "score": {
+      "tc_dice": 0.5926893663106101,
+      "tc_dice_delta": {
+        "n_patients": 18,
+        "mean_delta": -0.45948303777318156,
+        "ci95": [
+          -3.776469596693573,
+          2.903378137750906
+        ]
+      },
+      "tc_hd95_mm": 13.434666764623353,
+      "tc_hd95_mm_delta": {
+        "n_patients": 18,
+        "mean_delta": 0.5823590285130422,
+        "ci95": [
+          -0.169993306254807,
+          1.4523713942235394
+        ]
+      },
+      "macro_dice": 0.6868562232291286,
+      "macro_dice_delta": {
+        "n_patients": 18,
+        "mean_delta": -0.15316101259106008,
+        "ci95": [
+          -1.2588231988978564,
+          0.9677927125836358
+        ]
+      },
+      "added_tp": 98128,
+      "added_fp": 93721,
+      "added_true_1": 89539,
+      "added_true_4": 8589,
+      "added_false_2": 90388,
+      "added_false_0": 3333,
+      "match": 0.5651652953798124,
+      "improved_worsened_tied": [
+        4,
+        8,
+        6
+      ]
+    },
+    "local": {
+      "tc_dice": 0.5945286978697611,
+      "tc_dice_delta": {
+        "n_patients": 18,
+        "mean_delta": -0.2755498818580641,
+        "ci95": [
+          -2.2109431921924054,
+          1.688680043648567
+        ]
+      },
+      "tc_hd95_mm": 13.364059972865569,
+      "tc_hd95_mm_delta": {
+        "n_patients": 18,
+        "mean_delta": 0.5117522367552563,
+        "ci95": [
+          -0.09237943665502965,
+          1.180240329118701
+        ]
+      },
+      "macro_dice": 0.6874693337488458,
+      "macro_dice_delta": {
+        "n_patients": 18,
+        "mean_delta": -0.09184996061935448,
+        "ci95": [
+          -0.7369810640641341,
+          0.5628933478828556
+        ]
+      },
+      "added_tp": 51634,
+      "added_fp": 64901,
+      "added_true_1": 43798,
+      "added_true_4": 7836,
+      "added_false_2": 62792,
+      "added_false_0": 2109,
+      "match": 0.5432677407441859,
+      "improved_worsened_tied": [
+        4,
+        8,
+        6
+      ]
+    },
+    "reference": {
+      "tc_dice": 0.5915409005188708,
+      "tc_dice_delta": {
+        "n_patients": 18,
+        "mean_delta": -0.5743296169471149,
+        "ci95": [
+          -2.5192927987920064,
+          1.3011761202538605
+        ]
+      },
+      "tc_hd95_mm": 13.369951919236549,
+      "tc_hd95_mm_delta": {
+        "n_patients": 18,
+        "mean_delta": 0.517644183126234,
+        "ci95": [
+          -0.05689205589172269,
+          1.1849052469095855
+        ]
+      },
+      "macro_dice": 0.686473401298549,
+      "macro_dice_delta": {
+        "n_patients": 18,
+        "mean_delta": -0.19144320564903894,
+        "ci95": [
+          -0.8397642662640032,
+          0.43372537341795253
+        ]
+      },
+      "added_tp": 43930,
+      "added_fp": 65212,
+      "added_true_1": 36011,
+      "added_true_4": 7919,
+      "added_false_2": 63052,
+      "added_false_0": 2160,
+      "match": 0.5863858644107716,
+      "improved_worsened_tied": [
+        4,
+        8,
+        6
+      ]
+    },
+    "reference_minus_local_match_pp": {
+      "n_patients": 10,
+      "mean_delta": 4.311812366658561,
+      "ci95": [
+        -0.2667578896450612,
+        11.41114053723613
+      ]
+    },
+    "reference_minus_score_match_pp": {
+      "n_patients": 10,
+      "mean_delta": 2.1220569030959053,
+      "ci95": [
+        -12.458974619883595,
+        17.042658104313347
+      ]
+    },
+    "local_minus_score_match_pp": {
+      "n_patients": 10,
+      "mean_delta": -2.1897554635626584,
+      "ci95": [
+        -20.885250377636122,
+        15.031593605507044
+      ]
+    }
+  }
+}

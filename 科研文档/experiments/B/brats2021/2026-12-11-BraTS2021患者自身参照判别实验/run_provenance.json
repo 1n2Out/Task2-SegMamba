@@ -1,0 +1,63 @@
+{
+  "host": "ps",
+  "python": "3.8.20",
+  "numpy": "1.24.3",
+  "scipy": "1.10.1",
+  "scikit_learn": "1.3.2",
+  "nibabel": "5.2.1",
+  "repository_head": "a66079ac873bc14f80e89283455862fc6610d466",
+  "working_directory": "/home/hzh/hwh/SegMamba",
+  "interpreter": "/home/hzh/anaconda3/envs/hwh-segmanba/bin/python",
+  "gpu_uuid": "GPU-fb973b67-4982-fca9-2be2-0f09167ec27f",
+  "training": false,
+  "commands": [
+    "python extract_brats2021_tc_reference.py design",
+    "CUDA_VISIBLE_DEVICES=GPU-fb973b67-4982-fca9-2be2-0f09167ec27f python -u extract_brats2021_tc_reference.py train calibrate holdout",
+    "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 python evaluate_brats2021_tc_reference.py fit",
+    "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 python evaluate_brats2021_tc_reference.py evaluate"
+  ],
+  "inputs": [
+    {
+      "path": "/home/hzh/hwh/SegMamba/results/brats2021/segmamba-baseline/best.pth",
+      "sha256": "56c3866c00d97f768d815fabbb9c87e82c5ab6088545dde0790ee865910a3882"
+    },
+    {
+      "path": "/home/hzh/hwh/datasets/BraTS2021/split_seed42.json",
+      "sha256": "05261e6f6c9d277dc6ae325420e7ca669f150dba6830c3ad1b3a5cbadd1e9ac9"
+    },
+    {
+      "path": "/home/hzh/hwh/SegMamba/results/brats2021/analysis/2026-12-11-tc-wt-margin/protocol.json",
+      "sha256": "7097361b884f66694119117f444c5788cdd1f67beea9ee30f565b75e9d8ba9c6"
+    },
+    {
+      "path": "/home/hzh/hwh/SegMamba/results/brats2021/analysis/2026-12-08-boundary-pilot/segmamba-baseline-val/summary.json",
+      "sha256": "227086099cda012276ea91f405f3b812b6a088c8a7ef26d1fe78c6287f03dd20"
+    },
+    {
+      "path": "/home/hzh/hwh/SegMamba/results/brats2021/analysis/2026-12-08-boundary-pilot/segmamba-baseline-val/per_patient.csv",
+      "sha256": "8bdeb05432f691047b9cdbbceac262368c75f96f9f7f79f3a1e26ddb3593bf88"
+    }
+  ],
+  "code": [
+    {
+      "path": "/home/hzh/hwh/SegMamba/extract_brats2021_tc_reference.py",
+      "sha256": "288cc4d9c7aaaff826615509e298254891399981c571e2d0fb4aa043e464dd2c"
+    },
+    {
+      "path": "/home/hzh/hwh/SegMamba/evaluate_brats2021_tc_reference.py",
+      "sha256": "7b892eab249dbaa9ecea2e2dcc3cf1649c06dbbb21384badc102891a4d1a9c88"
+    },
+    {
+      "path": "/home/hzh/hwh/SegMamba/train_brats2020.py",
+      "sha256": "68573f45d3fb5d3b167672c6cf5330f31e5d7e1639724971a9a78b8152c02593"
+    },
+    {
+      "path": "/home/hzh/hwh/SegMamba/model_segmamba/experiment.py",
+      "sha256": "1e566bc5ae71640ea017712952cd8416a14a33d2012f82be1db1464d7b402947"
+    },
+    {
+      "path": "/home/hzh/hwh/common/brats2020/metrics.py",
+      "sha256": "9aa36a4c80026da32b15e5625ef4bb1f4e04dc21911fac96025cf140f13d96f8"
+    }
+  ]
+}
