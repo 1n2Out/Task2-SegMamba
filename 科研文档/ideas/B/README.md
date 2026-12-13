@@ -1,6 +1,6 @@
 # 创新点 B · Mamba 层间互补扫描
 
-[科研状态](科研状态.md) · [BraTS2021 单因素实验](../../experiments/B/brats2021/2026-12-12-BraTS2021层间互补扫描.md) · [服务器任务](../../任务单/2026-12-12-BraTS2021层间互补扫描.md)
+[科研状态](科研状态.md) · [BraTS2021 单因素实验](../../experiments/B/brats2021/2026-12-12-BraTS2021层间互补扫描.md) · [归档任务单](../../archive/已完成任务交接/2026-12-12-BraTS2021层间互补扫描.md)
 
 ## 研究问题
 
@@ -22,6 +22,10 @@
 ## 论文定位
 
 [SegMamba](https://papers.miccai.org/miccai-2024/paper/0663_paper.pdf)提出 ToM，[Mamba-ND](https://www.ecva.net/papers/eccv_2024/papers_ECCV/papers/04811.pdf)已有层间交替扫描，[多方向医学分割对照](https://arxiv.org/abs/2410.15496)提示方向增加的收益因任务而异。本课题可检验的是现有两层 ToM 如何在相同扫描次数下分配方向及其实测代价。不能据此宣称首次使用多方向扫描。
+
+## 首轮实测
+
+BraTS2021 固定验证中，该排列的宏 Dice 下降 0.467 个百分点，宏 HD95 增加 1.387 mm。固定小 ET 与低分 TC 的 Dice 差分别为 +0.025 和 +0.056 个百分点，区间均跨零。首轮配置未通过精度初筛。 [固定验证与效率](../../experiments/B/brats2021/2026-12-12-BraTS2021层间互补扫描.md#固定验证结果)
 
 ## 探索历史
 

@@ -174,9 +174,9 @@ python evaluate_brats2020.py compare \
 
 ### B 的 Mamba 层间互补扫描
 
-BraTS2021 首轮只开启 `modules.complementary_scan`。每个编码阶段的第二层 Mamba 交换 H、W 轴并反转 D，输出在残差相加前恢复原坐标。使用与基线相同的 128³ 输入和 v3 后端。该开关需在训练前设置，默认关闭，评估从权重配置恢复。当前已实现，真实 GPU 验证和精度筛选待执行。
+BraTS2021 首轮只开启 `modules.complementary_scan`。每个编码阶段的第二层 Mamba 交换 H、W 轴并反转 D，输出在残差相加前恢复原坐标。使用与基线相同的 128³ 输入和 v3 后端。该开关需在训练前设置，默认关闭，评估从权重配置恢复。首轮训练和固定验证已完成，候选宏 Dice 下降 0.467 个百分点，未通过初筛。
 
-[方法与进度](科研文档/ideas/B/README.md) · [单因素实验](科研文档/experiments/B/brats2021/2026-12-12-BraTS2021层间互补扫描.md) · [服务器任务单](科研文档/任务单/2026-12-12-BraTS2021层间互补扫描.md) · [旧 TC 校正归档](科研文档/archive/B第二阶段/README.md)
+[方法与进度](科研文档/ideas/B/README.md) · [单因素实验](科研文档/experiments/B/brats2021/2026-12-12-BraTS2021层间互补扫描.md) · [归档任务单](科研文档/archive/已完成任务交接/2026-12-12-BraTS2021层间互补扫描.md) · [旧 TC 校正归档](科研文档/archive/B第二阶段/README.md)
 
 ### 项目测试与历史脚本
 
