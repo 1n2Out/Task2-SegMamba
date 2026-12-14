@@ -1,6 +1,7 @@
 {
   "_comments": {
-    "usage": "默认对应原始 SegMamba。B 首轮只开启 complementary_scan，保留四类交叉熵。",
+    "usage": "默认对应原始 SegMamba。B2 只开启 direction_gate，关闭 complementary_scan 和 A，保留四类交叉熵。",
+    "direction_gate": "每层 Mamba 用零初始化的位置门控调节正反向组与跨切片组的融合，使用 128³ 输入，从头训练。",
     "complementary_scan": "四个阶段各自的第二层 Mamba 交换 H、W 并反转 D，输出恢复原坐标。使用 128³ 输入，从头训练。",
     "shallow_modality_fusion": "浅层自适应模态融合：在最后一级跳跃连接融合多模态信息；开启后需训练对应父模型。",
     "region_dice": "区域 Dice 监督：训练时增加 WT、TC、ET 区域监督；开启后需训练对应父模型。",
@@ -11,6 +12,7 @@
     "evaluation": "评估时除深层旁路外，其余模块及 loss、refinement 必须匹配父 checkpoint；--run-dir 指向对应父模型目录。"
   },
   "modules": {
+    "direction_gate": false,
     "complementary_scan": false,
     "shallow_modality_fusion": false,
     "region_dice": false,

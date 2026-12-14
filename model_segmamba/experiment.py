@@ -17,6 +17,7 @@ MODULE_DEFAULTS = {
     "lightweight_decoder2": False,
     "encoder5_projection_bypass": False,
     "complementary_scan": False,
+    "direction_gate": False,
 }
 
 
@@ -94,6 +95,7 @@ def build_segmamba_model(config):
         lightweight_decoder2=modules["lightweight_decoder2"],
         encoder5_projection_bypass=modules["encoder5_projection_bypass"],
         complementary_scan=modules["complementary_scan"],
+        direction_gate=modules["direction_gate"],
         **config.get("refinement", {}),
     )
 

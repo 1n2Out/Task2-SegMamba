@@ -172,7 +172,15 @@ python evaluate_brats2020.py compare \
 
 `comparison.json` 输出候选模型减去基线的 Mean Dice 差值（百分点）、Mean HD95 差值（mm）和 95% 区间。另附 ET 分组结果及 `paired_patients.csv`。报告会标明两次效率实测的配置是否一致。
 
-### B 的 Mamba 层间互补扫描
+### B2 空间自适应双组方向门控
+
+只开启 `modules.direction_gate`，保留原始 v3 扫描顺序。八个 Mamba 层分别用零初始化的线性层在每个位置调节正反向组与跨切片组的权重，整模新增 1,448 个参数。默认关闭，旧权重沿用原路径。正式 B2 从头训练，不能给旧权重直接打开开关做正式评估。
+
+在配套 Linux GPU 环境先运行 `python -m pytest -q tests/test_direction_gate.py` 和 `python verify_brats2021_direction_gate.py`。后者使用原版权重和固定验证首例核对整卷输出，通过后生成本轮配置快照。真实 GPU 结果待验证。
+
+[门控实现](model_segmamba/direction_gate.py) · [B2 实验登记](科研文档/experiments/B/brats2021/2026-12-14-BraTS2021空间自适应双组方向门控.md) · [服务器任务单](科研文档/任务单/2026-12-14-BraTS2021空间自适应双组方向门控.md)
+
+### B1 层间互补扫描（已结项）
 
 BraTS2021 首轮只开启 `modules.complementary_scan`。每个编码阶段的第二层 Mamba 交换 H、W 轴并反转 D，输出在残差相加前恢复原坐标。使用与基线相同的 128³ 输入和 v3 后端。该开关需在训练前设置，默认关闭，评估从权重配置恢复。首轮训练和固定验证已完成，候选宏 Dice 下降 0.467 个百分点，未通过初筛。
 

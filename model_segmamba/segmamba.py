@@ -22,13 +22,19 @@ from model_segmamba.et_refinement import DEFAULT_MARGIN, DEFAULT_RADIUS, ETRefin
 import torch.nn.functional as F 
 
 class MambaLayer(nn.Module):
-    def __init__(self, dim, d_state = 16, d_conv = 4, expand = 2, num_slices=None, complementary_scan=False):
+    def __init__(self, dim, d_state=16, d_conv=4, expand=2, num_slices=None,
+                 complementary_scan=False, direction_gate=False):
         super().__init__()
         self.dim = dim
         self.complementary_scan = complementary_scan
         self.num_slices = num_slices
         self.norm = nn.LayerNorm(dim)
-        self.mamba = Mamba(
+        self.direction_gate = direction_gate
+        mixer = Mamba
+        if direction_gate:
+            from model_segmamba.direction_gate import GatedMamba
+            mixer = GatedMamba
+        self.mamba = mixer(
                 d_model=dim, # Model dimension d_model
                 d_state=d_state,  # SSM state expansion factor
                 d_conv=d_conv,    # Local convolution width
@@ -41,10 +47,11 @@ class MambaLayer(nn.Module):
         B, C = x.shape[:2]
         x_skip = x
         assert C == self.dim
-        if self.complementary_scan:
+        if self.complementary_scan or self.direction_gate:
             # v3 interleaves num_slices equal chunks. Each must be one D plane.
             if x.ndim != 5 or x.shape[2] != self.num_slices:
-                raise ValueError(f"Complementary scan expects B,C,D,H,W with D={self.num_slices}")
+                raise ValueError(f"Spatial scan expects B,C,D,H,W with D={self.num_slices}")
+        if self.complementary_scan:
             x = x.transpose(3, 4).flip(2)
         n_tokens = x.shape[2:].numel()
         img_dims = x.shape[2:]
@@ -119,7 +126,7 @@ class GSC(nn.Module):
 class MambaEncoder(nn.Module):
     def __init__(self, in_chans=1, depths=[2, 2, 2, 2], dims=[48, 96, 192, 384],
                  drop_path_rate=0., layer_scale_init_value=1e-6, out_indices=[0, 1, 2, 3],
-                 complementary_scan=False):
+                 complementary_scan=False, direction_gate=False):
         super().__init__()
 
         self.downsample_layers = nn.ModuleList() # stem and 3 intermediate downsampling conv layers
@@ -142,7 +149,8 @@ class MambaEncoder(nn.Module):
 
             stage = nn.Sequential(
                 *[MambaLayer(dim=dims[i], num_slices=num_slices_list[i],
-                             complementary_scan=complementary_scan and j == 1)
+                             complementary_scan=complementary_scan and j == 1,
+                             direction_gate=direction_gate)
                   for j in range(depths[i])]
             )
 
@@ -234,6 +242,7 @@ class SegMamba(nn.Module):
         lightweight_decoder2=False,
         encoder5_projection_bypass=False,
         complementary_scan=False,
+        direction_gate=False,
     ) -> None:
         super().__init__()
 
@@ -248,6 +257,7 @@ class SegMamba(nn.Module):
         self.spatial_dims = spatial_dims
         self.vit = MambaEncoder(in_chans, 
                                 complementary_scan=complementary_scan,
+                                direction_gate=direction_gate,
                                 depths=depths,
                                 dims=feat_size,
                                 drop_path_rate=drop_path_rate,
