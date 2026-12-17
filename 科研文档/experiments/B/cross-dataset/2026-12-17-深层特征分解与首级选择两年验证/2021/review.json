@@ -1,0 +1,16 @@
+{
+  "n_monitor": 2034,
+  "pmon": "436a9222da19e0b34564101bea648d9ea94f19353516b3ac56772901a0f1df0c",
+  "joint": true,
+  "choice": "I",
+  "projection_error": [
+    6.8715222401039e-10,
+    1.5984970014315536e-09
+  ],
+  "hashes": {
+    "audit.json": "a32ee29436f79f97ae5e85e58d74db811ab2328ebd79b8f006d5e57ebb867e79",
+    "checks.json": "cfbdb7265b1b6989593a71b8ae758c526a5dd0e7e8bc0ae012fedc4377fe8b4c",
+    "summary.json": "93ddd4e31d787facaf2e104dc85f1f19d466fbf507bb4f1b3c282639bea48205"
+  },
+  "script": "17c3e550ab08b3af91f803e55fde051292eb2a86d2d5313ccb50d9c56c0b3144"
+}

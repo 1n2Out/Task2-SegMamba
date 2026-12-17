@@ -1,0 +1,433 @@
+{
+  "pairs": {
+    "I": {
+      "macro_dice": {
+        "mean": 1.6473775752656292,
+        "leave_one_out": {
+          "BraTS20_Training_011": 1.7712837704622642,
+          "BraTS20_Training_067": 1.749800482354995,
+          "BraTS20_Training_092": 1.7548378140219414,
+          "BraTS20_Training_148": 2.0349123979068886,
+          "BraTS20_Training_191": 1.781522863234056,
+          "BraTS20_Training_232": 1.9265688401862475,
+          "BraTS20_Training_268": 1.3362204669028905,
+          "BraTS20_Training_323": 1.7819857752799713,
+          "BraTS20_Training_086": -0.3218414180824868,
+          "BraTS20_Training_250": 1.9975680290298568,
+          "BraTS20_Training_272": 1.7847430251164744,
+          "BraTS20_Training_281": 1.9267508970417848,
+          "BraTS20_Training_298": 1.579833720289447,
+          "BraTS20_Training_321": 1.8865309204065441,
+          "BraTS20_Training_330": 1.5768625843577195,
+          "BraTS20_Training_361": 1.790461035741473
+        }
+      },
+      "macro_hd95_mm": {
+        "mean": -14.35605718112731,
+        "leave_one_out": {
+          "BraTS20_Training_011": -15.317870365764321,
+          "BraTS20_Training_067": -15.306064609975895,
+          "BraTS20_Training_092": -15.313127659869135,
+          "BraTS20_Training_148": -15.657966691713733,
+          "BraTS20_Training_191": -15.32311632081987,
+          "BraTS20_Training_232": -15.401666631920884,
+          "BraTS20_Training_268": -15.23447809656374,
+          "BraTS20_Training_323": -15.169370085623562,
+          "BraTS20_Training_086": 1.0799364835973557,
+          "BraTS20_Training_250": -15.378368549278706,
+          "BraTS20_Training_272": -15.298640040155902,
+          "BraTS20_Training_281": -15.399479012716288,
+          "BraTS20_Training_298": -15.4746654352516,
+          "BraTS20_Training_321": -15.476791104688337,
+          "BraTS20_Training_330": -15.28348401382609,
+          "BraTS20_Training_361": -15.741762763466303
+        }
+      },
+      "WT_hd95_mm": {
+        "mean": 2.0066365928767222,
+        "leave_one_out": {
+          "BraTS20_Training_011": 2.126184248049611,
+          "BraTS20_Training_067": 2.1616015154148887,
+          "BraTS20_Training_092": 2.1404123657351706,
+          "BraTS20_Training_148": 1.3289571317145616,
+          "BraTS20_Training_191": 2.1104463828829583,
+          "BraTS20_Training_232": 2.09485401842553,
+          "BraTS20_Training_268": 2.149486106489167,
+          "BraTS20_Training_323": 2.1576352066169076,
+          "BraTS20_Training_086": 2.560211145563211,
+          "BraTS20_Training_250": 2.0627847655372387,
+          "BraTS20_Training_272": 2.1404123657351706,
+          "BraTS20_Training_281": 2.049819102832459,
+          "BraTS20_Training_298": 2.007079032401837,
+          "BraTS20_Training_321": 1.9503773732427059,
+          "BraTS20_Training_330": 2.106811221073109,
+          "BraTS20_Training_361": 0.9591135043130272
+        }
+      },
+      "TC_hd95_mm": {
+        "mean": -21.976931692506216,
+        "leave_one_out": {
+          "BraTS20_Training_011": -23.44206047200663,
+          "BraTS20_Training_067": -23.44206047200663,
+          "BraTS20_Training_092": -23.44206047200663,
+          "BraTS20_Training_148": -23.592667934140366,
+          "BraTS20_Training_191": -23.44206047200663,
+          "BraTS20_Training_232": -23.52726396308303,
+          "BraTS20_Training_268": -23.21518552284444,
+          "BraTS20_Training_323": -23.50794749077778,
+          "BraTS20_Training_086": 0.8382309777443809,
+          "BraTS20_Training_250": -23.501551400153417,
+          "BraTS20_Training_272": -23.39859761286693,
+          "BraTS20_Training_281": -23.61052126764537,
+          "BraTS20_Training_298": -23.834550277232783,
+          "BraTS20_Training_321": -23.743015813971773,
+          "BraTS20_Training_330": -23.31952838921543,
+          "BraTS20_Training_361": -23.450066497885967
+        }
+      },
+      "ET_hd95_mm": {
+        "mean": -23.09787644375245,
+        "leave_one_out": {
+          "BraTS20_Training_011": -24.63773487333595,
+          "BraTS20_Training_067": -24.63773487333595,
+          "BraTS20_Training_092": -24.63773487333595,
+          "BraTS20_Training_148": -24.710189272715404,
+          "BraTS20_Training_191": -24.63773487333595,
+          "BraTS20_Training_232": -24.77258995110516,
+          "BraTS20_Training_268": -24.63773487333595,
+          "BraTS20_Training_323": -24.157797972709826,
+          "BraTS20_Training_086": -0.158632672515528,
+          "BraTS20_Training_250": -24.696339013219944,
+          "BraTS20_Training_272": -24.637734873335948,
+          "BraTS20_Training_281": -24.637734873335948,
+          "BraTS20_Training_298": -24.596525060923856,
+          "BraTS20_Training_321": -24.637734873335948,
+          "BraTS20_Training_330": -24.637734873335948,
+          "BraTS20_Training_361": -24.73433529682597
+        }
+      }
+    },
+    "P": {
+      "macro_dice": {
+        "mean": 0.05995584431731216,
+        "leave_one_out": {
+          "BraTS20_Training_011": 0.06463511786619414,
+          "BraTS20_Training_067": 0.06382661831414833,
+          "BraTS20_Training_092": 0.06386317289767819,
+          "BraTS20_Training_148": 0.08765686057399016,
+          "BraTS20_Training_191": 0.06411321464036313,
+          "BraTS20_Training_232": 0.06681673684136022,
+          "BraTS20_Training_268": 0.07070896143039877,
+          "BraTS20_Training_323": 0.064196198843313,
+          "BraTS20_Training_086": 0.04533705492696072,
+          "BraTS20_Training_250": 0.06452126399759296,
+          "BraTS20_Training_272": 0.06472941757176767,
+          "BraTS20_Training_281": 0.06611577836302598,
+          "BraTS20_Training_298": -0.016090938686413262,
+          "BraTS20_Training_321": 0.06538020816913163,
+          "BraTS20_Training_330": 0.05870630064875648,
+          "BraTS20_Training_361": 0.06477754267872639
+        }
+      },
+      "macro_hd95_mm": {
+        "mean": 0.030995804625960632,
+        "leave_one_out": {
+          "BraTS20_Training_011": 0.03306219160102467,
+          "BraTS20_Training_067": 0.03306219160102467,
+          "BraTS20_Training_092": 0.03306219160102467,
+          "BraTS20_Training_148": 0.018590507728122672,
+          "BraTS20_Training_191": 0.03306219160102467,
+          "BraTS20_Training_232": 0.03227554164281609,
+          "BraTS20_Training_268": 0.03306219160102467,
+          "BraTS20_Training_323": 0.03320758714360371,
+          "BraTS20_Training_086": 0.033409331500759025,
+          "BraTS20_Training_250": 0.03321499485536705,
+          "BraTS20_Training_272": 0.033739019563208454,
+          "BraTS20_Training_281": 0.03158235256222805,
+          "BraTS20_Training_298": 0.029930182368412044,
+          "BraTS20_Training_321": 0.031016396758421175,
+          "BraTS20_Training_330": 0.03627722199932582,
+          "BraTS20_Training_361": 0.01737877988798265
+        }
+      },
+      "WT_hd95_mm": {
+        "mean": 0.06392387237412567,
+        "leave_one_out": {
+          "BraTS20_Training_011": 0.06818546386573404,
+          "BraTS20_Training_067": 0.06818546386573404,
+          "BraTS20_Training_092": 0.06818546386573404,
+          "BraTS20_Training_148": 0.02149162052730714,
+          "BraTS20_Training_191": 0.06818546386573404,
+          "BraTS20_Training_232": 0.06818546386573404,
+          "BraTS20_Training_268": 0.06818546386573404,
+          "BraTS20_Training_323": 0.06818546386573404,
+          "BraTS20_Training_086": 0.06922688356493557,
+          "BraTS20_Training_250": 0.06818546386573404,
+          "BraTS20_Training_272": 0.06818546386573404,
+          "BraTS20_Training_281": 0.06818546386573404,
+          "BraTS20_Training_298": 0.06818546386573404,
+          "BraTS20_Training_321": 0.06818546386573404,
+          "BraTS20_Training_330": 0.06818546386573404,
+          "BraTS20_Training_361": 0.045652423639225385
+        }
+      },
+      "TC_hd95_mm": {
+        "mean": 0.013061995796977977,
+        "leave_one_out": {
+          "BraTS20_Training_011": 0.013932795516776508,
+          "BraTS20_Training_067": 0.013932795516776508,
+          "BraTS20_Training_092": 0.013932795516776508,
+          "BraTS20_Training_148": 0.013932795516776508,
+          "BraTS20_Training_191": 0.013932795516776508,
+          "BraTS20_Training_232": 0.012208016184393244,
+          "BraTS20_Training_268": 0.013932795516776508,
+          "BraTS20_Training_323": 0.013932795516776508,
+          "BraTS20_Training_086": 0.013932795516776508,
+          "BraTS20_Training_250": 0.013932795516776508,
+          "BraTS20_Training_272": 0.0159632794033269,
+          "BraTS20_Training_281": 0.009493278400388761,
+          "BraTS20_Training_298": 0.00039025613639023977,
+          "BraTS20_Training_321": 0.0077954109889660115,
+          "BraTS20_Training_330": 0.023577886711679832,
+          "BraTS20_Training_361": 0.014168645275514062
+        }
+      },
+      "ET_hd95_mm": {
+        "mean": 0.016001545706780695,
+        "leave_one_out": {
+          "BraTS20_Training_011": 0.017068315420566076,
+          "BraTS20_Training_067": 0.017068315420566076,
+          "BraTS20_Training_092": 0.017068315420566076,
+          "BraTS20_Training_148": 0.020347107140286744,
+          "BraTS20_Training_191": 0.017068315420566076,
+          "BraTS20_Training_232": 0.01643314487832335,
+          "BraTS20_Training_268": 0.017068315420566076,
+          "BraTS20_Training_323": 0.01750450204830294,
+          "BraTS20_Training_086": 0.017068315420566076,
+          "BraTS20_Training_250": 0.017526725183593446,
+          "BraTS20_Training_272": 0.017068315420566076,
+          "BraTS20_Training_281": 0.017068315420566076,
+          "BraTS20_Training_298": 0.021214827103114686,
+          "BraTS20_Training_321": 0.017068315420566076,
+          "BraTS20_Training_330": 0.017068315420566076,
+          "BraTS20_Training_361": -0.007684729250790786
+        }
+      }
+    },
+    "N": {
+      "macro_dice": {
+        "mean": 1.200143863584429,
+        "leave_one_out": {
+          "BraTS20_Training_011": 1.2897419750001409,
+          "BraTS20_Training_067": 1.277077499452275,
+          "BraTS20_Training_092": 1.2776392299001549,
+          "BraTS20_Training_148": 1.4068816370867234,
+          "BraTS20_Training_191": 1.2904350032152248,
+          "BraTS20_Training_232": 1.3568686375832641,
+          "BraTS20_Training_268": 1.0311047431291613,
+          "BraTS20_Training_323": 1.2930188475902062,
+          "BraTS20_Training_086": 0.20303744063465481,
+          "BraTS20_Training_250": 1.3517068184240537,
+          "BraTS20_Training_272": 1.28799563498503,
+          "BraTS20_Training_281": 1.342676679542197,
+          "BraTS20_Training_298": 1.0158522280378184,
+          "BraTS20_Training_321": 1.311719693336532,
+          "BraTS20_Training_330": 1.1516715606195547,
+          "BraTS20_Training_361": 1.314874188813874
+        }
+      },
+      "macro_hd95_mm": {
+        "mean": -14.917481795576222,
+        "leave_one_out": {
+          "BraTS20_Training_011": -15.91198058194797,
+          "BraTS20_Training_067": -15.90491753205473,
+          "BraTS20_Training_092": -15.91198058194797,
+          "BraTS20_Training_148": -16.06066517563586,
+          "BraTS20_Training_191": -15.91722653700352,
+          "BraTS20_Training_232": -15.951219614715864,
+          "BraTS20_Training_268": -15.871523947670703,
+          "BraTS20_Training_323": -15.915432454014846,
+          "BraTS20_Training_086": 0.46762366494607654,
+          "BraTS20_Training_250": -15.934954676038029,
+          "BraTS20_Training_272": -15.900333185990814,
+          "BraTS20_Training_281": -15.930681167516587,
+          "BraTS20_Training_298": -15.970708341145238,
+          "BraTS20_Training_321": -15.940497612298312,
+          "BraTS20_Training_330": -15.90659686013186,
+          "BraTS20_Training_361": -16.11861412605332
+        }
+      },
+      "WT_hd95_mm": {
+        "mean": 0.71344707821026,
+        "leave_one_out": {
+          "BraTS20_Training_011": 0.7610102167576108,
+          "BraTS20_Training_067": 0.7821993664373295,
+          "BraTS20_Training_092": 0.7610102167576108,
+          "BraTS20_Training_148": 0.4086379897062089,
+          "BraTS20_Training_191": 0.7452723515909582,
+          "BraTS20_Training_232": 0.7511784284387872,
+          "BraTS20_Training_268": 0.7610102167576108,
+          "BraTS20_Training_323": 0.778233057639348,
+          "BraTS20_Training_086": 0.9252683281461394,
+          "BraTS20_Training_250": 0.7544089158514251,
+          "BraTS20_Training_272": 0.7610102167576108,
+          "BraTS20_Training_281": 0.7610102167576108,
+          "BraTS20_Training_298": 0.7610102167576108,
+          "BraTS20_Training_321": 0.72740907209555,
+          "BraTS20_Training_330": 0.7610102167576108,
+          "BraTS20_Training_361": 0.21547422415513998
+        }
+      },
+      "TC_hd95_mm": {
+        "mean": -22.57858308430496,
+        "leave_one_out": {
+          "BraTS20_Training_011": -24.083821956591954,
+          "BraTS20_Training_067": -24.083821956591954,
+          "BraTS20_Training_092": -24.083821956591954,
+          "BraTS20_Training_148": -24.153178229574863,
+          "BraTS20_Training_191": -24.083821956591954,
+          "BraTS20_Training_232": -24.129608095536756,
+          "BraTS20_Training_268": -23.962452053760153,
+          "BraTS20_Training_323": -24.11035383446593,
+          "BraTS20_Training_086": 0.30608165986352015,
+          "BraTS20_Training_250": -24.124950789620144,
+          "BraTS20_Training_272": -24.048879768720486,
+          "BraTS20_Training_281": -24.1399237132978,
+          "BraTS20_Training_298": -24.280737792596497,
+          "BraTS20_Training_321": -24.13577190298092,
+          "BraTS20_Training_330": -24.06767079114362,
+          "BraTS20_Training_361": -24.074596210677836
+        }
+      },
+      "ET_hd95_mm": {
+        "mean": -22.887309380633972,
+        "leave_one_out": {
+          "BraTS20_Training_011": -24.41313000600957,
+          "BraTS20_Training_067": -24.41313000600957,
+          "BraTS20_Training_092": -24.41313000600957,
+          "BraTS20_Training_148": -24.43745528703893,
+          "BraTS20_Training_191": -24.41313000600957,
+          "BraTS20_Training_232": -24.475229177049634,
+          "BraTS20_Training_268": -24.41313000600957,
+          "BraTS20_Training_323": -24.414176585217955,
+          "BraTS20_Training_086": 0.17152100682856689,
+          "BraTS20_Training_250": -24.434322154345363,
+          "BraTS20_Training_272": -24.413130006009567,
+          "BraTS20_Training_281": -24.413130006009567,
+          "BraTS20_Training_298": -24.392397447596824,
+          "BraTS20_Training_321": -24.413130006009567,
+          "BraTS20_Training_330": -24.413130006009567,
+          "BraTS20_Training_361": -24.496720391637268
+        }
+      }
+    },
+    "T": {
+      "macro_dice": {
+        "mean": 0.0541650382537503,
+        "leave_one_out": {
+          "BraTS20_Training_011": 0.058625727089096455,
+          "BraTS20_Training_067": 0.05720191718441339,
+          "BraTS20_Training_092": 0.05767314905376265,
+          "BraTS20_Training_148": 0.08476061762677804,
+          "BraTS20_Training_191": 0.05782894336496026,
+          "BraTS20_Training_232": 0.061309161902144284,
+          "BraTS20_Training_268": 0.0654825093060411,
+          "BraTS20_Training_323": 0.058209543160868904,
+          "BraTS20_Training_086": 0.035485125550878634,
+          "BraTS20_Training_250": 0.05922874823845312,
+          "BraTS20_Training_272": 0.05871014304373586,
+          "BraTS20_Training_281": 0.060551735988667234,
+          "BraTS20_Training_298": -0.019873386065175563,
+          "BraTS20_Training_321": 0.059281093997940223,
+          "BraTS20_Training_330": 0.0532849275669611,
+          "BraTS20_Training_361": 0.058880655050479076
+        }
+      },
+      "macro_hd95_mm": {
+        "mean": 0.036384251327103545,
+        "leave_one_out": {
+          "BraTS20_Training_011": 0.03880986808224378,
+          "BraTS20_Training_067": 0.03880986808224378,
+          "BraTS20_Training_092": 0.03880986808224378,
+          "BraTS20_Training_148": 0.022361198755192883,
+          "BraTS20_Training_191": 0.03880986808224378,
+          "BraTS20_Training_232": 0.038023218124035196,
+          "BraTS20_Training_268": 0.03880986808224378,
+          "BraTS20_Training_323": 0.038955263624822815,
+          "BraTS20_Training_086": 0.03915700798197814,
+          "BraTS20_Training_250": 0.039039072963757464,
+          "BraTS20_Training_272": 0.03880986808224378,
+          "BraTS20_Training_281": 0.037330029043447156,
+          "BraTS20_Training_298": 0.035306221283478816,
+          "BraTS20_Training_321": 0.03497774529010383,
+          "BraTS20_Training_330": 0.04202489848054493,
+          "BraTS20_Training_361": 0.022114157192832808
+        }
+      },
+      "WT_hd95_mm": {
+        "mean": 0.07586749127843194,
+        "leave_one_out": {
+          "BraTS20_Training_011": 0.0809253240303274,
+          "BraTS20_Training_067": 0.0809253240303274,
+          "BraTS20_Training_092": 0.0809253240303274,
+          "BraTS20_Training_148": 0.03059571617161804,
+          "BraTS20_Training_191": 0.0809253240303274,
+          "BraTS20_Training_232": 0.0809253240303274,
+          "BraTS20_Training_268": 0.0809253240303274,
+          "BraTS20_Training_323": 0.0809253240303274,
+          "BraTS20_Training_086": 0.08196674372952892,
+          "BraTS20_Training_250": 0.0809253240303274,
+          "BraTS20_Training_272": 0.0809253240303274,
+          "BraTS20_Training_281": 0.0809253240303274,
+          "BraTS20_Training_298": 0.0809253240303274,
+          "BraTS20_Training_321": 0.07556634018171794,
+          "BraTS20_Training_330": 0.0809253240303274,
+          "BraTS20_Training_361": 0.0546471720081173
+        }
+      },
+      "TC_hd95_mm": {
+        "mean": 0.016029182373925144,
+        "leave_one_out": {
+          "BraTS20_Training_011": 0.01709779453218682,
+          "BraTS20_Training_067": 0.01709779453218682,
+          "BraTS20_Training_092": 0.01709779453218682,
+          "BraTS20_Training_148": 0.016369977835189075,
+          "BraTS20_Training_191": 0.01709779453218682,
+          "BraTS20_Training_232": 0.015373015199803556,
+          "BraTS20_Training_268": 0.01709779453218682,
+          "BraTS20_Training_323": 0.01709779453218682,
+          "BraTS20_Training_086": 0.01709779453218682,
+          "BraTS20_Training_250": 0.01709779453218682,
+          "BraTS20_Training_272": 0.01709779453218682,
+          "BraTS20_Training_281": 0.012658277415799073,
+          "BraTS20_Training_298": 0.002440342453343547,
+          "BraTS20_Training_321": 0.010960410004376324,
+          "BraTS20_Training_330": 0.026742885727090146,
+          "BraTS20_Training_361": 0.018041858557519202
+        }
+      },
+      "ET_hd95_mm": {
+        "mean": 0.017256080328954426,
+        "leave_one_out": {
+          "BraTS20_Training_011": 0.018406485684218054,
+          "BraTS20_Training_067": 0.018406485684218054,
+          "BraTS20_Training_092": 0.018406485684218054,
+          "BraTS20_Training_148": 0.020117902258772937,
+          "BraTS20_Training_191": 0.018406485684218054,
+          "BraTS20_Training_232": 0.017771315141975327,
+          "BraTS20_Training_268": 0.018406485684218054,
+          "BraTS20_Training_323": 0.018842672311954918,
+          "BraTS20_Training_086": 0.018406485684218054,
+          "BraTS20_Training_250": 0.01909410032875923,
+          "BraTS20_Training_272": 0.018406485684218054,
+          "BraTS20_Training_281": 0.018406485684218054,
+          "BraTS20_Training_298": 0.022552997366766667,
+          "BraTS20_Training_321": 0.018406485684218054,
+          "BraTS20_Training_330": 0.018406485684218054,
+          "BraTS20_Training_361": -0.006346558987138806
+        }
+      }
+    }
+  },
+  "script": "25a31786e14b6ed1c69fe236b8fbaf837c420f552277d211d808e994051aa8dd"
+}

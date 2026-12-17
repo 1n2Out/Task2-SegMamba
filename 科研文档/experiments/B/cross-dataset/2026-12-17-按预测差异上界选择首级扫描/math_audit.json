@@ -1,0 +1,29 @@
+{
+  "verified": true,
+  "seed": 42,
+  "absolute_tolerance": 2e-14,
+  "max_abs_error": 0.0,
+  "max_abs_error_at": null,
+  "universe_sizes": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "ordered_prediction_pairs": 21845,
+  "exhaustive_ordered_triples": 2396745,
+  "unique_small_count_tuples": 120,
+  "large_checks": 9630,
+  "large_optima": {
+    "empty": 6,
+    "left": 6629,
+    "right": 1286,
+    "interior": 1709
+  },
+  "hwh_dice_check.py_sha256": "d848363fadc8716147d07c04ead6542d5bafc605c304a46e32d027a33d336f6a",
+  "dice_bound.py_sha256": "8993986e11d56231161bb3634913abd9abbf8f97f50b891659aeed1e8dd19053"
+}

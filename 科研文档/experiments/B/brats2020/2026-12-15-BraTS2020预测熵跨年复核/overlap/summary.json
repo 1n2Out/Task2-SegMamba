@@ -1,0 +1,59 @@
+{
+  "manifests": {
+    "2020": {
+      "manifest_sha256": "947f8678605903ce2abf686cf93eddfb4a4357d9c6539ddd67f983fddd5d8ca7",
+      "val_count": 55
+    },
+    "2021": {
+      "manifest_sha256": "a27e07f4fb5a1290ee0c4542c21993249afc73d399cb43d67e83fdb648ac1def",
+      "val_count": 187
+    }
+  },
+  "n_pairs": 10285,
+  "exact_by_count": {
+    "0": 10278,
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 7
+  },
+  "same_nonzero_by_count": {
+    "0": 10278,
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 7
+  },
+  "max_other_corr": 0.9220850467681885,
+  "max_other_dice": 0.9626982808113098,
+  "exact_cases": [
+    [
+      "BraTS20_Training_179",
+      "BraTS2021_01002"
+    ],
+    [
+      "BraTS20_Training_249",
+      "BraTS2021_00148"
+    ],
+    [
+      "BraTS20_Training_100",
+      "BraTS2021_01256"
+    ],
+    [
+      "BraTS20_Training_090",
+      "BraTS2021_01220"
+    ],
+    [
+      "BraTS20_Training_067",
+      "BraTS2021_01260"
+    ],
+    [
+      "BraTS20_Training_168",
+      "BraTS2021_01284"
+    ],
+    [
+      "BraTS20_Training_066",
+      "BraTS2021_01258"
+    ]
+  ]
+}

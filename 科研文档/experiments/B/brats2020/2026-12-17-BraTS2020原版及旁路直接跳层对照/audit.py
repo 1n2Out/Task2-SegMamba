@@ -1,0 +1,469 @@
+"""Independent CPU audit of six original-decoder arms. Run at the SegMamba root, after or alongside scoring."""
+import argparse
+import csv
+import hashlib
+import json
+from pathlib import Path
+from time import monotonic, sleep
+
+import nibabel as nib
+import numpy as np
+from scipy.spatial import cKDTree
+
+HERE = Path(__file__).resolve().parent
+TRANSFER = HERE.parent/'2026-12-16-BraTS2020原版权重迁移与组合验证'
+PILOT = HERE.parent/'2026-12-16-BraTS2020固定八窗与补窗诊断'
+OLD = Path('results/brats2020/analysis/2026-12-17-projection-p4')
+DATA = Path('../datasets/BraTS2020')
+CACHE = Path('../datasets/cache/BraTS2020')
+WEIGHT = Path('results/brats2020/segmamba-baseline/best.pth')
+SPLIT = '947f8678605903ce2abf686cf93eddfb4a4357d9c6539ddd67f983fddd5d8ca7'
+CHECKPOINT = 'c169a9a70ec315ef1ad2528b53e9da6422b0e46f4409f9d44766c61ec83d047d'
+ARMS = ['O','P4','I','E','EP4','EI']
+PAIRS = ('P4-O','I-O','EP4-E','EI-E','I-P4','EI-EP4','EP4-O','EI-O')
+SCREENS = ('P4-O','I-O','EP4-E','EI-E','EP4-O','EI-O')
+REPLAY = ('O','P4','E','EP4')
+REGIONS = ('WT','TC','ET')
+METRICS = ('dice','hd95_mm')
+FIELDS = [r+'_'+m for r in ('macro',)+REGIONS for m in METRICS]
+EVENTS = ('empty','nonempty_zero','fp_cases')
+SHAPE = (240,240,155)
+
+
+def read(path):
+    return json.loads(path.read_text())
+
+
+def sha(path):
+    obj = hashlib.sha256()
+    with path.open('rb') as f:
+        for block in iter(lambda:f.read(1<<20),b''):
+            obj.update(block)
+    return obj.hexdigest()
+
+
+def table(path):
+    with path.open(newline='') as f:
+        return list(csv.DictReader(f))
+
+
+def check(actual,expected):
+    """Expected mappings may be strict subsets. Check all numerical quantities unrounded."""
+    if isinstance(expected,dict):
+        for k,v in expected.items():
+            try:
+                check(actual[k],v)
+            except AssertionError as exc:
+                raise AssertionError((k,exc)) from exc
+    elif isinstance(expected,(list,str,int,bool,type(None))):
+        assert actual==expected,(actual,expected)
+    else:
+        assert np.allclose(actual,expected,rtol=0,atol=1e-9),(actual,expected)
+
+
+def checkpoint():
+    # The original checkpoint has two more main-path tensors than its projection.
+    import torch
+    assert sha(WEIGHT)==CHECKPOINT
+    ck = torch.load(WEIGHT,map_location='cpu',weights_only=True)
+    assert ck['epoch']==100 and ck['config']['manifest_sha256']==SPLIT
+    state = ck['model']
+    removed = {'encoder5.layer.conv1.conv.weight','encoder5.layer.conv2.conv.weight'}
+    assert len(state)==291 and removed<set(state)
+    assert all(v.dtype==torch.float32 for v in state.values())
+    params = sum(v.numel() for v in state.values())
+    delta = sum(state[k].numel() for k in removed)
+    assert (params,delta)==(67416196,23887872)
+    stage = sum(v.numel() for k,v in state.items() if k.startswith('vit.stages.0.'))
+    assert stage==62976
+    return {k:params-(delta if k in ('E','EP4','EI') else 0) for k in ARMS},stage
+
+
+def mask(path,affine,expected):
+    assert sha(path)==expected,path
+    img = nib.load(path)
+    assert img.shape==SHAPE and tuple(img.header.get_zooms())==(1,1,1)
+    assert img.header.get_xyzt_units()[0]=='mm' and np.allclose(img.affine,affine)
+    assert np.allclose(img.affine[:3,:3].T @ img.affine[:3,:3],np.eye(3),atol=1e-5)
+    return np.asarray(img.dataobj)
+
+
+def surface(x):
+    # Voxel centers adjacent to any foreground-background transition on one axis.
+    shell = np.zeros_like(x)
+    for axis in range(3):
+        edges = np.diff(x,axis=axis,prepend=False,append=False)
+        a,b = [slice(None)]*3,[slice(None)]*3
+        a[axis],b[axis] = slice(None,-1),slice(1,None)
+        shell |= edges[tuple(a)] | edges[tuple(b)]
+    return np.argwhere(x & shell)
+
+
+def boundary(gt,pred):
+    if not len(gt) or not len(pred):
+        return (0.,None) if len(gt)==len(pred) else (float(np.linalg.norm(SHAPE)),0.)
+    # All image geometries checked as orthonormal, in mm. Pool before taking Q95.
+    d = np.r_[cKDTree(gt).query(pred)[0],cKDTree(pred).query(gt)[0]]
+    return float(np.quantile(d,.95)),100.*np.count_nonzero(d<=2)/len(d)
+
+
+def binary(x,r):
+    if r=='TC':
+        return (x==1) | (x==4)
+    return (x!=0) if r=='WT' else (x==4)
+
+
+def verify_masks(root,c,label,rec,old):
+    folder = CACHE/c
+    info = read(folder/'metadata.json')
+    assert info['case_id']==c and info['modalities']==['t1','t1ce','t2','flair']
+    assert sha(folder/'image.npy')==old['cache_image_sha']
+    assert sha(folder/'label.npy')==rec['gt_sha256']
+    y = mask(label,info['affine'],old['label_sha'])
+    assert np.array_equal(y,np.load(folder/'label.npy',mmap_mode='r').transpose(1,2,0))
+    name = c+'.nii.gz'
+    masks = {a:mask(root/a/name,info['affine'],rec['masks_sha256'][a]) for a in ARMS}
+    replay = {}
+    previous = read(OLD/'scores'/(c+'.json'))
+    assert previous['case']==c and previous['gt_sha256']==rec['gt_sha256']
+    for a in REPLAY:
+        hist = mask(OLD/a/name,info['affine'],previous['masks_sha256'][a])
+        replay[a] = int(np.count_nonzero(masks[a]!=hist))
+    # All changes and all six-connected surfaces lie within this union.
+    active = y!=0
+    for p in masks.values():
+        active |= p!=0
+    box = tuple(slice(t.min(),t.max()+1) for t in np.nonzero(active))
+    y = np.ascontiguousarray(y[box])
+    masks = {a:np.ascontiguousarray(x[box]) for a,x in masks.items()}
+    for x in (y,*masks.values()):
+        assert set(np.unique(x))<={0,1,2,4}
+    for pair in PAIRS:
+        a,b = [masks[k] for k in pair.split('-')]
+        ix = a!=b
+        n = np.count_nonzero(ix)
+        good = np.count_nonzero(a[ix]==y[ix])
+        bad = np.count_nonzero(b[ix]==y[ix])
+        assert rec['changes'][pair]==dict(changed=n,corrected=good,damaged=bad,both_wrong=n-good-bad)
+    max_hd = 0.
+    for r in REGIONS:
+        truth = binary(y,r)
+        t = int(np.count_nonzero(truth))
+        gt_surface = surface(truth)
+        for a,p in masks.items():
+            pred = binary(p,r)
+            n = int(np.count_nonzero(pred))
+            tp = int(np.count_nonzero(pred & truth))
+            s = rec['scores'][a]
+            assert (n,t,tp)==tuple(s[r+'_'+f] for f in ('voxels','target','tp'))
+            check(s[r+'_dice'],200.*tp/(t+n) if t+n else 100.)
+            hd,sd = boundary(gt_surface,surface(pred))
+            check(rec['surfaces'][a+'_'+r],sd)
+            error = abs(hd-s[r+'_hd95_mm'])
+            assert error<1.e-7,(c,a,r,error)
+            max_hd = max(max_hd,error)
+    for a in ARMS:
+        s = rec['scores'][a]
+        assert s['target']==s['ET_target']
+        for m in METRICS:
+            check(s['macro_'+m],sum(s[r+'_'+m] for r in REGIONS)/3)
+    return replay,max_hd
+
+
+def ci(x,stat=np.mean):
+    sample = np.random.default_rng(42).choice(x,(10000,len(x)),replace=True)
+    return np.quantile(stat(sample,axis=1),[.025,.975])
+
+
+def effect(x,dice):
+    good = x if dice else -x
+    loo = [x[np.arange(len(x))!=i].mean() for i in range(len(x))]
+    return dict(mean=x.mean(),median=np.median(x),ci95=ci(x),loo_range=np.array([min(loo),max(loo)]),
+                better=int((good>0).sum()),tied=int((good==0).sum()),worse=int((good<0).sum()))
+
+
+def quality(ids,records,summary,full=False):
+    def col(k,f):
+        return np.array([records[c]['scores'][k][f] for c in ids])
+
+    def who(index):
+        return [c for c,v in zip(ids,index) if v]
+
+    truth = col('O','ET_target')
+    positive = truth>0
+    check(summary,dict(n=len(ids),positive=int(sum(positive))))
+    levels,delta = {},{}
+    for k in ARMS:
+        tp,n = col(k,'ET_tp'),col(k,'ET_voxels')
+        assert np.array_equal(col(k,'ET_target'),truth)
+        level = {f:col(k,f).mean() for f in FIELDS}
+        level.update(empty=who(positive & (n==0)),nonempty_zero=who(positive & (n>0) & (tp==0)),
+                     fp_cases=who(~positive & (n>0)),fp_voxels=int(n[~positive].sum()),
+                     recall=100.*np.mean(tp[positive]/truth[positive]) if any(positive) else None)
+        check(summary['levels'][k],level)
+        levels[k] = level
+    for pair in PAIRS:
+        a,b = pair.split('-')
+        x = {f:col(a,f)-col(b,f) for f in FIELDS}
+        stat = {f:effect(v,f.endswith('_dice')) for f,v in x.items()}
+        stat.update(drops=who(x['macro_dice']< -1),gains=who(x['macro_dice']>1))
+        delta[pair] = {f:float(v.mean()) for f,v in x.items()}
+        if full:
+            stat['common'] = {}
+            for r in REGIONS:
+                va,vb = col(a,r+'_voxels')>0,col(b,r+'_voxels')>0
+                keep = (col(a,r+'_target')>0)&va&vb
+                common = dict(n=int(keep.sum()),lost=who(vb&~va),new=who(va&~vb))
+                assert keep.sum()>1
+                common.update({m:effect(x[r+'_'+m][keep],m=='dice') for m in METRICS})
+                stat['common'][r] = common
+        check(summary['pairs'][pair],stat)
+    for f in FIELDS:
+        d = (col('EI',f)-col('E',f))-(col('I',f)-col('O',f))
+        check(summary['interaction'][f],effect(d,f.endswith('_dice')))
+        check(summary['interaction'][f]['mean'],delta['EI-E'][f]-delta['I-O'][f])
+    return levels,delta
+
+
+def median_stats(x):
+    return dict(median=float(np.median(x)),ci95=ci(x,np.median),
+                positive=int((x>0).sum()),zero=int((x==0).sum()),negative=int((x<0).sum()))
+
+
+def timings(ids,runs,rounds,summary):
+    check(summary,dict(n=len(ids)))
+    times,levels,saved,relative = {},{},{},{}
+    for k in ARMS:
+        raw = [[runs[c]['runs'][j][k] for j in rounds] for c in ids]
+        times[k] = t = np.array([sum(z['seconds'] for z in row)/len(row) for row in raw])
+        levels[k] = dict(median=float(np.median(t)),p90=float(np.quantile(t,.9)),total=float(t.sum()),
+                         peak_gib=max(z['peak'] for row in raw for z in row)/2**30)
+    check(summary['levels'],levels)
+    for pair in PAIRS:
+        a,b = pair.split('-')
+        x,y = times[a],times[b]
+        seconds = saved[pair] = y-x
+        gain = relative[pair] = 100.*seconds/y
+        check(summary['pairs'][pair],dict(median_stats(gain),total_gain=100.*seconds.sum()/y.sum(),
+                                           seconds_saved=median_stats(seconds)))
+    check(summary['interaction_pp'],median_stats(relative['EI-E']-relative['I-O']))
+    check(summary['interaction_seconds_saved'],median_stats(saved['EI-E']-saved['I-O']))
+    return levels,{pair:float(np.median(v)) for pair,v in relative.items()}
+
+
+def decisions(params,levels,delta,time,gain):
+    result = {}
+    for key in SCREENS:
+        a,b = key.split('-')
+        d = delta[key]
+        gates = {f:len(levels[a][f])<=len(levels[b][f]) for f in EVENTS}
+        for r in ('macro',)+REGIONS:
+            gates[r+'_dice'] = d[r+'_dice']>=-.50
+            gates[r+'_hd95'] = d[r+'_hd95_mm']<=(.25 if r=='macro' else .5)
+        gates['peak'] = time[a]['peak_gib']-time[b]['peak_gib']<=.25
+        overall = key in ('EP4-O','EI-O')
+        if overall:
+            gates['parameters'] = params[a]*10<=params[b]*7
+        gates.update(speed=gain[key]>=(20 if overall else 10),
+                     p90=time[a]['p90']<=time[b]['p90'],total=time[a]['total']<time[b]['total'])
+        result[key] = dict(passed=all(gates.values()),gates=gates,old_hd95=d['macro_hd95_mm']<=0)
+    return result
+
+
+def check_tables(root,ids,runs,records,summary):
+    hist = table(PILOT/'paired.csv')
+    assert [r['case'] for r in hist]==ids
+    pilot = set(read(TRANSFER/'protocol.json')['pilot'])
+    low = {r['case'] for r in sorted(hist,key=lambda r:float(r['G0_TC_dice']))[:11]}
+    pos = [c for c in ids if records[c]['scores']['O']['ET_target']]
+    small = set(sorted(pos,key=lambda c:records[c]['scores']['O']['ET_target'])[:25])
+    assert [len(g) for g in (pilot,low,small,pos)]==[16,11,25,50]
+    groups = dict(pilot=pilot,remaining=set(ids)-pilot,small=small,low=low,positive=set(pos))
+    for label,group in groups.items():
+        quality([c for c in ids if c in group],records,summary[label])
+    for name in ('paired','changes','surfaces'):
+        rows = table(root/(name+'.csv'))
+        assert [r['case'] for r in rows]==ids
+        for row,c in zip(rows,ids):
+            record = records[c]
+            if name=='paired':
+                assert all(int(row[k])==int(c in groups[k]) for k in ('small','low','pilot'))
+                values = {k+'_'+f:v for k,s in record['scores'].items() for f,v in s.items()}
+            elif name=='changes':
+                values = {k+'_'+f:v for k,s in record['changes'].items() for f,v in s.items()}
+            else:
+                values = dict(record['surfaces'],max_error=record['max_hd95_error'])
+            for f,v in values.items():
+                assert row[f]=='' if v is None else float(row[f])==v,(c,f,row[f],v)
+    deltas = table(root/'deltas.csv')
+    assert [row['case'] for row in deltas]==ids
+    for row,c in zip(deltas,ids):
+        vals,first = records[c]['scores'],runs[c]['runs'][0]
+        for pair in PAIRS:
+            a,b = pair.split('-')
+            v = {f:vals[a][f]-vals[b][f] for f in FIELDS}
+            v['seconds_saved'] = first[b]['seconds']-first[a]['seconds']
+            v['percent_saved'] = 100.*v['seconds_saved']/first[b]['seconds']
+            for f,t in v.items():
+                check(float(row[pair+'_'+f]),t)
+        for f in FIELDS+['seconds_saved','percent_saved']:
+            check(float(row['interaction_'+f]),float(row['EI-E_'+f])-float(row['I-O_'+f]))
+    for label in ('086','361','281','086_361_281'):
+        keep = [records[c]['scores'] for c in ids if c[-3:] not in label.split('_')]
+        for pair in PAIRS:
+            a,b = pair.split('-')
+            check(summary['sensitivity'][label][pair],
+                  {f:sum(x[a][f]-x[b][f] for x in keep)/len(keep) for f in FIELDS})
+    logs = table(root/'timing.csv')
+    expected = [(c,j,k,i,t) for c in ids for j,r in enumerate(runs[c]['runs'],1)
+                for i,(k,t) in enumerate(r.items(),1)]
+    assert len(logs)==len(expected)==378
+    for row,(c,j,k,i,t) in zip(logs,expected):
+        assert (row['case'],int(row['round']),row['method'],int(row['position']))==(c,j,k,i)
+        assert all(float(row[f])==t[f] for f in ('seconds','peak','reserved'))
+
+
+def setup(root,meta):
+    manifest = read(DATA/'split_seed42.json')
+    assert manifest.pop('sha256')==SPLIT==hashlib.sha256(json.dumps(manifest,sort_keys=True).encode()).hexdigest()
+    ids = manifest['splits']['val']
+    assert ids==sorted(set(ids)) and len(ids)==55 and manifest['seed']==42
+    assert meta['manifest']==SPLIT and meta['methods']==ARMS and meta['split']=='val'
+    assert ids==meta['cases']==meta['val']==meta['timed'] and meta['repeated']==ids[::7]
+    assert meta['grid']==[[z,x,y] for z in (0,27) for x in (0,64,112) for y in (0,64,112)]
+    assert meta['warmup']==1 and meta['threads']==4 and meta['util']==0
+    assert sum(int(x.split(',')[1].split()[0]) for x in meta['initial'].splitlines())<1024
+    assert meta['registration']==sha(HERE/'registration.txt')=='be5dff58344ee5c0d24ce8f95a106c0651ede0939c7dd4d8c8ae9d667a9cf63a'
+    assert sha(TRANSFER/'history.csv')=='0665bb6bfe3fa91448a95a67cb1fa299f81331256f4df7fd2e3a39a2d61876a1'
+    for path,value in meta['files'].items():
+        assert sha(Path(path))==value,path
+    for name in ('registration.txt','infer_skip.py','design.py','idle.py'):
+        assert str(HERE/name) in meta['files']
+    assert sha(OLD/'audit.json')=='6ec4181a853708fefcb01d716bdd5a7fab10fb3ce584fec9c9bcf23a7c964aa3'
+    previous = read(OLD/'audit.json')
+    assert sha(OLD/'protocol.json')==previous['artifacts']['protocol.json']
+    old = read(OLD/'protocol.json')
+    assert all(old[k]==meta[k] for k in ('cases','manifest','original','E','split','grid','threads','warmup'))
+    records = ''.join(sha(OLD/f/(c+'.json')) for c in ids for f in ('runs','scores'))
+    assert hashlib.sha256(records.encode()).hexdigest()==previous['records_sha256']
+    params,stage = checkpoint()
+    assert meta['stage0_parameters']==dict(parameters=stage,state_bytes=4*stage)
+    assert set(meta['pruned'])=={'I','EI'} and set(meta['variants'])==set(ARMS)
+    for k in ('I','EI'):
+        active = params[k]-stage
+        assert meta['pruned'][k]==dict(parameters=active,state_bytes=4*active)
+    for a,count in params.items():
+        assert meta['variants'][a]==dict(parameters=count,state_bytes=count*4)
+    for k,a in [('original','O'),('E','E')]:
+        model = meta[k]
+        check(model,dict(meta['variants'][a],sha256=CHECKPOINT,epoch=100,parent_loaded_strictly=True,
+                         optimizer_updates=0))
+        cfg = model['config']
+        assert cfg['seed']==42 and cfg['manifest_sha256']==SPLIT
+        assert cfg['patch_size']==[128]*3 and cfg['batch_size']==1 and not cfg['smoke']
+        assert {k for k,v in cfg['modules'].items() if v}==({'encoder5_projection_bypass'} if a=='E' else set())
+    assert meta['original']['surgery'] is None
+    check(meta['E']['surgery'],dict(parent_loaded_strictly=True,optimizer_updates=0,
+          parameters_before=params['O'],parameters_after=params['E'],retained_state_keys_exact=289,
+          removed_state_keys=['encoder5.layer.conv1.conv.weight','encoder5.layer.conv2.conv.weight']))
+    helper = HERE.parent/'2026-12-16-BraTS2020首级序列压缩与残差验证'
+    paths = (root/'protocol.json',HERE/'score_projection.py',HERE/'design.py',helper/'score_residual.py',
+             helper/'check_surfaces.py',Path('../common/brats2020/metrics.py'),Path('../common/brats2020/data.py'))
+    return manifest,ids,params,{p.name:sha(p) for p in paths}
+
+
+def run_record(meta,r,i,c):
+    first = [ARMS[(j+i)%6] for j in (0,1,5,2,4,3)]
+    repeat = i%7==0
+    assert r['case']==c and r['orders']==([first,first[::-1]] if repeat else [first])
+    assert len(r['runs'])==len(r['orders'])
+    assert r['repeat_diff']==({k:0 for k in ARMS} if repeat else {}),(c,r['repeat_diff'])
+    for trial,order in zip(r['runs'],r['orders']):
+        assert list(trial)==order
+        for item in trial.values():
+            assert 0<item['seconds']<np.inf and 0<item['peak']<=item['reserved']
+    allowed = {int(row.split(',')[0]) for row in meta['initial'].splitlines()}|{meta['pid']}
+    for stage in ('before','after'):
+        assert {int(row.split(',')[0]) for row in r[stage].splitlines()}<=allowed
+
+
+def audit(root,follow):
+    if not __debug__:
+        raise RuntimeError('Use python without -O.')
+    out = root/'audit.json'
+    if out.exists():
+        raise FileExistsError(out)
+
+    def wait(path,seconds=600):
+        until = monotonic()+(seconds if follow else 0)
+        while not path.is_file():
+            if monotonic()>=until:
+                raise TimeoutError(str(path))
+            sleep(1)
+        return read(path)
+
+    meta = wait(root/'protocol.json',3600)
+    manifest,ids,params,sources = setup(root,meta)
+    # Historical hashes only anchor the raw label and image cache. All four
+    # reference predictions are from the separate 17 December four-arm run.
+    history = {row['case']:row for row in table(TRANSFER/'history.csv')}
+    assert list(history)==ids
+    runs,records,hashes,replay = {},{},{},{}
+    maximum = 0.
+    for i,c in enumerate(ids):
+        log = root/'runs'/(c+'.json')
+        score = root/'scores'/(c+'.json')
+        records[c] = obj = wait(score)
+        runs[c] = read(log)
+        hashes.update({log:sha(log),score:sha(score)})
+        run_record(meta,runs[c],i,c)
+        assert obj['sources']==sources and obj['case']==c and 0<=obj['max_hd95_error']<1e-7
+        assert set(obj['scores'])==set(ARMS) and set(obj['changes'])==set(PAIRS)
+        replay[c],error = verify_masks(root,c,DATA/manifest['cases'][c]['label'],obj,history[c])
+        maximum = max(maximum,error)
+        assert runs[c]['replay']==replay[c]
+        print('Masks audited',i+1,c,replay[c],flush=True)
+
+    summary = wait(root/'summary.json',1200)
+    check(read(root/'complete.json'),dict(cases=55,timings=378))
+    for folder in ('runs','scores'):
+        assert {p.stem for p in (root/folder).glob('*.json')}==set(ids)
+    for k in ARMS:
+        assert {p.name[:-7] for p in (root/k).glob('*.nii.gz')}==set(ids)
+        assert all(sha(root/k/(c+'.nii.gz'))==records[c]['masks_sha256'][k] for c in ids)
+    assert all(sha(path)==v for path,v in hashes.items())
+    check(summary['sources'],dict(sources,script=sha(HERE/'analyze.py'),
+          group_input=sha(HERE.parent/'2026-12-16-BraTS2020首级四分之一序列验证/paired.csv'),
+          helpers=sha(HERE.parent/'2026-12-16-BraTS2020首级序列压缩与残差验证/summarize_residual.py')))
+    check_tables(root,ids,runs,records,summary)
+    levels,delta = quality(ids,records,summary['all'],full=True)
+    time = summary['time']
+    tim,gain = timings(ids,runs,[0],time['first'])
+    for key,rounds in [('repeat_first',[0]),('repeat_reverse',[1]),('repeated_mean',[0,1])]:
+        timings(ids[::7],runs,rounds,time[key])
+    history_diff = {c+'_'+k:n for c,v in replay.items() for k,n in v.items() if n}
+    snapshots = sorted({runs[c][field] for c in ids for field in ('before','after')})
+    check(time,dict(snapshots=snapshots,repeated=48,replayed=220))
+    assert not time['repeat_diff'] and time['replay_diff']==history_diff
+    criteria = decisions(params,levels,delta,tim,gain)
+    assert summary['criteria']==criteria,(criteria,summary['criteria'])
+    files = ('protocol.json','complete.json','summary.json','timing.csv','paired.csv','changes.csv','surfaces.csv','deltas.csv')
+    result = dict(n=55,prior_audit_sha256=sha(OLD/'audit.json'),registration=meta['registration'],script=sha(Path(__file__)),checkpoint=CHECKPOINT,
+                  manifest=SPLIT,parameters=params,pruned=meta['pruned'],n_timing=378,repeat_matches=48,snapshots=snapshots,
+                  raw_label_matches=55,verified_masks=330,verified_changes=55*len(PAIRS),n_hd95=990,max_hd95_error=maximum,
+                  n_dice=990,replay_matches=220-len(history_diff),replay_diff=history_diff,
+                  criteria=criteria,quality_delta=delta,median_savings_percent=gain,score_sources=sources,
+                  records_sha256=hashlib.sha256(''.join(hashes.values()).encode()).hexdigest(),
+                  artifacts={name:sha(root/name) for name in files})
+    text = json.dumps(result,indent=2,ensure_ascii=False,allow_nan=False)+'\n'
+    with out.open('x') as f:
+        f.write(text)
+    print('55 patients audited.',{k:v['passed'] for k,v in criteria.items()},flush=True)
+
+
+if __name__=='__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('root',type=Path)
+    parser.add_argument('--follow',action='store_true',help='Wait for each score and then summary.json.')
+    args = parser.parse_args()
+    audit(args.root,args.follow)

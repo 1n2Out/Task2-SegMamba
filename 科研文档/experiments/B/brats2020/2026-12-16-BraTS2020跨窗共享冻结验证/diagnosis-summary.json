@@ -1,0 +1,143 @@
+{
+  "profile": [
+    {
+      "case": "BraTS20_Training_011",
+      "arm": "G",
+      "total_ms": 1938.223102197051,
+      "stage0_ms": 643.8440971374512,
+      "stage0_percent": 33.21826555506582,
+      "encoder_ms": 382.66674995422363,
+      "decoder_ms": 321.66502380371094,
+      "head_ms": 12.269567787647247
+    },
+    {
+      "case": "BraTS20_Training_011",
+      "arm": "E",
+      "total_ms": 1647.0210561081767,
+      "stage0_ms": 645.3411865234375,
+      "stage0_percent": 39.18232764117445,
+      "encoder_ms": 85.90438079833984,
+      "decoder_ms": 323.68435287475586,
+      "head_ms": 12.519423961639404
+    },
+    {
+      "case": "BraTS20_Training_011",
+      "arm": "D",
+      "total_ms": 1685.863417468965,
+      "stage0_ms": 642.5763778686523,
+      "stage0_percent": 38.11556566268996,
+      "encoder_ms": 383.2494068145752,
+      "decoder_ms": 78.17830657958984,
+      "head_ms": 2.8887040615081787
+    },
+    {
+      "case": "BraTS20_Training_067",
+      "arm": "G",
+      "total_ms": 1937.5994900390506,
+      "stage0_ms": 642.9265937805176,
+      "stage0_percent": 33.181604200750485,
+      "encoder_ms": 382.9555187225342,
+      "decoder_ms": 321.91283416748047,
+      "head_ms": 12.48665601015091
+    },
+    {
+      "case": "BraTS20_Training_067",
+      "arm": "E",
+      "total_ms": 1642.1850825324655,
+      "stage0_ms": 643.0566329956055,
+      "stage0_percent": 39.15859666706554,
+      "encoder_ms": 86.50176239013672,
+      "decoder_ms": 322.5702381134033,
+      "head_ms": 12.300287783145905
+    },
+    {
+      "case": "BraTS20_Training_067",
+      "arm": "D",
+      "total_ms": 1682.0910039376467,
+      "stage0_ms": 640.4188117980957,
+      "stage0_percent": 38.07278026568861,
+      "encoder_ms": 382.19161796569824,
+      "decoder_ms": 79.0282211303711,
+      "head_ms": 2.934783935546875
+    },
+    {
+      "case": "BraTS20_Training_092",
+      "arm": "G",
+      "total_ms": 1940.0540053248405,
+      "stage0_ms": 643.4273223876953,
+      "stage0_percent": 33.16543357152372,
+      "encoder_ms": 383.6928005218506,
+      "decoder_ms": 322.1790714263916,
+      "head_ms": 12.283903956413269
+    },
+    {
+      "case": "BraTS20_Training_092",
+      "arm": "E",
+      "total_ms": 1642.6126074790955,
+      "stage0_ms": 643.6300773620605,
+      "stage0_percent": 39.18331531314827,
+      "encoder_ms": 86.04557037353516,
+      "decoder_ms": 322.28454399108887,
+      "head_ms": 12.295167982578278
+    },
+    {
+      "case": "BraTS20_Training_092",
+      "arm": "D",
+      "total_ms": 1682.304000556469,
+      "stage0_ms": 640.4239349365234,
+      "stage0_percent": 38.06826439957852,
+      "encoder_ms": 382.7568645477295,
+      "decoder_ms": 79.21356964111328,
+      "head_ms": 2.93887996673584
+    }
+  ],
+  "skip": {
+    "norm1_mean_shift_sd": 0.0745676130194355,
+    "norm1_sd_ratio": 1.3633138129004725,
+    "ref_inner": 0.3270250040071982,
+    "ref_edge": 0.34359398153093124,
+    "E_inner": 0.12753999647166994,
+    "E_edge": 0.1499968373251182,
+    "local_inner": 0.017595868954366004,
+    "local_edge": 0.04441258925254698
+  },
+  "changes": {
+    "E": {
+      "edge": {
+        "voxels": 58525504,
+        "target": 1531,
+        "changed": 146,
+        "fixed": 32,
+        "broken": 63,
+        "target_changed": 106
+      },
+      "inside": {
+        "voxels": 84322496,
+        "target": 1561698,
+        "changed": 190957,
+        "fixed": 90988,
+        "broken": 82944,
+        "target_changed": 128598
+      }
+    },
+    "D": {
+      "edge": {
+        "voxels": 58525504,
+        "target": 1531,
+        "changed": 218,
+        "fixed": 11,
+        "broken": 137,
+        "target_changed": 168
+      },
+      "inside": {
+        "voxels": 84322496,
+        "target": 1561698,
+        "changed": 306651,
+        "fixed": 83570,
+        "broken": 200211,
+        "target_changed": 239819
+      }
+    }
+  },
+  "script": "db48254db57654cf7063cb5fdd505648647e1c929747866520b727f21e57e921"
+}

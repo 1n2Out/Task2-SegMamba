@@ -1,0 +1,295 @@
+{
+  "initial": "3615516, 422 MiB",
+  "util": 0,
+  "val": [
+    "BraTS20_Training_011",
+    "BraTS20_Training_026",
+    "BraTS20_Training_027",
+    "BraTS20_Training_035",
+    "BraTS20_Training_054",
+    "BraTS20_Training_056",
+    "BraTS20_Training_066",
+    "BraTS20_Training_067",
+    "BraTS20_Training_073",
+    "BraTS20_Training_075",
+    "BraTS20_Training_078",
+    "BraTS20_Training_081",
+    "BraTS20_Training_086",
+    "BraTS20_Training_090",
+    "BraTS20_Training_092",
+    "BraTS20_Training_100",
+    "BraTS20_Training_101",
+    "BraTS20_Training_104",
+    "BraTS20_Training_107",
+    "BraTS20_Training_121",
+    "BraTS20_Training_144",
+    "BraTS20_Training_148",
+    "BraTS20_Training_155",
+    "BraTS20_Training_163",
+    "BraTS20_Training_168",
+    "BraTS20_Training_171",
+    "BraTS20_Training_178",
+    "BraTS20_Training_179",
+    "BraTS20_Training_191",
+    "BraTS20_Training_209",
+    "BraTS20_Training_210",
+    "BraTS20_Training_218",
+    "BraTS20_Training_225",
+    "BraTS20_Training_228",
+    "BraTS20_Training_231",
+    "BraTS20_Training_232",
+    "BraTS20_Training_234",
+    "BraTS20_Training_238",
+    "BraTS20_Training_241",
+    "BraTS20_Training_249",
+    "BraTS20_Training_250",
+    "BraTS20_Training_260",
+    "BraTS20_Training_268",
+    "BraTS20_Training_272",
+    "BraTS20_Training_281",
+    "BraTS20_Training_290",
+    "BraTS20_Training_298",
+    "BraTS20_Training_299",
+    "BraTS20_Training_321",
+    "BraTS20_Training_323",
+    "BraTS20_Training_330",
+    "BraTS20_Training_344",
+    "BraTS20_Training_359",
+    "BraTS20_Training_361",
+    "BraTS20_Training_364"
+  ],
+  "timed": [
+    "BraTS20_Training_011",
+    "BraTS20_Training_067",
+    "BraTS20_Training_092",
+    "BraTS20_Training_148",
+    "BraTS20_Training_191",
+    "BraTS20_Training_232",
+    "BraTS20_Training_268",
+    "BraTS20_Training_323"
+  ],
+  "trigger": [
+    "BraTS20_Training_086",
+    "BraTS20_Training_148",
+    "BraTS20_Training_250",
+    "BraTS20_Training_268",
+    "BraTS20_Training_281",
+    "BraTS20_Training_298",
+    "BraTS20_Training_330"
+  ],
+  "control": [
+    "BraTS20_Training_011",
+    "BraTS20_Training_067",
+    "BraTS20_Training_100",
+    "BraTS20_Training_163",
+    "BraTS20_Training_210",
+    "BraTS20_Training_238",
+    "BraTS20_Training_321"
+  ],
+  "train": [
+    "BraTS20_Training_001",
+    "BraTS20_Training_029",
+    "BraTS20_Training_055",
+    "BraTS20_Training_085",
+    "BraTS20_Training_120",
+    "BraTS20_Training_152",
+    "BraTS20_Training_182",
+    "BraTS20_Training_219",
+    "BraTS20_Training_255",
+    "BraTS20_Training_286",
+    "BraTS20_Training_316",
+    "BraTS20_Training_347"
+  ],
+  "manifest": "947f8678605903ce2abf686cf93eddfb4a4357d9c6539ddd67f983fddd5d8ca7",
+  "gpu": "NVIDIA A100 80GB PCIe",
+  "uuid": "GPU-963bae64-ec19-6586-204e-6b7574eb51fc",
+  "pid": 1698700,
+  "torch": "2.0.1+cu118",
+  "cuda": "11.8",
+  "threads": 4,
+  "files": {
+    "registration.txt": "ff69586c6af33f85d9ebc34a4d926205f2a4fe3306665e8a70609c50b0421d31",
+    "pilot.py": "8732fb9ac0575ff4adafba6313157498a2824b0dcaccee64b28ab16201abe7f4",
+    "benchmark.py": "c73f51c78598e12dc65e495ae5c8c941803d397c2ad6d4ff4a759a367f8e9108",
+    "infer.py": "4f8dc07aafc11ce5c89f7c0c40b60f81962f0f663160d0b9bafeb5288bee2063",
+    "infer_transfer.py": "ad5b9c54a8b6bd4243b47748c982516844d75f553f9d14b0c3d2cd06366edcbe",
+    "selection.csv": "92cf6ecc92f2017f3f76ef4f212933db82f3793a86326f9e10329606c58745d3",
+    "segmamba.py": "30bcbf03df1b44c630a0834715ee1b93011a075a5f1df81211f63eae1a2bbce7",
+    "experiment.py": "310bb20e65751c5170c1f671ad5a24f3199368b7639a8ee8e704acffec95dc19",
+    "train_brats2020.py": "68573f45d3fb5d3b167672c6cf5330f31e5d7e1639724971a9a78b8152c02593",
+    "utils.py": "765a17b5063fcc8fe1fbfa69a09d8ffb48a3f63daf095122ab95722f593e06cd",
+    "/home/hzh/hwh/SegMamba/科研文档/experiments/B/brats2020/2026-12-16-BraTS2020跨窗共享冻结验证/registration.txt": "a4dbee9612c09aa46daad9ecfd6cf98b7dd530aa1e0fd1049ee149040dad6ddb",
+    "科研文档/experiments/B/brats2020/2026-12-16-BraTS2020跨窗共享冻结验证/run.py": "ec1f55b79259d989f5f2ff3d3ac9e664546f7a48997f1c205ff7917a14c7706a",
+    "/home/hzh/hwh/SegMamba/科研文档/experiments/B/brats2020/2026-12-16-BraTS2020固定八窗与补窗诊断/pilot.py": "8732fb9ac0575ff4adafba6313157498a2824b0dcaccee64b28ab16201abe7f4",
+    "results/brats2020/analysis/2026-12-16-window-pilot/paired.csv": "f96df1f88df34079260c884ebdf32a59f7be672a8ebf34495e339d322bd4356a",
+    "monai/networks/blocks/dynunet_block.py": "920f0d3532f89c1aaccba801731992e5908fc6585633f881d01cb24d0e007cfb",
+    "monai/inferers/inferer.py": "456f073ff5f4d7b656b6b1b9f32dbfd011fdb85f3b1e1b8d97b29632a444414d"
+  },
+  "A": {
+    "sha256": "c03c160e63601d48fc3ec8a1aa36f7d7bd867a6daeab4578d540c30b92144176",
+    "epoch": 100,
+    "config": {
+      "data_root": "/home/hzh/hwh/datasets/BraTS2020",
+      "cache_dir": "/home/hzh/hwh/datasets/cache/BraTS2020",
+      "manifest_sha256": "947f8678605903ce2abf686cf93eddfb4a4357d9c6539ddd67f983fddd5d8ca7",
+      "epochs": 100,
+      "steps_per_epoch": 250,
+      "val_interval": 10,
+      "patch_size": [
+        128,
+        128,
+        128
+      ],
+      "batch_size": 1,
+      "allocator_gib": 18,
+      "learning_rate": 0.01,
+      "weight_decay": 3e-05,
+      "foreground_probability": 0.33,
+      "seed": 42,
+      "smoke": false,
+      "save_val_predictions": false,
+      "modules": {
+        "shallow_modality_fusion": false,
+        "region_dice": false,
+        "et_local_refinement": false,
+        "et_dense_refinement": false,
+        "lightweight_decoder2": true,
+        "encoder5_projection_bypass": true,
+        "complementary_scan": false,
+        "direction_gate": false
+      },
+      "early_stopping": {
+        "enabled": true,
+        "patience": 5,
+        "min_delta": 0.0001
+      }
+    },
+    "parameters": 43327300,
+    "surgery": {
+      "operation": "encoder5_projection_bypass",
+      "optimizer_updates": 0,
+      "removed_state_keys": [
+        "encoder5.layer.conv1.conv.weight",
+        "encoder5.layer.conv2.conv.weight"
+      ],
+      "retained_state_keys_exact": 288,
+      "parameters_before": 67215172,
+      "parameters_after": 43327300,
+      "parameters_removed": 23887872,
+      "parent_loaded_strictly": true
+    }
+  },
+  "grid": [
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      64
+    ],
+    [
+      0,
+      0,
+      112
+    ],
+    [
+      0,
+      64,
+      0
+    ],
+    [
+      0,
+      64,
+      64
+    ],
+    [
+      0,
+      64,
+      112
+    ],
+    [
+      0,
+      112,
+      0
+    ],
+    [
+      0,
+      112,
+      64
+    ],
+    [
+      0,
+      112,
+      112
+    ],
+    [
+      27,
+      0,
+      0
+    ],
+    [
+      27,
+      0,
+      64
+    ],
+    [
+      27,
+      0,
+      112
+    ],
+    [
+      27,
+      64,
+      0
+    ],
+    [
+      27,
+      64,
+      64
+    ],
+    [
+      27,
+      64,
+      112
+    ],
+    [
+      27,
+      112,
+      0
+    ],
+    [
+      27,
+      112,
+      64
+    ],
+    [
+      27,
+      112,
+      112
+    ]
+  ],
+  "cases": [
+    "BraTS20_Training_011",
+    "BraTS20_Training_067",
+    "BraTS20_Training_092",
+    "BraTS20_Training_148",
+    "BraTS20_Training_191",
+    "BraTS20_Training_232",
+    "BraTS20_Training_268",
+    "BraTS20_Training_323",
+    "BraTS20_Training_086",
+    "BraTS20_Training_250",
+    "BraTS20_Training_272",
+    "BraTS20_Training_281",
+    "BraTS20_Training_298",
+    "BraTS20_Training_321",
+    "BraTS20_Training_330",
+    "BraTS20_Training_361"
+  ],
+  "python": "3.8.20 (default, Oct  3 2024, 15:24:27) \n[GCC 11.2.0]",
+  "monai": "0+unknown",
+  "head": "775c28f7391528b19cc61998161993edcdfcc11d"
+}

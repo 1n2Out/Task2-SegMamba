@@ -1,0 +1,221 @@
+{
+  "date": "2026-12-15",
+  "base": "SegMamba",
+  "delta_archives": [
+    {
+      "source": {
+        "path": "results/brats2020/segmamba-absent-region/latest.pth",
+        "bytes": 539527335,
+        "sha256": "9a224179abb4b31fd4463034d3e8d84701dde5566813c627c964deb8a8e74d24"
+      },
+      "reference": {
+        "path": "results/brats2020/segmamba-absent-region/best.pth",
+        "bytes": 539495315,
+        "sha256": "2eb9d2b0ad695b84cf5a26f3f5c8373daa9f6c10e77d0e84c46ba874a6593222"
+      },
+      "patch": {
+        "path": "results/brats2020/segmamba-absent-region/latest.pth.zst",
+        "bytes": 82707,
+        "sha256": "498f2c6dc63f7e20190a782099eea16e360986a2dc482269fcb4114b3d3810c5"
+      },
+      "restored_sha256": "9a224179abb4b31fd4463034d3e8d84701dde5566813c627c964deb8a8e74d24"
+    },
+    {
+      "source": {
+        "path": "results/brats2020/segmamba-boundary-interface-seed42/latest.pth",
+        "bytes": 539527399,
+        "sha256": "38686cd9c7c6f15a21c845e1c69c596c988888df095d3b2317bc2facc18e795e"
+      },
+      "reference": {
+        "path": "results/brats2020/segmamba-boundary-interface-seed42/best.pth",
+        "bytes": 539495379,
+        "sha256": "a2f11330595ae487975a0ddbfc809bd9f1e6b6ab5a88f71fee43335a6191c30a"
+      },
+      "patch": {
+        "path": "results/brats2020/segmamba-boundary-interface-seed42/latest.pth.zst",
+        "bytes": 82083,
+        "sha256": "3381614cd43899f15965003266e1f40233308e8e3c5e5326f233eec4ae0f7308"
+      },
+      "restored_sha256": "38686cd9c7c6f15a21c845e1c69c596c988888df095d3b2317bc2facc18e795e"
+    },
+    {
+      "source": {
+        "path": "results/brats2020/segmamba-confusion-pair-seed42/latest.pth",
+        "bytes": 539571791,
+        "sha256": "dd6a2076b9c99f098a6cda8c03451adc643ffcff942542f57cba2b051df48c26"
+      },
+      "reference": {
+        "path": "results/brats2020/segmamba-confusion-pair-seed42/best.pth",
+        "bytes": 539539307,
+        "sha256": "e6727b94b6c5950cf31c7a9c9abc8a4b05cef382b9fa2ccb4f23d9829ea322de"
+      },
+      "patch": {
+        "path": "results/brats2020/segmamba-confusion-pair-seed42/latest.pth.zst",
+        "bytes": 83498,
+        "sha256": "4ea3864ee426bc521ce28855a8806dd31c72b9e084854db1bb684da9b95d7cbd"
+      },
+      "restored_sha256": "dd6a2076b9c99f098a6cda8c03451adc643ffcff942542f57cba2b051df48c26"
+    },
+    {
+      "source": {
+        "path": "results/brats2020/segmamba-innovation1-config/latest.pth",
+        "bytes": 540648567,
+        "sha256": "01c7409aacfb77f8f4a73f26cbad169e3a4bc1376b0c88204a7941a6f9ed71df"
+      },
+      "reference": {
+        "path": "results/brats2020/segmamba-innovation1-config/best.pth",
+        "bytes": 540615555,
+        "sha256": "0122567cede409bc1fd56c5995398867acafcf181e8efcae51c0409b6eb1b8ec"
+      },
+      "patch": {
+        "path": "results/brats2020/segmamba-innovation1-config/latest.pth.zst",
+        "bytes": 81924,
+        "sha256": "7df25137294e12a0a6a05c60e8905167501a5d27676561bf5c0f01a8f2102c86"
+      },
+      "restored_sha256": "01c7409aacfb77f8f4a73f26cbad169e3a4bc1376b0c88204a7941a6f9ed71df"
+    },
+    {
+      "source": {
+        "path": "results/brats2020/segmamba-innovation1-presence-config/latest.pth",
+        "bytes": 540656107,
+        "sha256": "f59cfbefefa5e0cf3cdec2890337067bbd3269a2fa6df4e6efb722377dfd0cb7"
+      },
+      "reference": {
+        "path": "results/brats2020/segmamba-innovation1-presence-config/best.pth",
+        "bytes": 540622895,
+        "sha256": "1b6313e9fa88af312257ec323ec701abf73724623542bde293041a1d7a3c7810"
+      },
+      "patch": {
+        "path": "results/brats2020/segmamba-innovation1-presence-config/latest.pth.zst",
+        "bytes": 80722,
+        "sha256": "fa8915f2652d9becc4f7bcf85075b7368438a4a415ad0cd00b2c5c99b1806718"
+      },
+      "restored_sha256": "f59cfbefefa5e0cf3cdec2890337067bbd3269a2fa6df4e6efb722377dfd0cb7"
+    },
+    {
+      "source": {
+        "path": "results/brats2020/segmamba-region-dice/latest.pth",
+        "bytes": 539527143,
+        "sha256": "9a4385d71e6bc8983fe724cd7f538f68db27a24505d5e90654cb471f0fd89c1f"
+      },
+      "reference": {
+        "path": "results/brats2020/segmamba-region-dice/best.pth",
+        "bytes": 539495123,
+        "sha256": "b9f9c40408e9e9e5974a7779bbaac94dd9f14b4ef31afc38cccad0ddbd2e1182"
+      },
+      "patch": {
+        "path": "results/brats2020/segmamba-region-dice/latest.pth.zst",
+        "bytes": 80282,
+        "sha256": "c9e118c7d82edd78affd87d535c40b49298a01bd1c2ff873774369bb47b9fdad"
+      },
+      "restored_sha256": "9a4385d71e6bc8983fe724cd7f538f68db27a24505d5e90654cb471f0fd89c1f"
+    },
+    {
+      "source": {
+        "path": "results/brats2020/segmamba-shallow-modality-fusion/latest.pth",
+        "bytes": 539540809,
+        "sha256": "d06f769be73bf7be7ec99756aafa3597c9f972d4a9096a9ad1d25fd2cd757ec9"
+      },
+      "reference": {
+        "path": "results/brats2020/segmamba-shallow-modality-fusion/best.pth",
+        "bytes": 539508257,
+        "sha256": "144a8d371a1016fe9ce715ab30b6782e67813ed3b68e4cb01688527d3daf16ed"
+      },
+      "patch": {
+        "path": "results/brats2020/segmamba-shallow-modality-fusion/latest.pth.zst",
+        "bytes": 82366,
+        "sha256": "052885ff41bd661d6de5fac526cdf1d07d4c5e077210b75f15186ba1b374205d"
+      },
+      "restored_sha256": "d06f769be73bf7be7ec99756aafa3597c9f972d4a9096a9ad1d25fd2cd757ec9"
+    },
+    {
+      "source": {
+        "path": "results/brats2021/segmamba-complementary-scan/latest.pth",
+        "bytes": 539527335,
+        "sha256": "b17f606551d42817bd10079fba4428553e24a9f7871bbdac75ceee82ec53c128"
+      },
+      "reference": {
+        "path": "results/brats2021/segmamba-complementary-scan/best.pth",
+        "bytes": 539495315,
+        "sha256": "ddbbcf7f4b05acb20db7db490e1ca535ad1893aac3c03e9e66b6f1ff96cd3506"
+      },
+      "patch": {
+        "path": "results/brats2021/segmamba-complementary-scan/latest.pth.zst",
+        "bytes": 81735,
+        "sha256": "7c042eb388c7423bdf4b100b79db7ad490f4dc63ad2504dad9dc37d76fc6fa22"
+      },
+      "restored_sha256": "b17f606551d42817bd10079fba4428553e24a9f7871bbdac75ceee82ec53c128"
+    },
+    {
+      "source": {
+        "path": "results/brats2021/segmamba-direction-gate/latest.pth",
+        "bytes": 539549511,
+        "sha256": "ce760c2632133b5857880fa031ec95ca18ee7b37a6cbf3623a6a5c815b8b1428"
+      },
+      "reference": {
+        "path": "results/brats2021/segmamba-direction-gate/best.pth",
+        "bytes": 539516211,
+        "sha256": "bf48fa37866e4f0136ace56a14451a3453f681b3c137867e84d8532832bbd68d"
+      },
+      "patch": {
+        "path": "results/brats2021/segmamba-direction-gate/latest.pth.zst",
+        "bytes": 81628,
+        "sha256": "2758219ea83e95d6e4162fd49478c9d9e44e5afd3d7f8267622fe509b67131a3"
+      },
+      "restored_sha256": "ce760c2632133b5857880fa031ec95ca18ee7b37a6cbf3623a6a5c815b8b1428"
+    }
+  ],
+  "smoke_checkpoints": [
+    {
+      "path": "results/brats2020/smoke-boundary-interface-seed42/best.pth",
+      "bytes": 539495443,
+      "sha256": "b9cd2dce19def71c6378d44c6d0d24d2a51c733cd35b0a64b30a4678fd541365"
+    },
+    {
+      "path": "results/brats2020/smoke-boundary-interface-seed42/latest.pth",
+      "bytes": 539527463,
+      "sha256": "d93da5af1d463c791e1317569cf8f847e83a924a84c307c65de49043846e5cd2"
+    },
+    {
+      "path": "results/brats2020/smoke-confusion-pair-seed42/best.pth",
+      "bytes": 539539307,
+      "sha256": "47f465c963dd952998c8402224d1b9b599e2d14d18f828a89a8dcbe6a140122e"
+    },
+    {
+      "path": "results/brats2020/smoke-confusion-pair-seed42/latest.pth",
+      "bytes": 539571791,
+      "sha256": "3c35aab4863baaff16d2abf219f0d6f3687c71b89bcb229dda8a6654de76d884"
+    },
+    {
+      "path": "results/brats2020/smoke-lesion-hard-20261205/best.pth",
+      "bytes": 539495571,
+      "sha256": "21c9102b450efc26faca296a537644b73917a3dc183e4a34d532af2e56627234"
+    },
+    {
+      "path": "results/brats2020/smoke-lesion-hard-20261205/latest.pth",
+      "bytes": 539527591,
+      "sha256": "86a14b2933d069bc20b65b3eb9b91fdbfa58269bb4f1cab98160c952cbaaea55"
+    },
+    {
+      "path": "results/brats2021/smoke-complementary-scan/best.pth",
+      "bytes": 539495315,
+      "sha256": "7759f1a6e75da0f2a6724b9a8f6d26f8a593d4eb2c8abd838519a7a1cbbb4bd6"
+    },
+    {
+      "path": "results/brats2021/smoke-complementary-scan/latest.pth",
+      "bytes": 539527335,
+      "sha256": "d7875d080e783201a26491e6ae8f8c930c900cfc2c2c9dd4890ab213523e3afd"
+    },
+    {
+      "path": "results/brats2021/smoke-direction-gate/best.pth",
+      "bytes": 539516211,
+      "sha256": "6b4fa1cbdda4116c1a93edf00a9450c59598fd685bae0f6c8153e0de41e010ba"
+    },
+    {
+      "path": "results/brats2021/smoke-direction-gate/latest.pth",
+      "bytes": 539549511,
+      "sha256": "875f5431bf2b3d29a61f9428d82d53c127938ec0e2d9ee8a743e29318c35b6fa"
+    }
+  ],
+  "net_result_bytes_saved": 10252584590
+}

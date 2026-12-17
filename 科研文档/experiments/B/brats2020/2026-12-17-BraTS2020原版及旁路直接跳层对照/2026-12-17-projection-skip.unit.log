@@ -1,0 +1,60 @@
+.............................                                            [100%]
+=============================== warnings summary ===============================
+monai/utils/module.py:399
+  /home/hzh/hwh/SegMamba/monai/utils/module.py:399: DeprecationWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html
+    pkg = __import__(module)  # top level module
+
+../../anaconda3/envs/hwh-segmanba/lib/python3.8/site-packages/pkg_resources/__init__.py:3154
+  /home/hzh/anaconda3/envs/hwh-segmanba/lib/python3.8/site-packages/pkg_resources/__init__.py:3154: DeprecationWarning: Deprecated call to `pkg_resources.declare_namespace('mpl_toolkits')`.
+  Implementing implicit namespace packages (as specified in PEP 420) is preferred to `pkg_resources.declare_namespace`. See https://setuptools.pypa.io/en/latest/references/keywords.html#keyword-namespace-packages
+    declare_namespace(pkg)
+
+../../anaconda3/envs/hwh-segmanba/lib/python3.8/site-packages/pkg_resources/__init__.py:3154
+  /home/hzh/anaconda3/envs/hwh-segmanba/lib/python3.8/site-packages/pkg_resources/__init__.py:3154: DeprecationWarning: Deprecated call to `pkg_resources.declare_namespace('zope')`.
+  Implementing implicit namespace packages (as specified in PEP 420) is preferred to `pkg_resources.declare_namespace`. See https://setuptools.pypa.io/en/latest/references/keywords.html#keyword-namespace-packages
+    declare_namespace(pkg)
+
+monai/utils/module.py:406
+  /home/hzh/hwh/SegMamba/monai/utils/module.py:406: DeprecationWarning: Please use `shift` from the `scipy.ndimage` namespace, the `scipy.ndimage.interpolation` namespace is deprecated.
+    the_module = getattr(the_module, name)
+
+../../anaconda3/envs/hwh-segmanba/lib/python3.8/site-packages/torchvision/datapoints/__init__.py:12
+  /home/hzh/anaconda3/envs/hwh-segmanba/lib/python3.8/site-packages/torchvision/datapoints/__init__.py:12: UserWarning: The torchvision.datapoints and torchvision.transforms.v2 namespaces are still Beta. While we do not expect major breaking changes, some APIs may still change according to user feedback. Please submit any feedback you may have in this issue: https://github.com/pytorch/vision/issues/6753, and you can also check out https://github.com/pytorch/vision/issues/7319 to learn more about the APIs that we suspect might involve future changes. You can silence this warning by calling torchvision.disable_beta_transforms_warning().
+    warnings.warn(_BETA_TRANSFORMS_WARNING)
+
+../../anaconda3/envs/hwh-segmanba/lib/python3.8/site-packages/torchvision/transforms/v2/__init__.py:54
+  /home/hzh/anaconda3/envs/hwh-segmanba/lib/python3.8/site-packages/torchvision/transforms/v2/__init__.py:54: UserWarning: The torchvision.datapoints and torchvision.transforms.v2 namespaces are still Beta. While we do not expect major breaking changes, some APIs may still change according to user feedback. Please submit any feedback you may have in this issue: https://github.com/pytorch/vision/issues/6753, and you can also check out https://github.com/pytorch/vision/issues/7319 to learn more about the APIs that we suspect might involve future changes. You can silence this warning by calling torchvision.disable_beta_transforms_warning().
+    warnings.warn(_BETA_TRANSFORMS_WARNING)
+
+monai/utils/module.py:406
+  /home/hzh/hwh/SegMamba/monai/utils/module.py:406: DeprecationWarning: Please use `binary_erosion` from the `scipy.ndimage` namespace, the `scipy.ndimage.morphology` namespace is deprecated.
+    the_module = getattr(the_module, name)
+
+monai/utils/module.py:406
+  /home/hzh/hwh/SegMamba/monai/utils/module.py:406: DeprecationWarning: Please use `distance_transform_edt` from the `scipy.ndimage` namespace, the `scipy.ndimage.morphology` namespace is deprecated.
+    the_module = getattr(the_module, name)
+
+monai/utils/module.py:406
+monai/utils/module.py:406
+monai/utils/module.py:406
+monai/utils/module.py:406
+monai/utils/module.py:406
+monai/utils/module.py:406
+monai/utils/module.py:406
+  /home/hzh/hwh/SegMamba/monai/utils/module.py:406: DeprecationWarning: Please use `distance_transform_cdt` from the `scipy.ndimage` namespace, the `scipy.ndimage.morphology` namespace is deprecated.
+    the_module = getattr(the_module, name)
+
+monai/utils/module.py:406
+  /home/hzh/hwh/SegMamba/monai/utils/module.py:406: DeprecationWarning: Please use `label` from the `scipy.ndimage` namespace, the `scipy.ndimage.measurements` namespace is deprecated.
+    the_module = getattr(the_module, name)
+
+../../anaconda3/envs/hwh-segmanba/lib/python3.8/site-packages/torch/utils/tensorboard/__init__.py:4
+  /home/hzh/anaconda3/envs/hwh-segmanba/lib/python3.8/site-packages/torch/utils/tensorboard/__init__.py:4: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.
+    if not hasattr(tensorboard, "__version__") or LooseVersion(
+
+../../anaconda3/envs/hwh-segmanba/lib/python3.8/site-packages/torch/utils/tensorboard/__init__.py:6
+  /home/hzh/anaconda3/envs/hwh-segmanba/lib/python3.8/site-packages/torch/utils/tensorboard/__init__.py:6: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.
+    ) < LooseVersion("1.15"):
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+29 passed, 18 warnings in 11.66s

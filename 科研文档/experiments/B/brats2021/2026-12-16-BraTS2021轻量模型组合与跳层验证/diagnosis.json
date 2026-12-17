@@ -1,0 +1,2942 @@
+{
+  "sources": {
+    "protocol.json": "b202a6805bb13e325ad66d7a7a600bf8a7ec1203f8fbdbb288abb8d3ea67432e",
+    "summary.json": "4291b687ff55df1a9deb7d0a93457caa68838f21686b16fe0392f7c84b206f72",
+    "paired.csv": "920479f1d9c97aebf558d723fcbd26384f04f967c2d7223f956087143f901c6f"
+  },
+  "script": "e6dc343b0f16b7a5c230e60d6fbeed2b49ece3d63a7e241bca02365b168236e6",
+  "negative": [
+    "BraTS2021_01435",
+    "BraTS2021_01436",
+    "BraTS2021_01440",
+    "BraTS2021_01491",
+    "BraTS2021_01511",
+    "BraTS2021_01551"
+  ],
+  "occupancy_change": [
+    "BraTS2021_01435",
+    "BraTS2021_01551"
+  ],
+  "occupancy_change_light": [],
+  "pairs": {
+    "AB-A": {
+      "events": {
+        "empty": {
+          "added": [],
+          "resolved": []
+        },
+        "nonempty_zero": {
+          "added": [],
+          "resolved": []
+        },
+        "fp_cases": {
+          "added": [],
+          "resolved": []
+        },
+        "below10": {
+          "added": [],
+          "resolved": []
+        },
+        "below1": {
+          "added": [],
+          "resolved": []
+        }
+      },
+      "occupancy_change": [],
+      "macro_dice": {
+        "consistent_all": {
+          "n": 185,
+          "mean": -0.0006065738849096186,
+          "contribution": -0.0006000864636806387
+        },
+        "consistent_light": {
+          "n": 187,
+          "mean": -0.000623205780144969,
+          "contribution": -0.000623205780144969
+        },
+        "et_positive": {
+          "n": 181,
+          "mean": -0.0006652228930619231,
+          "contribution": -0.0006438788430171555
+        },
+        "et_negative": {
+          "n": 6,
+          "mean": 0.0006443104595164802,
+          "contribution": 2.0673062872186532e-05
+        },
+        "stable": {
+          "n": 187,
+          "mean": -0.000623205780144969,
+          "contribution": -0.000623205780144969
+        },
+        "changed": {
+          "n": 0,
+          "mean": null,
+          "contribution": 0.0
+        },
+        "largest_abs": [
+          {
+            "case": "BraTS2021_01405",
+            "delta": -0.08670901535380438
+          },
+          {
+            "case": "BraTS2021_01245",
+            "delta": -0.01595124230203737
+          },
+          {
+            "case": "BraTS2021_00288",
+            "delta": 0.012056089554235427
+          },
+          {
+            "case": "BraTS2021_01167",
+            "delta": -0.011983343441059446
+          },
+          {
+            "case": "BraTS2021_00017",
+            "delta": -0.01091873936698562
+          }
+        ]
+      },
+      "macro_hd95_mm": {
+        "consistent_all": {
+          "n": 185,
+          "mean": 0.0006382602329407091,
+          "contribution": 0.0006314339202889369
+        },
+        "consistent_light": {
+          "n": 187,
+          "mean": 0.0006314339202889369,
+          "contribution": 0.0006314339202889369
+        },
+        "et_positive": {
+          "n": 181,
+          "mean": 0.0009893188747940442,
+          "contribution": 0.0009575760231963742
+        },
+        "et_negative": {
+          "n": 6,
+          "mean": -0.010164762207281797,
+          "contribution": -0.0003261421029074373
+        },
+        "stable": {
+          "n": 187,
+          "mean": 0.0006314339202889369,
+          "contribution": 0.0006314339202889369
+        },
+        "changed": {
+          "n": 0,
+          "mean": null,
+          "contribution": 0.0
+        },
+        "largest_abs": [
+          {
+            "case": "BraTS2021_01428",
+            "delta": 0.19998345194195366
+          },
+          {
+            "case": "BraTS2021_01033",
+            "delta": -0.08485057760292891
+          },
+          {
+            "case": "BraTS2021_01137",
+            "delta": 0.07944564684204103
+          },
+          {
+            "case": "BraTS2021_01376",
+            "delta": -0.07416202387909299
+          },
+          {
+            "case": "BraTS2021_01511",
+            "delta": -0.06098857324369078
+          }
+        ]
+      },
+      "WT_dice": {
+        "consistent_all": {
+          "n": 185,
+          "mean": 0.00019767099126101885,
+          "contribution": 0.0001955568630122379
+        },
+        "consistent_light": {
+          "n": 187,
+          "mean": 9.077617601187004e-05,
+          "contribution": 9.077617601187004e-05
+        },
+        "et_positive": {
+          "n": 181,
+          "mean": 0.00021747533648899242,
+          "contribution": 0.00021049751820592313
+        },
+        "et_negative": {
+          "n": 6,
+          "mean": -0.003731315165047988,
+          "contribution": -0.0001197213421940531
+        },
+        "stable": {
+          "n": 187,
+          "mean": 9.077617601187004e-05,
+          "contribution": 9.077617601187004e-05
+        },
+        "changed": {
+          "n": 0,
+          "mean": null,
+          "contribution": 0.0
+        },
+        "largest_abs": [
+          {
+            "case": "BraTS2021_00501",
+            "delta": 0.027921077091065172
+          },
+          {
+            "case": "BraTS2021_01208",
+            "delta": -0.025660429704203125
+          },
+          {
+            "case": "BraTS2021_00116",
+            "delta": 0.024000123168775644
+          },
+          {
+            "case": "BraTS2021_01649",
+            "delta": 0.018390482705598288
+          },
+          {
+            "case": "BraTS2021_01182",
+            "delta": 0.0167143425169769
+          }
+        ]
+      },
+      "WT_hd95_mm": {
+        "consistent_all": {
+          "n": 185,
+          "mean": 0.0010291878936625285,
+          "contribution": 0.0010181805365110576
+        },
+        "consistent_light": {
+          "n": 187,
+          "mean": 0.0010181805365110576,
+          "contribution": 0.0010181805365110576
+        },
+        "et_positive": {
+          "n": 181,
+          "mean": 0.0020443559931949567,
+          "contribution": 0.0019787616832528726
+        },
+        "et_negative": {
+          "n": 6,
+          "mean": -0.029938112406786566,
+          "contribution": -0.0009605811467418149
+        },
+        "stable": {
+          "n": 187,
+          "mean": 0.0010181805365110576,
+          "contribution": 0.0010181805365110576
+        },
+        "changed": {
+          "n": 0,
+          "mean": null,
+          "contribution": 0.0
+        },
+        "largest_abs": [
+          {
+            "case": "BraTS2021_01428",
+            "delta": 0.599950355825861
+          },
+          {
+            "case": "BraTS2021_01033",
+            "delta": -0.25455173280878673
+          },
+          {
+            "case": "BraTS2021_01137",
+            "delta": 0.2383369405261213
+          },
+          {
+            "case": "BraTS2021_01511",
+            "delta": -0.1796286744407194
+          },
+          {
+            "case": "BraTS2021_01167",
+            "delta": -0.14747682478235458
+          }
+        ]
+      },
+      "TC_dice": {
+        "consistent_all": {
+          "n": 185,
+          "mean": -0.0005589489345368485,
+          "contribution": -0.0005529708710658661
+        },
+        "consistent_light": {
+          "n": 187,
+          "mean": -0.000517548133458584,
+          "contribution": -0.000517548133458584
+        },
+        "et_positive": {
+          "n": 181,
+          "mean": -0.0007224695039687476,
+          "contribution": -0.0006992886642692156
+        },
+        "et_negative": {
+          "n": 6,
+          "mean": 0.005664246543598021,
+          "contribution": 0.00018174053081063167
+        },
+        "stable": {
+          "n": 187,
+          "mean": -0.000517548133458584,
+          "contribution": -0.000517548133458584
+        },
+        "changed": {
+          "n": 0,
+          "mean": null,
+          "contribution": 0.0
+        },
+        "largest_abs": [
+          {
+            "case": "BraTS2021_01405",
+            "delta": -0.1251264816420985
+          },
+          {
+            "case": "BraTS2021_01245",
+            "delta": -0.022917412828988404
+          },
+          {
+            "case": "BraTS2021_00299",
+            "delta": 0.02220530319434033
+          },
+          {
+            "case": "BraTS2021_00017",
+            "delta": -0.02109793867305143
+          },
+          {
+            "case": "BraTS2021_00085",
+            "delta": 0.014878761541339713
+          }
+        ]
+      },
+      "TC_hd95_mm": {
+        "consistent_all": {
+          "n": 185,
+          "mean": 5.535126432600481e-06,
+          "contribution": 5.475927219417588e-06
+        },
+        "consistent_light": {
+          "n": 187,
+          "mean": 5.475927219417588e-06,
+          "contribution": 5.475927219417588e-06
+        },
+        "et_positive": {
+          "n": 181,
+          "mean": 2.4094163980140068e-05,
+          "contribution": 2.3321089200028622e-05
+        },
+        "et_negative": {
+          "n": 6,
+          "mean": -0.0005561742150623772,
+          "contribution": -1.7845161980611032e-05
+        },
+        "stable": {
+          "n": 187,
+          "mean": 5.475927219417588e-06,
+          "contribution": 5.475927219417588e-06
+        },
+        "changed": {
+          "n": 0,
+          "mean": null,
+          "contribution": 0.0
+        },
+        "largest_abs": [
+          {
+            "case": "BraTS2021_01376",
+            "delta": -0.22248607163727874
+          },
+          {
+            "case": "BraTS2021_01430",
+            "delta": 0.13484554519834813
+          },
+          {
+            "case": "BraTS2021_00806",
+            "delta": 0.0615595537798832
+          },
+          {
+            "case": "BraTS2021_01245",
+            "delta": 0.03159121691296285
+          },
+          {
+            "case": "BraTS2021_01314",
+            "delta": -0.025735931288008995
+          }
+        ]
+      },
+      "ET_dice": {
+        "consistent_all": {
+          "n": 185,
+          "mean": -0.0014584437114519748,
+          "contribution": -0.0014428453829872477
+        },
+        "consistent_light": {
+          "n": 187,
+          "mean": -0.0014428453829872477,
+          "contribution": -0.0014428453829872477
+        },
+        "et_positive": {
+          "n": 181,
+          "mean": -0.001490674511705057,
+          "contribution": -0.0014428453829872477
+        },
+        "et_negative": {
+          "n": 6,
+          "mean": 0.0,
+          "contribution": 0.0
+        },
+        "stable": {
+          "n": 187,
+          "mean": -0.0014428453829872477,
+          "contribution": -0.0014428453829872477
+        },
+        "changed": {
+          "n": 0,
+          "mean": null,
+          "contribution": 0.0
+        },
+        "largest_abs": [
+          {
+            "case": "BraTS2021_01405",
+            "delta": -0.13362113269606368
+          },
+          {
+            "case": "BraTS2021_01167",
+            "delta": -0.03256936660570631
+          },
+          {
+            "case": "BraTS2021_00085",
+            "delta": -0.028776366307639023
+          },
+          {
+            "case": "BraTS2021_01523",
+            "delta": -0.02487059144563375
+          },
+          {
+            "case": "BraTS2021_01245",
+            "delta": -0.02158167984239867
+          }
+        ]
+      },
+      "ET_hd95_mm": {
+        "consistent_all": {
+          "n": 185,
+          "mean": 0.0008800576787270933,
+          "contribution": 0.0008706452971364293
+        },
+        "consistent_light": {
+          "n": 187,
+          "mean": 0.0008706452971364293,
+          "contribution": 0.0008706452971364293
+        },
+        "et_positive": {
+          "n": 181,
+          "mean": 0.0008995064672072501,
+          "contribution": 0.0008706452971364293
+        },
+        "et_negative": {
+          "n": 6,
+          "mean": 0.0,
+          "contribution": 0.0
+        },
+        "stable": {
+          "n": 187,
+          "mean": 0.0008706452971364293,
+          "contribution": 0.0008706452971364293
+        },
+        "changed": {
+          "n": 0,
+          "mean": null,
+          "contribution": 0.0
+        },
+        "largest_abs": [
+          {
+            "case": "BraTS2021_00087",
+            "delta": 0.08165147267075668
+          },
+          {
+            "case": "BraTS2021_01245",
+            "delta": 0.03284473198029403
+          },
+          {
+            "case": "BraTS2021_01188",
+            "delta": 0.028184707860241076
+          },
+          {
+            "case": "BraTS2021_01597",
+            "delta": 0.02368013986568762
+          },
+          {
+            "case": "BraTS2021_01167",
+            "delta": 0.021905718762367243
+          }
+        ]
+      }
+    },
+    "AI-A": {
+      "events": {
+        "empty": {
+          "added": [],
+          "resolved": []
+        },
+        "nonempty_zero": {
+          "added": [],
+          "resolved": []
+        },
+        "fp_cases": {
+          "added": [],
+          "resolved": []
+        },
+        "below10": {
+          "added": [],
+          "resolved": []
+        },
+        "below1": {
+          "added": [],
+          "resolved": []
+        }
+      },
+      "occupancy_change": [],
+      "macro_dice": {
+        "consistent_all": {
+          "n": 185,
+          "mean": 0.0012232781478529067,
+          "contribution": 0.0012101949591058168
+        },
+        "consistent_light": {
+          "n": 187,
+          "mean": 0.0012946663640208541,
+          "contribution": 0.0012946663640208541
+        },
+        "et_positive": {
+          "n": 181,
+          "mean": 0.00023067717127105033,
+          "contribution": 0.0002232757647062038
+        },
+        "et_negative": {
+          "n": 6,
+          "mean": 0.03339167367863993,
+          "contribution": 0.0010713905993146502
+        },
+        "stable": {
+          "n": 187,
+          "mean": 0.0012946663640208541,
+          "contribution": 0.0012946663640208541
+        },
+        "changed": {
+          "n": 0,
+          "mean": null,
+          "contribution": 0.0
+        },
+        "largest_abs": [
+          {
+            "case": "BraTS2021_00116",
+            "delta": 0.24510902143806845
+          },
+          {
+            "case": "BraTS2021_01182",
+            "delta": 0.21217765585243598
+          },
+          {
+            "case": "BraTS2021_00025",
+            "delta": 0.16347562150745176
+          },
+          {
+            "case": "BraTS2021_01208",
+            "delta": -0.12183358555827795
+          },
+          {
+            "case": "BraTS2021_01245",
+            "delta": -0.09980937254974265
+          }
+        ]
+      },
+      "macro_hd95_mm": {
+        "consistent_all": {
+          "n": 185,
+          "mean": 0.04574470720652182,
+          "contribution": 0.045255459001104476
+        },
+        "consistent_light": {
+          "n": 187,
+          "mean": 0.045255459001104476,
+          "contribution": 0.045255459001104476
+        },
+        "et_positive": {
+          "n": 181,
+          "mean": 0.04645639668150999,
+          "contribution": 0.044965817108841226
+        },
+        "et_negative": {
+          "n": 6,
+          "mean": 0.009027172308871437,
+          "contribution": 0.0002896418922632547
+        },
+        "stable": {
+          "n": 187,
+          "mean": 0.045255459001104476,
+          "contribution": 0.045255459001104476
+        },
+        "changed": {
+          "n": 0,
+          "mean": null,
+          "contribution": 0.0
+        },
+        "largest_abs": [
+          {
+            "case": "BraTS2021_01428",
+            "delta": 11.802673329167542
+          },
+          {
+            "case": "BraTS2021_00518",
+            "delta": -5.040701907515828
+          },
+          {
+            "case": "BraTS2021_01245",
+            "delta": 0.4174848526807544
+          },
+          {
+            "case": "BraTS2021_00683",
+            "delta": 0.3259075239110061
+          },
+          {
+            "case": "BraTS2021_00552",
+            "delta": -0.14811665450166522
+          }
+        ]
+      },
+      "WT_dice": {
+        "consistent_all": {
+          "n": 185,
+          "mean": 0.0007790972099465344,
+          "contribution": 0.0007707646194658228
+        },
+        "consistent_light": {
+          "n": 187,
+          "mean": 0.0002754381375293092,
+          "contribution": 0.0002754381375293092
+        },
+        "et_positive": {
+          "n": 181,
+          "mean": 0.0007692590329895037,
+          "contribution": 0.0007445769249791453
+        },
+        "et_negative": {
+          "n": 6,
+          "mean": -0.014621492208853226,
+          "contribution": -0.00046913878744983615
+        },
+        "stable": {
+          "n": 187,
+          "mean": 0.0002754381375293092,
+          "contribution": 0.0002754381375293092
+        },
+        "changed": {
+          "n": 0,
+          "mean": null,
+          "contribution": 0.0
+        },
+        "largest_abs": [
+          {
+            "case": "BraTS2021_01208",
+            "delta": -0.3456399189123971
+          },
+          {
+            "case": "BraTS2021_00116",
+            "delta": 0.28303584836460516
+          },
+          {
+            "case": "BraTS2021_01649",
+            "delta": 0.1529909534764755
+          },
+          {
+            "case": "BraTS2021_00501",
+            "delta": 0.13355122061453528
+          },
+          {
+            "case": "BraTS2021_01182",
+            "delta": 0.11651828455617874
+          }
+        ]
+      },
+      "WT_hd95_mm": {
+        "consistent_all": {
+          "n": 185,
+          "mean": 0.12316901145275588,
+          "contribution": 0.12185169582224513
+        },
+        "consistent_light": {
+          "n": 187,
+          "mean": 0.12185169582224513,
+          "contribution": 0.12185169582224513
+        },
+        "et_positive": {
+          "n": 181,
+          "mean": 0.12478982547645054,
+          "contribution": 0.12078587385688527
+        },
+        "et_negative": {
+          "n": 6,
+          "mean": 0.03321811792038217,
+          "contribution": 0.0010658219653598556
+        },
+        "stable": {
+          "n": 187,
+          "mean": 0.12185169582224513,
+          "contribution": 0.12185169582224513
+        },
+        "changed": {
+          "n": 0,
+          "mean": null,
+          "contribution": 0.0
+        },
+        "largest_abs": [
+          {
+            "case": "BraTS2021_01428",
+            "delta": 35.40801998750262
+          },
+          {
+            "case": "BraTS2021_00518",
+            "delta": -15.083102032199552
+          },
+          {
+            "case": "BraTS2021_00683",
+            "delta": 0.9777225717330253
+          },
+          {
+            "case": "BraTS2021_01436",
+            "delta": 0.3789373819630124
+          },
+          {
+            "case": "BraTS2021_01208",
+            "delta": 0.3584750592610533
+          }
+        ]
+      },
+      "TC_dice": {
+        "consistent_all": {
+          "n": 185,
+          "mean": 0.005499479616345946,
+          "contribution": 0.00544066165253476
+        },
+        "consistent_light": {
+          "n": 187,
+          "mean": 0.006189402349216271,
+          "contribution": 0.006189402349216271
+        },
+        "et_positive": {
+          "n": 181,
+          "mean": 0.00258916662892169,
+          "contribution": 0.0025060917638225983
+        },
+        "et_negative": {
+          "n": 6,
+          "mean": 0.11479651324476947,
+          "contribution": 0.0036833105853936727
+        },
+        "stable": {
+          "n": 187,
+          "mean": 0.006189402349216271,
+          "contribution": 0.006189402349216271
+        },
+        "changed": {
+          "n": 0,
+          "mean": null,
+          "contribution": 0.0
+        },
+        "largest_abs": [
+          {
+            "case": "BraTS2021_00116",
+            "delta": 0.30572762725489966
+          },
+          {
+            "case": "BraTS2021_01491",
+            "delta": 0.28546799859057614
+          },
+          {
+            "case": "BraTS2021_01182",
+            "delta": 0.2518052931725485
+          },
+          {
+            "case": "BraTS2021_00025",
+            "delta": 0.2208897295218719
+          },
+          {
+            "case": "BraTS2021_00017",
+            "delta": -0.21031961797428522
+          }
+        ]
+      },
+      "TC_hd95_mm": {
+        "consistent_all": {
+          "n": 185,
+          "mean": 0.008184515010228481,
+          "contribution": 0.00809698009033299
+        },
+        "consistent_light": {
+          "n": 187,
+          "mean": 0.00809698009033299,
+          "contribution": 0.00809698009033299
+        },
+        "et_positive": {
+          "n": 181,
+          "mean": 0.008568811507485398,
+          "contribution": 0.008293876378902979
+        },
+        "et_negative": {
+          "n": 6,
+          "mean": -0.006136600993764674,
+          "contribution": -0.00019689628856998953
+        },
+        "stable": {
+          "n": 187,
+          "mean": 0.00809698009033299,
+          "contribution": 0.00809698009033299
+        },
+        "changed": {
+          "n": 0,
+          "mean": null,
+          "contribution": 0.0
+        },
+        "largest_abs": [
+          {
+            "case": "BraTS2021_01245",
+            "delta": 0.6202884243130864
+          },
+          {
+            "case": "BraTS2021_00552",
+            "delta": -0.44434996350499745
+          },
+          {
+            "case": "BraTS2021_01461",
+            "delta": 0.3789373819630124
+          },
+          {
+            "case": "BraTS2021_01405",
+            "delta": 0.22433794558543596
+          },
+          {
+            "case": "BraTS2021_00501",
+            "delta": 0.1833461736080313
+          }
+        ]
+      },
+      "ET_dice": {
+        "consistent_all": {
+          "n": 185,
+          "mean": -0.0026087423827303325,
+          "contribution": -0.0025808413946797407
+        },
+        "consistent_light": {
+          "n": 187,
+          "mean": -0.0025808413946797407,
+          "contribution": -0.0025808413946797407
+        },
+        "et_positive": {
+          "n": 181,
+          "mean": -0.0026663941480945387,
+          "contribution": -0.0025808413946797407
+        },
+        "et_negative": {
+          "n": 6,
+          "mean": 0.0,
+          "contribution": 0.0
+        },
+        "stable": {
+          "n": 187,
+          "mean": -0.0025808413946797407,
+          "contribution": -0.0025808413946797407
+        },
+        "changed": {
+          "n": 0,
+          "mean": null,
+          "contribution": 0.0
+        },
+        "largest_abs": [
+          {
+            "case": "BraTS2021_01182",
+            "delta": 0.26820938982859843
+          },
+          {
+            "case": "BraTS2021_00025",
+            "delta": 0.22058721268804504
+          },
+          {
+            "case": "BraTS2021_01405",
+            "delta": -0.15412133769811476
+          },
+          {
+            "case": "BraTS2021_00501",
+            "delta": -0.14712288742924784
+          },
+          {
+            "case": "BraTS2021_00116",
+            "delta": 0.1465635886947183
+          }
+        ]
+      },
+      "ET_hd95_mm": {
+        "consistent_all": {
+          "n": 185,
+          "mean": 0.0058805951565813926,
+          "contribution": 0.005817701090735602
+        },
+        "consistent_light": {
+          "n": 187,
+          "mean": 0.005817701090735602,
+          "contribution": 0.005817701090735602
+        },
+        "et_positive": {
+          "n": 181,
+          "mean": 0.006010553060594241,
+          "contribution": 0.005817701090735602
+        },
+        "et_negative": {
+          "n": 6,
+          "mean": 0.0,
+          "contribution": 0.0
+        },
+        "stable": {
+          "n": 187,
+          "mean": 0.005817701090735602,
+          "contribution": 0.005817701090735602
+        },
+        "changed": {
+          "n": 0,
+          "mean": null,
+          "contribution": 0.0
+        },
+        "largest_abs": [
+          {
+            "case": "BraTS2021_01245",
+            "delta": 0.6321661337291822
+          },
+          {
+            "case": "BraTS2021_00655",
+            "delta": -0.2679491924311228
+          },
+          {
+            "case": "BraTS2021_01632",
+            "delta": 0.21342176528338808
+          },
+          {
+            "case": "BraTS2021_00735",
+            "delta": 0.1571341884530213
+          },
+          {
+            "case": "BraTS2021_00373",
+            "delta": 0.08578643762690508
+          }
+        ]
+      }
+    },
+    "AB-AI": {
+      "events": {
+        "empty": {
+          "added": [],
+          "resolved": []
+        },
+        "nonempty_zero": {
+          "added": [],
+          "resolved": []
+        },
+        "fp_cases": {
+          "added": [],
+          "resolved": []
+        },
+        "below10": {
+          "added": [],
+          "resolved": []
+        },
+        "below1": {
+          "added": [],
+          "resolved": []
+        }
+      },
+      "occupancy_change": [],
+      "macro_dice": {
+        "consistent_all": {
+          "n": 185,
+          "mean": -0.0018298520327625254,
+          "contribution": -0.0018102814227864555
+        },
+        "consistent_light": {
+          "n": 187,
+          "mean": -0.0019178721441658229,
+          "contribution": -0.0019178721441658229
+        },
+        "et_positive": {
+          "n": 181,
+          "mean": -0.0008959000643329733,
+          "contribution": -0.0008671546077233592
+        },
+        "et_negative": {
+          "n": 6,
+          "mean": -0.03274736321912345,
+          "contribution": -0.0010507175364424636
+        },
+        "stable": {
+          "n": 187,
+          "mean": -0.0019178721441658229,
+          "contribution": -0.0019178721441658229
+        },
+        "changed": {
+          "n": 0,
+          "mean": null,
+          "contribution": 0.0
+        },
+        "largest_abs": [
+          {
+            "case": "BraTS2021_00116",
+            "delta": -0.23596967678544445
+          },
+          {
+            "case": "BraTS2021_01182",
+            "delta": -0.21557771555112737
+          },
+          {
+            "case": "BraTS2021_00025",
+            "delta": -0.1575959226452852
+          },
+          {
+            "case": "BraTS2021_01208",
+            "delta": 0.11328010899021024
+          },
+          {
+            "case": "BraTS2021_01491",
+            "delta": -0.09185893531790867
+          }
+        ]
+      },
+      "macro_hd95_mm": {
+        "consistent_all": {
+          "n": 185,
+          "mean": -0.04510644697358111,
+          "contribution": -0.04462402508081554
+        },
+        "consistent_light": {
+          "n": 187,
+          "mean": -0.04462402508081556,
+          "contribution": -0.04462402508081556
+        },
+        "et_positive": {
+          "n": 181,
+          "mean": -0.045467077806715966,
+          "contribution": -0.04400824108564487
+        },
+        "et_negative": {
+          "n": 6,
+          "mean": -0.019191934516153236,
+          "contribution": -0.000615783995170692
+        },
+        "stable": {
+          "n": 187,
+          "mean": -0.04462402508081556,
+          "contribution": -0.04462402508081556
+        },
+        "changed": {
+          "n": 0,
+          "mean": null,
+          "contribution": 0.0
+        },
+        "largest_abs": [
+          {
+            "case": "BraTS2021_01428",
+            "delta": -11.602689877225588
+          },
+          {
+            "case": "BraTS2021_00518",
+            "delta": 5.040701907515828
+          },
+          {
+            "case": "BraTS2021_01245",
+            "delta": -0.3960062030496694
+          },
+          {
+            "case": "BraTS2021_00683",
+            "delta": -0.3259075239110061
+          },
+          {
+            "case": "BraTS2021_00552",
+            "delta": 0.14811665450166522
+          }
+        ]
+      },
+      "WT_dice": {
+        "consistent_all": {
+          "n": 185,
+          "mean": -0.0005814262186855156,
+          "contribution": -0.0005752077564535849
+        },
+        "consistent_light": {
+          "n": 187,
+          "mean": -0.00018466196151743915,
+          "contribution": -0.00018466196151743915
+        },
+        "et_positive": {
+          "n": 181,
+          "mean": -0.0005517836965005114,
+          "contribution": -0.0005340794067732222
+        },
+        "et_negative": {
+          "n": 6,
+          "mean": 0.010890177043805238,
+          "contribution": 0.000349417445255783
+        },
+        "stable": {
+          "n": 187,
+          "mean": -0.00018466196151743915,
+          "contribution": -0.00018466196151743915
+        },
+        "changed": {
+          "n": 0,
+          "mean": null,
+          "contribution": 0.0
+        },
+        "largest_abs": [
+          {
+            "case": "BraTS2021_01208",
+            "delta": 0.31997948920819397
+          },
+          {
+            "case": "BraTS2021_00116",
+            "delta": -0.2590357251958295
+          },
+          {
+            "case": "BraTS2021_01649",
+            "delta": -0.13460047077087722
+          },
+          {
+            "case": "BraTS2021_00501",
+            "delta": -0.10563014352347011
+          },
+          {
+            "case": "BraTS2021_01182",
+            "delta": -0.09980394203920184
+          }
+        ]
+      },
+      "WT_hd95_mm": {
+        "consistent_all": {
+          "n": 185,
+          "mean": -0.12213982355909336,
+          "contribution": -0.12083351528573408
+        },
+        "consistent_light": {
+          "n": 187,
+          "mean": -0.12083351528573408,
+          "contribution": -0.12083351528573408
+        },
+        "et_positive": {
+          "n": 181,
+          "mean": -0.12274546948325558,
+          "contribution": -0.1188071121736324
+        },
+        "et_negative": {
+          "n": 6,
+          "mean": -0.06315623032716873,
+          "contribution": -0.002026403112101671
+        },
+        "stable": {
+          "n": 187,
+          "mean": -0.12083351528573408,
+          "contribution": -0.12083351528573408
+        },
+        "changed": {
+          "n": 0,
+          "mean": null,
+          "contribution": 0.0
+        },
+        "largest_abs": [
+          {
+            "case": "BraTS2021_01428",
+            "delta": -34.80806963167676
+          },
+          {
+            "case": "BraTS2021_00518",
+            "delta": 15.083102032199552
+          },
+          {
+            "case": "BraTS2021_00683",
+            "delta": -0.9777225717330253
+          },
+          {
+            "case": "BraTS2021_01436",
+            "delta": -0.3789373819630124
+          },
+          {
+            "case": "BraTS2021_01208",
+            "delta": -0.3425516423469759
+          }
+        ]
+      },
+      "TC_dice": {
+        "consistent_all": {
+          "n": 185,
+          "mean": -0.006058428550882795,
+          "contribution": -0.005993632523600626
+        },
+        "consistent_light": {
+          "n": 187,
+          "mean": -0.006706950482674855,
+          "contribution": -0.006706950482674855
+        },
+        "et_positive": {
+          "n": 181,
+          "mean": -0.0033116361328904375,
+          "contribution": -0.0032053804280918136
+        },
+        "et_negative": {
+          "n": 6,
+          "mean": -0.10913226670117145,
+          "contribution": -0.003501570054583041
+        },
+        "stable": {
+          "n": 187,
+          "mean": -0.006706950482674855,
+          "contribution": -0.006706950482674855
+        },
+        "changed": {
+          "n": 0,
+          "mean": null,
+          "contribution": 0.0
+        },
+        "largest_abs": [
+          {
+            "case": "BraTS2021_00116",
+            "delta": -0.30572762725489966
+          },
+          {
+            "case": "BraTS2021_01491",
+            "delta": -0.27355291063766174
+          },
+          {
+            "case": "BraTS2021_01182",
+            "delta": -0.2641936462641752
+          },
+          {
+            "case": "BraTS2021_00025",
+            "delta": -0.2208897295218719
+          },
+          {
+            "case": "BraTS2021_00017",
+            "delta": 0.1892216793012338
+          }
+        ]
+      },
+      "TC_hd95_mm": {
+        "consistent_all": {
+          "n": 185,
+          "mean": -0.008178979883795881,
+          "contribution": -0.008091504163113572
+        },
+        "consistent_light": {
+          "n": 187,
+          "mean": -0.008091504163113572,
+          "contribution": -0.008091504163113572
+        },
+        "et_positive": {
+          "n": 181,
+          "mean": -0.00854471734350526,
+          "contribution": -0.008270555289702951
+        },
+        "et_negative": {
+          "n": 6,
+          "mean": 0.0055804267787022965,
+          "contribution": 0.0001790511265893785
+        },
+        "stable": {
+          "n": 187,
+          "mean": -0.008091504163113572,
+          "contribution": -0.008091504163113572
+        },
+        "changed": {
+          "n": 0,
+          "mean": null,
+          "contribution": 0.0
+        },
+        "largest_abs": [
+          {
+            "case": "BraTS2021_01245",
+            "delta": -0.5886972074001235
+          },
+          {
+            "case": "BraTS2021_00552",
+            "delta": 0.44434996350499745
+          },
+          {
+            "case": "BraTS2021_01461",
+            "delta": -0.3789373819630124
+          },
+          {
+            "case": "BraTS2021_01376",
+            "delta": -0.22248607163727874
+          },
+          {
+            "case": "BraTS2021_01405",
+            "delta": -0.2166222312419679
+          }
+        ]
+      },
+      "ET_dice": {
+        "consistent_all": {
+          "n": 185,
+          "mean": 0.0011502986712783579,
+          "contribution": 0.0011379960116924932
+        },
+        "consistent_light": {
+          "n": 187,
+          "mean": 0.0011379960116924932,
+          "contribution": 0.0011379960116924932
+        },
+        "et_positive": {
+          "n": 181,
+          "mean": 0.001175719636389482,
+          "contribution": 0.0011379960116924932
+        },
+        "et_negative": {
+          "n": 6,
+          "mean": 0.0,
+          "contribution": 0.0
+        },
+        "stable": {
+          "n": 187,
+          "mean": 0.0011379960116924932,
+          "contribution": 0.0011379960116924932
+        },
+        "changed": {
+          "n": 0,
+          "mean": null,
+          "contribution": 0.0
+        },
+        "largest_abs": [
+          {
+            "case": "BraTS2021_01182",
+            "delta": -0.28273555835000863
+          },
+          {
+            "case": "BraTS2021_00025",
+            "delta": -0.20294811610158092
+          },
+          {
+            "case": "BraTS2021_00501",
+            "delta": 0.14857421533555737
+          },
+          {
+            "case": "BraTS2021_00116",
+            "delta": -0.14314567790562194
+          },
+          {
+            "case": "BraTS2021_00735",
+            "delta": 0.11545943735573871
+          }
+        ]
+      },
+      "ET_hd95_mm": {
+        "consistent_all": {
+          "n": 185,
+          "mean": -0.005000537477854299,
+          "contribution": -0.004947055793599173
+        },
+        "consistent_light": {
+          "n": 187,
+          "mean": -0.004947055793599173,
+          "contribution": -0.004947055793599173
+        },
+        "et_positive": {
+          "n": 181,
+          "mean": -0.005111046593386991,
+          "contribution": -0.004947055793599173
+        },
+        "et_negative": {
+          "n": 6,
+          "mean": 0.0,
+          "contribution": 0.0
+        },
+        "stable": {
+          "n": 187,
+          "mean": -0.004947055793599173,
+          "contribution": -0.004947055793599173
+        },
+        "changed": {
+          "n": 0,
+          "mean": null,
+          "contribution": 0.0
+        },
+        "largest_abs": [
+          {
+            "case": "BraTS2021_01245",
+            "delta": -0.5993214017488881
+          },
+          {
+            "case": "BraTS2021_00655",
+            "delta": 0.2679491924311228
+          },
+          {
+            "case": "BraTS2021_01632",
+            "delta": -0.21342176528338808
+          },
+          {
+            "case": "BraTS2021_00735",
+            "delta": -0.1571341884530213
+          },
+          {
+            "case": "BraTS2021_00501",
+            "delta": -0.08165147267075668
+          }
+        ]
+      }
+    },
+    "A-O": {
+      "events": {
+        "empty": {
+          "added": [],
+          "resolved": []
+        },
+        "nonempty_zero": {
+          "added": [],
+          "resolved": []
+        },
+        "fp_cases": {
+          "added": [
+            "BraTS2021_01435",
+            "BraTS2021_01551"
+          ],
+          "resolved": []
+        },
+        "below10": {
+          "added": [],
+          "resolved": [
+            "BraTS2021_01182"
+          ]
+        },
+        "below1": {
+          "added": [],
+          "resolved": [
+            "BraTS2021_01366"
+          ]
+        }
+      },
+      "occupancy_change": [
+        "BraTS2021_01435",
+        "BraTS2021_01551"
+      ],
+      "macro_dice": {
+        "consistent_all": {
+          "n": 185,
+          "mean": 0.03421877221826095,
+          "contribution": 0.03385279604480361
+        },
+        "consistent_light": {
+          "n": 187,
+          "mean": -0.5105658423209021,
+          "contribution": -0.5105658423209021
+        },
+        "et_positive": {
+          "n": 181,
+          "mean": 0.05729387955047067,
+          "contribution": 0.055455573254733645
+        },
+        "et_negative": {
+          "n": 6,
+          "mean": -17.64100078544065,
+          "contribution": -0.5660214155756358
+        },
+        "stable": {
+          "n": 185,
+          "mean": 0.03421877221826095,
+          "contribution": 0.03385279604480361
+        },
+        "changed": {
+          "n": 2,
+          "mean": -50.90314268719348,
+          "contribution": -0.5444186383657057
+        },
+        "largest_abs": [
+          {
+            "case": "BraTS2021_01551",
+            "delta": -66.67249335870159
+          },
+          {
+            "case": "BraTS2021_01435",
+            "delta": -35.13379201568538
+          },
+          {
+            "case": "BraTS2021_00390",
+            "delta": -13.012735912077488
+          },
+          {
+            "case": "BraTS2021_01476",
+            "delta": -9.996704900439568
+          },
+          {
+            "case": "BraTS2021_01366",
+            "delta": 9.430132350085913
+          }
+        ]
+      },
+      "macro_hd95_mm": {
+        "consistent_all": {
+          "n": 185,
+          "mean": -0.23796874622607214,
+          "contribution": -0.2354236259455794
+        },
+        "consistent_light": {
+          "n": 187,
+          "mean": 1.7610064481615233,
+          "contribution": 1.7610064481615233
+        },
+        "et_positive": {
+          "n": 181,
+          "mean": -0.23359831138615214,
+          "contribution": -0.2261031784005002
+        },
+        "et_negative": {
+          "n": 6,
+          "mean": 61.931583361183066,
+          "contribution": 1.9871096265620234
+        },
+        "stable": {
+          "n": 185,
+          "mean": -0.23796874622607214,
+          "contribution": -0.2354236259455794
+        },
+        "changed": {
+          "n": 2,
+          "mean": 186.66621192901408,
+          "contribution": 1.9964300741071024
+        },
+        "largest_abs": [
+          {
+            "case": "BraTS2021_01551",
+            "delta": 248.62613029675416
+          },
+          {
+            "case": "BraTS2021_01435",
+            "delta": 124.70629356127404
+          },
+          {
+            "case": "BraTS2021_01428",
+            "delta": -14.372962406129927
+          },
+          {
+            "case": "BraTS2021_00735",
+            "delta": 13.43750294124428
+          },
+          {
+            "case": "BraTS2021_00499",
+            "delta": 11.50140813646336
+          }
+        ]
+      },
+      "WT_dice": {
+        "consistent_all": {
+          "n": 185,
+          "mean": 0.20562918057387228,
+          "contribution": 0.20342993800088968
+        },
+        "consistent_light": {
+          "n": 187,
+          "mean": 0.2070179869796635,
+          "contribution": 0.2070179869796635
+        },
+        "et_positive": {
+          "n": 181,
+          "mean": 0.19219570431134494,
+          "contribution": 0.18602899722114136
+        },
+        "et_negative": {
+          "n": 6,
+          "mean": 0.6541568474739398,
+          "contribution": 0.02098898975852213
+        },
+        "stable": {
+          "n": 185,
+          "mean": 0.20562918057387228,
+          "contribution": 0.20342993800088968
+        },
+        "changed": {
+          "n": 2,
+          "mean": 0.3354825795153502,
+          "contribution": 0.003588048978773799
+        },
+        "largest_abs": [
+          {
+            "case": "BraTS2021_01366",
+            "delta": 25.28316526833124
+          },
+          {
+            "case": "BraTS2021_01208",
+            "delta": -6.852679568212338
+          },
+          {
+            "case": "BraTS2021_00116",
+            "delta": -6.374342156005369
+          },
+          {
+            "case": "BraTS2021_01649",
+            "delta": 4.841626722024927
+          },
+          {
+            "case": "BraTS2021_00025",
+            "delta": -4.510064885362681
+          }
+        ]
+      },
+      "WT_hd95_mm": {
+        "consistent_all": {
+          "n": 185,
+          "mean": -0.12747190203095138,
+          "contribution": -0.12610856618035296
+        },
+        "consistent_light": {
+          "n": 187,
+          "mean": -0.13130266526703427,
+          "contribution": -0.13130266526703427
+        },
+        "et_positive": {
+          "n": 181,
+          "mean": -0.11086873088262504,
+          "contribution": -0.10731144539976008
+        },
+        "et_negative": {
+          "n": 6,
+          "mean": -0.7477263525300467,
+          "contribution": -0.023991219867274226
+        },
+        "stable": {
+          "n": 185,
+          "mean": -0.12747190203095138,
+          "contribution": -0.12610856618035296
+        },
+        "changed": {
+          "n": 2,
+          "mean": -0.48564826460470645,
+          "contribution": -0.005194099086681352
+        },
+        "largest_abs": [
+          {
+            "case": "BraTS2021_01428",
+            "delta": -46.78667805322468
+          },
+          {
+            "case": "BraTS2021_00499",
+            "delta": 34.504224409390076
+          },
+          {
+            "case": "BraTS2021_00683",
+            "delta": 27.75769072925655
+          },
+          {
+            "case": "BraTS2021_01049",
+            "delta": -17.323861991852326
+          },
+          {
+            "case": "BraTS2021_01464",
+            "delta": -15.571741080542393
+          }
+        ]
+      },
+      "TC_dice": {
+        "consistent_all": {
+          "n": 185,
+          "mean": 0.23671034338066574,
+          "contribution": 0.23417868195413455
+        },
+        "consistent_light": {
+          "n": 187,
+          "mean": -0.33314656554421623,
+          "contribution": -0.33314656554421623
+        },
+        "et_positive": {
+          "n": 181,
+          "mean": 0.3268759528508667,
+          "contribution": 0.31638795436367306
+        },
+        "et_negative": {
+          "n": 6,
+          "mean": -20.243825870462555,
+          "contribution": -0.6495345199078895
+        },
+        "stable": {
+          "n": 185,
+          "mean": 0.23671034338066574,
+          "contribution": 0.23417868195413455
+        },
+        "changed": {
+          "n": 2,
+          "mean": -53.044910641095804,
+          "contribution": -0.5673252474983509
+        },
+        "largest_abs": [
+          {
+            "case": "BraTS2021_01551",
+            "delta": -100.0
+          },
+          {
+            "case": "BraTS2021_00390",
+            "delta": -19.648149716318066
+          },
+          {
+            "case": "BraTS2021_01452",
+            "delta": 18.03445185701483
+          },
+          {
+            "case": "BraTS2021_01182",
+            "delta": 13.565659145256573
+          },
+          {
+            "case": "BraTS2021_01491",
+            "delta": -13.435706497298938
+          }
+        ]
+      },
+      "TC_hd95_mm": {
+        "consistent_all": {
+          "n": 185,
+          "mean": -0.5273967675888617,
+          "contribution": -0.5217561604488739
+        },
+        "consistent_light": {
+          "n": 187,
+          "mean": 1.482047261107642,
+          "contribution": 1.482047261107642
+        },
+        "et_positive": {
+          "n": 181,
+          "mean": -0.5295839365586789,
+          "contribution": -0.5125919385942294
+        },
+        "et_negative": {
+          "n": 6,
+          "mean": 62.166255057375004,
+          "contribution": 1.9946391997018718
+        },
+        "stable": {
+          "n": 185,
+          "mean": -0.5273967675888617,
+          "contribution": -0.5217561604488739
+        },
+        "changed": {
+          "n": 2,
+          "mean": 187.35561991553428,
+          "contribution": 2.0038034215565164
+        },
+        "largest_abs": [
+          {
+            "case": "BraTS2021_01551",
+            "delta": 373.1286641361127
+          },
+          {
+            "case": "BraTS2021_00735",
+            "delta": 19.160317389537177
+          },
+          {
+            "case": "BraTS2021_01182",
+            "delta": -15.959666773936968
+          },
+          {
+            "case": "BraTS2021_00728",
+            "delta": -14.572746994978402
+          },
+          {
+            "case": "BraTS2021_00346",
+            "delta": -13.035668847618199
+          }
+        ]
+      },
+      "ET_dice": {
+        "consistent_all": {
+          "n": 185,
+          "mean": -0.3396832072997566,
+          "contribution": -0.33605023182061483
+        },
+        "consistent_light": {
+          "n": 187,
+          "mean": -1.405568948398155,
+          "contribution": -1.405568948398155
+        },
+        "et_positive": {
+          "n": 181,
+          "mean": -0.34719001851080095,
+          "contribution": -0.33605023182061483
+        },
+        "et_negative": {
+          "n": 6,
+          "mean": -33.333333333333336,
+          "contribution": -1.0695187165775402
+        },
+        "stable": {
+          "n": 185,
+          "mean": -0.3396832072997566,
+          "contribution": -0.33605023182061483
+        },
+        "changed": {
+          "n": 2,
+          "mean": -100.0,
+          "contribution": -1.0695187165775402
+        },
+        "largest_abs": [
+          {
+            "case": "BraTS2021_01435",
+            "delta": -100.0
+          },
+          {
+            "case": "BraTS2021_01551",
+            "delta": -100.0
+          },
+          {
+            "case": "BraTS2021_01533",
+            "delta": -26.585897731194606
+          },
+          {
+            "case": "BraTS2021_01476",
+            "delta": -25.870341746009068
+          },
+          {
+            "case": "BraTS2021_00390",
+            "delta": -20.433316961155956
+          }
+        ]
+      },
+      "ET_hd95_mm": {
+        "consistent_all": {
+          "n": 185,
+          "mean": -0.05903756905840346,
+          "contribution": -0.05840615120751144
+        },
+        "consistent_light": {
+          "n": 187,
+          "mean": 3.9322747486439606,
+          "contribution": 3.9322747486439606
+        },
+        "et_positive": {
+          "n": 181,
+          "mean": -0.06034226671715271,
+          "contribution": -0.05840615120751144
+        },
+        "et_negative": {
+          "n": 6,
+          "mean": 124.37622137870424,
+          "contribution": 3.990680899851473
+        },
+        "stable": {
+          "n": 185,
+          "mean": -0.05903756905840346,
+          "contribution": -0.05840615120751144
+        },
+        "changed": {
+          "n": 2,
+          "mean": 373.1286641361127,
+          "contribution": 3.990680899851473
+        },
+        "largest_abs": [
+          {
+            "case": "BraTS2021_01435",
+            "delta": 373.1286641361127
+          },
+          {
+            "case": "BraTS2021_01551",
+            "delta": 373.1286641361127
+          },
+          {
+            "case": "BraTS2021_00735",
+            "delta": 19.857512933324188
+          },
+          {
+            "case": "BraTS2021_01476",
+            "delta": 14.739575148798927
+          },
+          {
+            "case": "BraTS2021_00728",
+            "delta": -14.246284776086346
+          }
+        ]
+      }
+    },
+    "AB-O": {
+      "events": {
+        "empty": {
+          "added": [],
+          "resolved": []
+        },
+        "nonempty_zero": {
+          "added": [],
+          "resolved": []
+        },
+        "fp_cases": {
+          "added": [
+            "BraTS2021_01435",
+            "BraTS2021_01551"
+          ],
+          "resolved": []
+        },
+        "below10": {
+          "added": [],
+          "resolved": [
+            "BraTS2021_01182"
+          ]
+        },
+        "below1": {
+          "added": [],
+          "resolved": [
+            "BraTS2021_01366"
+          ]
+        }
+      },
+      "occupancy_change": [
+        "BraTS2021_01435",
+        "BraTS2021_01551"
+      ],
+      "macro_dice": {
+        "consistent_all": {
+          "n": 185,
+          "mean": 0.03361219833335133,
+          "contribution": 0.033252709581122974
+        },
+        "consistent_light": {
+          "n": 187,
+          "mean": -0.5111890481010471,
+          "contribution": -0.5111890481010471
+        },
+        "et_positive": {
+          "n": 181,
+          "mean": 0.056628656657408745,
+          "contribution": 0.05481169441171649
+        },
+        "et_negative": {
+          "n": 6,
+          "mean": -17.64035647498113,
+          "contribution": -0.5660007425127636
+        },
+        "stable": {
+          "n": 185,
+          "mean": 0.03361219833335133,
+          "contribution": 0.033252709581122974
+        },
+        "changed": {
+          "n": 2,
+          "mean": -50.90530434328289,
+          "contribution": -0.54444175768217
+        },
+        "largest_abs": [
+          {
+            "case": "BraTS2021_01551",
+            "delta": -66.67679417815496
+          },
+          {
+            "case": "BraTS2021_01435",
+            "delta": -35.13381450841083
+          },
+          {
+            "case": "BraTS2021_00390",
+            "delta": -13.015987532261995
+          },
+          {
+            "case": "BraTS2021_01476",
+            "delta": -9.999145779125172
+          },
+          {
+            "case": "BraTS2021_01366",
+            "delta": 9.430653876032668
+          }
+        ]
+      },
+      "macro_hd95_mm": {
+        "consistent_all": {
+          "n": 185,
+          "mean": -0.23733048599313145,
+          "contribution": -0.23479219202529045
+        },
+        "consistent_light": {
+          "n": 187,
+          "mean": 1.7616378820818124,
+          "contribution": 1.7616378820818124
+        },
+        "et_positive": {
+          "n": 181,
+          "mean": -0.23260899251135808,
+          "contribution": -0.2251456023773038
+        },
+        "et_negative": {
+          "n": 6,
+          "mean": 61.92141859897578,
+          "contribution": 1.986783484459116
+        },
+        "stable": {
+          "n": 185,
+          "mean": -0.23733048599313145,
+          "contribution": -0.23479219202529045
+        },
+        "changed": {
+          "n": 2,
+          "mean": 186.66621192901408,
+          "contribution": 1.9964300741071024
+        },
+        "largest_abs": [
+          {
+            "case": "BraTS2021_01551",
+            "delta": 248.62613029675416
+          },
+          {
+            "case": "BraTS2021_01435",
+            "delta": 124.70629356127404
+          },
+          {
+            "case": "BraTS2021_01428",
+            "delta": -14.172978954187974
+          },
+          {
+            "case": "BraTS2021_00735",
+            "delta": 13.43750294124428
+          },
+          {
+            "case": "BraTS2021_00499",
+            "delta": 11.494129999473449
+          }
+        ]
+      },
+      "WT_dice": {
+        "consistent_all": {
+          "n": 185,
+          "mean": 0.2058268515651333,
+          "contribution": 0.20362549486390194
+        },
+        "consistent_light": {
+          "n": 187,
+          "mean": 0.20710876315567536,
+          "contribution": 0.20710876315567536
+        },
+        "et_positive": {
+          "n": 181,
+          "mean": 0.19241317964783394,
+          "contribution": 0.18623949473934728
+        },
+        "et_negative": {
+          "n": 6,
+          "mean": 0.6504255323088918,
+          "contribution": 0.020869268416328076
+        },
+        "stable": {
+          "n": 185,
+          "mean": 0.2058268515651333,
+          "contribution": 0.20362549486390194
+        },
+        "changed": {
+          "n": 2,
+          "mean": 0.3256855852808158,
+          "contribution": 0.0034832682917734312
+        },
+        "largest_abs": [
+          {
+            "case": "BraTS2021_01366",
+            "delta": 25.28472984617151
+          },
+          {
+            "case": "BraTS2021_01208",
+            "delta": -6.878339997916541
+          },
+          {
+            "case": "BraTS2021_00116",
+            "delta": -6.350342032836593
+          },
+          {
+            "case": "BraTS2021_01649",
+            "delta": 4.860017204730525
+          },
+          {
+            "case": "BraTS2021_00025",
+            "delta": -4.510064885362681
+          }
+        ]
+      },
+      "WT_hd95_mm": {
+        "consistent_all": {
+          "n": 185,
+          "mean": -0.1264427141372889,
+          "contribution": -0.12509038564384195
+        },
+        "consistent_light": {
+          "n": 187,
+          "mean": -0.1302844847305233,
+          "contribution": -0.1302844847305233
+        },
+        "et_positive": {
+          "n": 181,
+          "mean": -0.10882437488943013,
+          "contribution": -0.10533268371650724
+        },
+        "et_negative": {
+          "n": 6,
+          "mean": -0.7776644649368333,
+          "contribution": -0.02495180101401604
+        },
+        "stable": {
+          "n": 185,
+          "mean": -0.1264427141372889,
+          "contribution": -0.12509038564384195
+        },
+        "changed": {
+          "n": 2,
+          "mean": -0.48564826460470645,
+          "contribution": -0.005194099086681352
+        },
+        "largest_abs": [
+          {
+            "case": "BraTS2021_01428",
+            "delta": -46.18672769739882
+          },
+          {
+            "case": "BraTS2021_00499",
+            "delta": 34.482389998420345
+          },
+          {
+            "case": "BraTS2021_00683",
+            "delta": 27.75769072925655
+          },
+          {
+            "case": "BraTS2021_01049",
+            "delta": -17.323861991852326
+          },
+          {
+            "case": "BraTS2021_01464",
+            "delta": -15.571741080542393
+          }
+        ]
+      },
+      "TC_dice": {
+        "consistent_all": {
+          "n": 185,
+          "mean": 0.23615139444612887,
+          "contribution": 0.23362571108306865
+        },
+        "consistent_light": {
+          "n": 187,
+          "mean": -0.33366411367767496,
+          "contribution": -0.33366411367767496
+        },
+        "et_positive": {
+          "n": 181,
+          "mean": 0.326153483346898,
+          "contribution": 0.3156886656994039
+        },
+        "et_negative": {
+          "n": 6,
+          "mean": -20.238161623918955,
+          "contribution": -0.6493527793770788
+        },
+        "stable": {
+          "n": 185,
+          "mean": 0.23615139444612887,
+          "contribution": 0.23362571108306865
+        },
+        "changed": {
+          "n": 2,
+          "mean": -53.04159861512952,
+          "contribution": -0.5672898247607435
+        },
+        "largest_abs": [
+          {
+            "case": "BraTS2021_01551",
+            "delta": -100.0
+          },
+          {
+            "case": "BraTS2021_00390",
+            "delta": -19.648149716318066
+          },
+          {
+            "case": "BraTS2021_01452",
+            "delta": 18.03445185701483
+          },
+          {
+            "case": "BraTS2021_01182",
+            "delta": 13.553270792164946
+          },
+          {
+            "case": "BraTS2021_01491",
+            "delta": -13.423791409346023
+          }
+        ]
+      },
+      "TC_hd95_mm": {
+        "consistent_all": {
+          "n": 185,
+          "mean": -0.5273912324624289,
+          "contribution": -0.5217506845216543
+        },
+        "consistent_light": {
+          "n": 187,
+          "mean": 1.482052737034862,
+          "contribution": 1.482052737034862
+        },
+        "et_positive": {
+          "n": 181,
+          "mean": -0.5295598423946988,
+          "contribution": -0.5125686175050292
+        },
+        "et_negative": {
+          "n": 6,
+          "mean": 62.16569888315994,
+          "contribution": 1.9946213545398912
+        },
+        "stable": {
+          "n": 185,
+          "mean": -0.5273912324624289,
+          "contribution": -0.5217506845216543
+        },
+        "changed": {
+          "n": 2,
+          "mean": 187.35561991553428,
+          "contribution": 2.0038034215565164
+        },
+        "largest_abs": [
+          {
+            "case": "BraTS2021_01551",
+            "delta": 373.1286641361127
+          },
+          {
+            "case": "BraTS2021_00735",
+            "delta": 19.160317389537177
+          },
+          {
+            "case": "BraTS2021_01182",
+            "delta": -15.981847167423387
+          },
+          {
+            "case": "BraTS2021_00728",
+            "delta": -14.572746994978402
+          },
+          {
+            "case": "BraTS2021_00346",
+            "delta": -13.035668847618199
+          }
+        ]
+      },
+      "ET_dice": {
+        "consistent_all": {
+          "n": 185,
+          "mean": -0.34114165101120864,
+          "contribution": -0.3374930772036021
+        },
+        "consistent_light": {
+          "n": 187,
+          "mean": -1.4070117937811422,
+          "contribution": -1.4070117937811422
+        },
+        "et_positive": {
+          "n": 181,
+          "mean": -0.348680693022506,
+          "contribution": -0.33749307720360205
+        },
+        "et_negative": {
+          "n": 6,
+          "mean": -33.333333333333336,
+          "contribution": -1.0695187165775402
+        },
+        "stable": {
+          "n": 185,
+          "mean": -0.34114165101120864,
+          "contribution": -0.3374930772036021
+        },
+        "changed": {
+          "n": 2,
+          "mean": -100.0,
+          "contribution": -1.0695187165775402
+        },
+        "largest_abs": [
+          {
+            "case": "BraTS2021_01435",
+            "delta": -100.0
+          },
+          {
+            "case": "BraTS2021_01551",
+            "delta": -100.0
+          },
+          {
+            "case": "BraTS2021_01533",
+            "delta": -26.588603718588924
+          },
+          {
+            "case": "BraTS2021_01476",
+            "delta": -25.880722300522493
+          },
+          {
+            "case": "BraTS2021_00390",
+            "delta": -20.433316961155956
+          }
+        ]
+      },
+      "ET_hd95_mm": {
+        "consistent_all": {
+          "n": 185,
+          "mean": -0.058157511379676334,
+          "contribution": -0.057535505910374984
+        },
+        "consistent_light": {
+          "n": 187,
+          "mean": 3.9331453939410976,
+          "contribution": 3.9331453939410976
+        },
+        "et_positive": {
+          "n": 181,
+          "mean": -0.05944276024994539,
+          "contribution": -0.05753550591037495
+        },
+        "et_negative": {
+          "n": 6,
+          "mean": 124.37622137870424,
+          "contribution": 3.990680899851473
+        },
+        "stable": {
+          "n": 185,
+          "mean": -0.058157511379676334,
+          "contribution": -0.057535505910374984
+        },
+        "changed": {
+          "n": 2,
+          "mean": 373.1286641361127,
+          "contribution": 3.990680899851473
+        },
+        "largest_abs": [
+          {
+            "case": "BraTS2021_01435",
+            "delta": 373.1286641361127
+          },
+          {
+            "case": "BraTS2021_01551",
+            "delta": 373.1286641361127
+          },
+          {
+            "case": "BraTS2021_00735",
+            "delta": 19.857512933324188
+          },
+          {
+            "case": "BraTS2021_01476",
+            "delta": 14.732976749776768
+          },
+          {
+            "case": "BraTS2021_00728",
+            "delta": -14.246284776086346
+          }
+        ]
+      },
+      "drops": {
+        "retained": [
+          "BraTS2021_00116",
+          "BraTS2021_00297",
+          "BraTS2021_00299",
+          "BraTS2021_00339",
+          "BraTS2021_00367",
+          "BraTS2021_00390",
+          "BraTS2021_00499",
+          "BraTS2021_00501",
+          "BraTS2021_00593",
+          "BraTS2021_00732",
+          "BraTS2021_00735",
+          "BraTS2021_00753",
+          "BraTS2021_00836",
+          "BraTS2021_01048",
+          "BraTS2021_01184",
+          "BraTS2021_01188",
+          "BraTS2021_01271",
+          "BraTS2021_01405",
+          "BraTS2021_01407",
+          "BraTS2021_01422",
+          "BraTS2021_01435",
+          "BraTS2021_01464",
+          "BraTS2021_01476",
+          "BraTS2021_01488",
+          "BraTS2021_01491",
+          "BraTS2021_01523",
+          "BraTS2021_01533",
+          "BraTS2021_01551",
+          "BraTS2021_01557"
+        ],
+        "new": [],
+        "resolved": []
+      },
+      "gains": {
+        "retained": [
+          "BraTS2021_00017",
+          "BraTS2021_00024",
+          "BraTS2021_00025",
+          "BraTS2021_00030",
+          "BraTS2021_00085",
+          "BraTS2021_00087",
+          "BraTS2021_00217",
+          "BraTS2021_00234",
+          "BraTS2021_00280",
+          "BraTS2021_00373",
+          "BraTS2021_00404",
+          "BraTS2021_00419",
+          "BraTS2021_00518",
+          "BraTS2021_00654",
+          "BraTS2021_00728",
+          "BraTS2021_00806",
+          "BraTS2021_01125",
+          "BraTS2021_01133",
+          "BraTS2021_01182",
+          "BraTS2021_01224",
+          "BraTS2021_01245",
+          "BraTS2021_01273",
+          "BraTS2021_01366",
+          "BraTS2021_01373",
+          "BraTS2021_01428",
+          "BraTS2021_01452",
+          "BraTS2021_01511",
+          "BraTS2021_01513",
+          "BraTS2021_01544",
+          "BraTS2021_01597",
+          "BraTS2021_01649",
+          "BraTS2021_01653"
+        ],
+        "new": [],
+        "resolved": []
+      }
+    },
+    "AI-O": {
+      "events": {
+        "empty": {
+          "added": [],
+          "resolved": []
+        },
+        "nonempty_zero": {
+          "added": [],
+          "resolved": []
+        },
+        "fp_cases": {
+          "added": [
+            "BraTS2021_01435",
+            "BraTS2021_01551"
+          ],
+          "resolved": []
+        },
+        "below10": {
+          "added": [],
+          "resolved": [
+            "BraTS2021_01182"
+          ]
+        },
+        "below1": {
+          "added": [],
+          "resolved": [
+            "BraTS2021_01366"
+          ]
+        }
+      },
+      "occupancy_change": [
+        "BraTS2021_01435",
+        "BraTS2021_01551"
+      ],
+      "macro_dice": {
+        "consistent_all": {
+          "n": 185,
+          "mean": 0.03544205036611386,
+          "contribution": 0.03506299100390943
+        },
+        "consistent_light": {
+          "n": 187,
+          "mean": -0.5092711759568812,
+          "contribution": -0.5092711759568812
+        },
+        "et_positive": {
+          "n": 181,
+          "mean": 0.05752455672174172,
+          "contribution": 0.05567884901943985
+        },
+        "et_negative": {
+          "n": 6,
+          "mean": -17.607609111762006,
+          "contribution": -0.5649500249763211
+        },
+        "stable": {
+          "n": 185,
+          "mean": 0.03544205036611386,
+          "contribution": 0.03506299100390943
+        },
+        "changed": {
+          "n": 2,
+          "mean": -50.89524461083393,
+          "contribution": -0.5443341669607906
+        },
+        "largest_abs": [
+          {
+            "case": "BraTS2021_01551",
+            "delta": -66.69009548707325
+          },
+          {
+            "case": "BraTS2021_01435",
+            "delta": -35.100393734594604
+          },
+          {
+            "case": "BraTS2021_00390",
+            "delta": -12.981091685914954
+          },
+          {
+            "case": "BraTS2021_01476",
+            "delta": -10.01025239554545
+          },
+          {
+            "case": "BraTS2021_01366",
+            "delta": 9.440035044880577
+          }
+        ]
+      },
+      "macro_hd95_mm": {
+        "consistent_all": {
+          "n": 185,
+          "mean": -0.19222403901955035,
+          "contribution": -0.19016816694447494
+        },
+        "consistent_light": {
+          "n": 187,
+          "mean": 1.8062619071626278,
+          "contribution": 1.8062619071626278
+        },
+        "et_positive": {
+          "n": 181,
+          "mean": -0.18714191470464214,
+          "contribution": -0.18113736129165897
+        },
+        "et_negative": {
+          "n": 6,
+          "mean": 61.940610533491935,
+          "contribution": 1.9873992684542867
+        },
+        "stable": {
+          "n": 185,
+          "mean": -0.19222403901955035,
+          "contribution": -0.19016816694447494
+        },
+        "changed": {
+          "n": 2,
+          "mean": 186.66621192901408,
+          "contribution": 1.9964300741071024
+        },
+        "largest_abs": [
+          {
+            "case": "BraTS2021_01551",
+            "delta": 248.62613029675416
+          },
+          {
+            "case": "BraTS2021_01435",
+            "delta": 124.70629356127404
+          },
+          {
+            "case": "BraTS2021_00735",
+            "delta": 13.533373539555786
+          },
+          {
+            "case": "BraTS2021_00499",
+            "delta": 11.582808802929177
+          },
+          {
+            "case": "BraTS2021_00728",
+            "delta": -9.60634392368825
+          }
+        ]
+      },
+      "WT_dice": {
+        "consistent_all": {
+          "n": 185,
+          "mean": 0.20640827778381882,
+          "contribution": 0.20420070262035553
+        },
+        "consistent_light": {
+          "n": 187,
+          "mean": 0.20729342511719281,
+          "contribution": 0.20729342511719281
+        },
+        "et_positive": {
+          "n": 181,
+          "mean": 0.19296496334433444,
+          "contribution": 0.1867735741461205
+        },
+        "et_negative": {
+          "n": 6,
+          "mean": 0.6395353552650865,
+          "contribution": 0.020519850971072295
+        },
+        "stable": {
+          "n": 185,
+          "mean": 0.20640827778381882,
+          "contribution": 0.20420070262035553
+        },
+        "changed": {
+          "n": 2,
+          "mean": 0.2891695534542862,
+          "contribution": 0.0030927224968372853
+        },
+        "largest_abs": [
+          {
+            "case": "BraTS2021_01366",
+            "delta": 25.312873352715236
+          },
+          {
+            "case": "BraTS2021_01208",
+            "delta": -7.198319487124735
+          },
+          {
+            "case": "BraTS2021_00116",
+            "delta": -6.091306307640764
+          },
+          {
+            "case": "BraTS2021_01649",
+            "delta": 4.994617675501402
+          },
+          {
+            "case": "BraTS2021_00025",
+            "delta": -4.461114963050257
+          }
+        ]
+      },
+      "WT_hd95_mm": {
+        "consistent_all": {
+          "n": 185,
+          "mean": -0.0043028905781955055,
+          "contribution": -0.0042568703581078535
+        },
+        "consistent_light": {
+          "n": 187,
+          "mean": -0.009450969444789233,
+          "contribution": -0.009450969444789233
+        },
+        "et_positive": {
+          "n": 181,
+          "mean": 0.013921094593825425,
+          "contribution": 0.013474428457125145
+        },
+        "et_negative": {
+          "n": 6,
+          "mean": -0.7145082346096645,
+          "contribution": -0.02292539790191437
+        },
+        "stable": {
+          "n": 185,
+          "mean": -0.0043028905781955055,
+          "contribution": -0.0042568703581078535
+        },
+        "changed": {
+          "n": 2,
+          "mean": -0.48564826460470645,
+          "contribution": -0.005194099086681352
+        },
+        "largest_abs": [
+          {
+            "case": "BraTS2021_00499",
+            "delta": 34.74842640878753
+          },
+          {
+            "case": "BraTS2021_00683",
+            "delta": 28.735413300989574
+          },
+          {
+            "case": "BraTS2021_00518",
+            "delta": -22.22659083443396
+          },
+          {
+            "case": "BraTS2021_01049",
+            "delta": -17.323861991852326
+          },
+          {
+            "case": "BraTS2021_01464",
+            "delta": -15.417393950355374
+          }
+        ]
+      },
+      "TC_dice": {
+        "consistent_all": {
+          "n": 185,
+          "mean": 0.2422098229970116,
+          "contribution": 0.23961934360666926
+        },
+        "consistent_light": {
+          "n": 187,
+          "mean": -0.32695716319500007,
+          "contribution": -0.32695716319500007
+        },
+        "et_positive": {
+          "n": 181,
+          "mean": 0.32946511947978835,
+          "contribution": 0.31889404612749567
+        },
+        "et_negative": {
+          "n": 6,
+          "mean": -20.129029357217785,
+          "contribution": -0.6458512093224957
+        },
+        "stable": {
+          "n": 185,
+          "mean": 0.2422098229970116,
+          "contribution": 0.23961934360666926
+        },
+        "changed": {
+          "n": 2,
+          "mean": -52.97490338595608,
+          "contribution": -0.5665765068016694
+        },
+        "largest_abs": [
+          {
+            "case": "BraTS2021_01551",
+            "delta": -100.0
+          },
+          {
+            "case": "BraTS2021_00390",
+            "delta": -19.556417608365663
+          },
+          {
+            "case": "BraTS2021_01452",
+            "delta": 18.00884947738095
+          },
+          {
+            "case": "BraTS2021_01182",
+            "delta": 13.817464438429122
+          },
+          {
+            "case": "BraTS2021_01491",
+            "delta": -13.150238498708362
+          }
+        ]
+      },
+      "TC_hd95_mm": {
+        "consistent_all": {
+          "n": 185,
+          "mean": -0.5192122525786331,
+          "contribution": -0.5136591803585407
+        },
+        "consistent_light": {
+          "n": 187,
+          "mean": 1.4901442411979755,
+          "contribution": 1.4901442411979755
+        },
+        "et_positive": {
+          "n": 181,
+          "mean": -0.5210151250511934,
+          "contribution": -0.5042980622153262
+        },
+        "et_negative": {
+          "n": 6,
+          "mean": 62.16011845638124,
+          "contribution": 1.9944423034133019
+        },
+        "stable": {
+          "n": 185,
+          "mean": -0.5192122525786331,
+          "contribution": -0.5136591803585407
+        },
+        "changed": {
+          "n": 2,
+          "mean": 187.35561991553428,
+          "contribution": 2.0038034215565164
+        },
+        "largest_abs": [
+          {
+            "case": "BraTS2021_01551",
+            "delta": 373.1286641361127
+          },
+          {
+            "case": "BraTS2021_00735",
+            "delta": 19.290794996018676
+          },
+          {
+            "case": "BraTS2021_01182",
+            "delta": -16.086667933420742
+          },
+          {
+            "case": "BraTS2021_00728",
+            "delta": -14.572746994978402
+          },
+          {
+            "case": "BraTS2021_00346",
+            "delta": -13.035668847618199
+          }
+        ]
+      },
+      "ET_dice": {
+        "consistent_all": {
+          "n": 185,
+          "mean": -0.342291949682487,
+          "contribution": -0.3386310732152946
+        },
+        "consistent_light": {
+          "n": 187,
+          "mean": -1.4081497897928343,
+          "contribution": -1.4081497897928343
+        },
+        "et_positive": {
+          "n": 181,
+          "mean": -0.3498564126588955,
+          "contribution": -0.33863107321529456
+        },
+        "et_negative": {
+          "n": 6,
+          "mean": -33.333333333333336,
+          "contribution": -1.0695187165775402
+        },
+        "stable": {
+          "n": 185,
+          "mean": -0.342291949682487,
+          "contribution": -0.3386310732152946
+        },
+        "changed": {
+          "n": 2,
+          "mean": -100.0,
+          "contribution": -1.0695187165775402
+        },
+        "largest_abs": [
+          {
+            "case": "BraTS2021_01435",
+            "delta": -100.0
+          },
+          {
+            "case": "BraTS2021_01551",
+            "delta": -100.0
+          },
+          {
+            "case": "BraTS2021_01533",
+            "delta": -26.549228246242027
+          },
+          {
+            "case": "BraTS2021_01476",
+            "delta": -25.922065156943134
+          },
+          {
+            "case": "BraTS2021_00390",
+            "delta": -20.344932781151137
+          }
+        ]
+      },
+      "ET_hd95_mm": {
+        "consistent_all": {
+          "n": 185,
+          "mean": -0.053156973901822065,
+          "contribution": -0.052588450116775834
+        },
+        "consistent_light": {
+          "n": 187,
+          "mean": 3.938092449734697,
+          "contribution": 3.938092449734697
+        },
+        "et_positive": {
+          "n": 181,
+          "mean": -0.05433171365655842,
+          "contribution": -0.0525884501167758
+        },
+        "et_negative": {
+          "n": 6,
+          "mean": 124.37622137870424,
+          "contribution": 3.990680899851473
+        },
+        "stable": {
+          "n": 185,
+          "mean": -0.053156973901822065,
+          "contribution": -0.052588450116775834
+        },
+        "changed": {
+          "n": 2,
+          "mean": 373.1286641361127,
+          "contribution": 3.990680899851473
+        },
+        "largest_abs": [
+          {
+            "case": "BraTS2021_01435",
+            "delta": 373.1286641361127
+          },
+          {
+            "case": "BraTS2021_01551",
+            "delta": 373.1286641361127
+          },
+          {
+            "case": "BraTS2021_00735",
+            "delta": 20.01464712177721
+          },
+          {
+            "case": "BraTS2021_01476",
+            "delta": 14.783761097300982
+          },
+          {
+            "case": "BraTS2021_00728",
+            "delta": -14.246284776086346
+          }
+        ]
+      },
+      "drops": {
+        "retained": [
+          "BraTS2021_00116",
+          "BraTS2021_00297",
+          "BraTS2021_00339",
+          "BraTS2021_00367",
+          "BraTS2021_00390",
+          "BraTS2021_00499",
+          "BraTS2021_00501",
+          "BraTS2021_00593",
+          "BraTS2021_00732",
+          "BraTS2021_00735",
+          "BraTS2021_00753",
+          "BraTS2021_00836",
+          "BraTS2021_01048",
+          "BraTS2021_01184",
+          "BraTS2021_01188",
+          "BraTS2021_01271",
+          "BraTS2021_01405",
+          "BraTS2021_01407",
+          "BraTS2021_01422",
+          "BraTS2021_01435",
+          "BraTS2021_01464",
+          "BraTS2021_01476",
+          "BraTS2021_01488",
+          "BraTS2021_01491",
+          "BraTS2021_01523",
+          "BraTS2021_01533",
+          "BraTS2021_01551",
+          "BraTS2021_01557"
+        ],
+        "new": [],
+        "resolved": [
+          "BraTS2021_00299"
+        ]
+      },
+      "gains": {
+        "retained": [
+          "BraTS2021_00017",
+          "BraTS2021_00024",
+          "BraTS2021_00025",
+          "BraTS2021_00030",
+          "BraTS2021_00085",
+          "BraTS2021_00087",
+          "BraTS2021_00217",
+          "BraTS2021_00234",
+          "BraTS2021_00280",
+          "BraTS2021_00373",
+          "BraTS2021_00404",
+          "BraTS2021_00419",
+          "BraTS2021_00518",
+          "BraTS2021_00654",
+          "BraTS2021_00728",
+          "BraTS2021_00806",
+          "BraTS2021_01125",
+          "BraTS2021_01133",
+          "BraTS2021_01182",
+          "BraTS2021_01224",
+          "BraTS2021_01245",
+          "BraTS2021_01273",
+          "BraTS2021_01366",
+          "BraTS2021_01373",
+          "BraTS2021_01428",
+          "BraTS2021_01452",
+          "BraTS2021_01511",
+          "BraTS2021_01513",
+          "BraTS2021_01544",
+          "BraTS2021_01597",
+          "BraTS2021_01649",
+          "BraTS2021_01653"
+        ],
+        "new": [],
+        "resolved": []
+      }
+    }
+  }
+}

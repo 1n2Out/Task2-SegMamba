@@ -1,0 +1,128 @@
+{
+  "2020": {
+    "patients": 55,
+    "A_drop": 11,
+    "E2_drop": 4,
+    "both_drop": 2,
+    "E2_gain": 1,
+    "E2_delta_pp": -0.1888313523310471,
+    "A_delta_pp": -0.06480421119696307,
+    "E2_drop_contribution_pp": -0.2830134819577241,
+    "remaining_contribution_pp": 0.09418212962667702,
+    "weights": {
+      "parameters": 43327300,
+      "groups": {
+        "vit.downsample_layers.0": 65904,
+        "vit.downsample_layers.1": 36960,
+        "vit.downsample_layers.2": 147648,
+        "vit.downsample_layers.3": 590208,
+        "vit.stages.0": 62976,
+        "vit.stages.1": 188160,
+        "vit.stages.2": 625152,
+        "vit.stages.3": 2245632,
+        "vit.gscs.0": 129216,
+        "vit.gscs.1": 516480,
+        "vit.gscs.2": 2065152,
+        "vit.gscs.3": 8259072,
+        "vit.mlps.0": 9360,
+        "vit.mlps.1": 37152,
+        "vit.mlps.2": 148032,
+        "vit.mlps.3": 590976,
+        "encoder1": 67584,
+        "encoder2": 377856,
+        "encoder3": 1511424,
+        "encoder4": 6045696,
+        "encoder5": 294912,
+        "decoder5": 14598144,
+        "decoder4": 3649536,
+        "decoder3": 912384,
+        "decoder2": 27072,
+        "decoder1": 124416,
+        "out": 196
+      },
+      "large_fraction": 0.6670831554239475,
+      "phase_average_fraction": 0.7598053725605226,
+      "full_top4": 0.738798532047412,
+      "average_top4": 0.9439678671318968,
+      "residual_top4": 0.1805331662441359
+    },
+    "voxels_only_18_correct_then_only_8_correct": {
+      "WT": [
+        77032,
+        78768
+      ],
+      "TC": [
+        56908,
+        68749
+      ],
+      "ET": [
+        25965,
+        32111
+      ]
+    }
+  },
+  "2021": {
+    "patients": 187,
+    "A_drop": 29,
+    "E2_drop": 15,
+    "both_drop": 8,
+    "E2_gain": 13,
+    "E2_delta_pp": -0.2143609115156763,
+    "A_delta_pp": -0.5098029443821864,
+    "E2_drop_contribution_pp": -0.4335515887609952,
+    "remaining_contribution_pp": 0.21919067724531893,
+    "weights": {
+      "parameters": 43327300,
+      "groups": {
+        "vit.downsample_layers.0": 65904,
+        "vit.downsample_layers.1": 36960,
+        "vit.downsample_layers.2": 147648,
+        "vit.downsample_layers.3": 590208,
+        "vit.stages.0": 62976,
+        "vit.stages.1": 188160,
+        "vit.stages.2": 625152,
+        "vit.stages.3": 2245632,
+        "vit.gscs.0": 129216,
+        "vit.gscs.1": 516480,
+        "vit.gscs.2": 2065152,
+        "vit.gscs.3": 8259072,
+        "vit.mlps.0": 9360,
+        "vit.mlps.1": 37152,
+        "vit.mlps.2": 148032,
+        "vit.mlps.3": 590976,
+        "encoder1": 67584,
+        "encoder2": 377856,
+        "encoder3": 1511424,
+        "encoder4": 6045696,
+        "encoder5": 294912,
+        "decoder5": 14598144,
+        "decoder4": 3649536,
+        "decoder3": 912384,
+        "decoder2": 27072,
+        "decoder1": 124416,
+        "out": 196
+      },
+      "large_fraction": 0.6670831554239475,
+      "phase_average_fraction": 0.7735827260013424,
+      "full_top4": 0.7524867809543978,
+      "average_top4": 0.9381263928462636,
+      "residual_top4": 0.20876542814475968
+    },
+    "voxels_only_18_correct_then_only_8_correct": {
+      "WT": [
+        199927,
+        219167
+      ],
+      "TC": [
+        122283,
+        112421
+      ],
+      "ET": [
+        58158,
+        67150
+      ]
+    },
+    "E2_repeated_fraction": 0.6580009664443724,
+    "odd_xy_start_cases": 24
+  }
+}

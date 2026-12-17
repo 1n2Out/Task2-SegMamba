@@ -151,6 +151,14 @@ def evaluate(args, *, model_factory=None, model_name=None, data=brats2020_data):
           f"Mean HD95 {summary['mean_hd95_mm']:.2f} mm | {output / 'summary.json'}")
 
 
+def compare_reports(args):
+    """Keep the shared comparison files intact and optionally show patient effects."""
+    compare(args)
+    if args.review:
+        from research.paired import print_review, review
+        print_review(review(args.output_dir / "paired_patients.csv"))
+
+
 def main(argv=None, *, model_factory=None, model_name=None, max_cpu_threads=None, data=brats2020_data):
     parser = argparse.ArgumentParser(
         description=f"Evaluate a {data.DATASET_NAME} best checkpoint or compare two patient-level reports.",
@@ -175,7 +183,9 @@ def main(argv=None, *, model_factory=None, model_name=None, max_cpu_threads=None
 
     comparison = commands.add_parser("compare", help="Compare two standalone evaluation directories by patient ID")
     add_arguments(comparison)
-    comparison.set_defaults(action=compare)
+    comparison.add_argument("--review", action="store_true",
+                            help="Show regional Dice and HD95 changes, patient influence and ET events")
+    comparison.set_defaults(action=compare_reports)
 
     args = parser.parse_args(argv)
     try:

@@ -1,0 +1,32 @@
+{
+  "agreement_draws": {
+    "2020 O": 1000,
+    "2020 A": 1000,
+    "2021 O": 1000,
+    "2021 A": 1000
+  },
+  "count": 2904,
+  "max_U_error": 0,
+  "excess_simple": {
+    "TC": 31,
+    "ET": 36,
+    "WT": 19
+  },
+  "worst": {
+    "case": "BraTS2021_01405",
+    "parent": "2021 O",
+    "method": "I",
+    "region": "ET",
+    "loss": 0.0011171916594659992,
+    "gap": 0.0008810572687224516,
+    "upper": 0.0035149384885764497,
+    "excess": 0.00023613439074354758
+  },
+  "sha256": {
+    "audit_policy.py": "fe0baf4614a4534a3ad05d8a95cde7eb4c7f3180de8aadf7cfa54237ef83daa8",
+    "patients.csv": "cb12edb5c13d53492ca00b1fcd540a78362813d6190011def795282907c5c0aa",
+    "bounds.csv": "9c440370fe0bb89d222c05642600fd8b47c20ff9978bb2cbed45ffdf23d1e443",
+    "evaluation.json": "91a214bc773900506ed6bf040847418e1630de7cc35bba3f360cad256ef8a0e4",
+    "selection.json": "ec4935ad4ae0cb1ccbb895cfba4d89e8ef3dfc7c8cd0947e91ce073fd4e1fe23"
+  }
+}

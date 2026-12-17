@@ -1,0 +1,409 @@
+{
+  "summary": {
+    "N": {
+      "improved": 6,
+      "worse": 10,
+      "mean_pp": 1.200143863584429,
+      "median_pp": -0.14902551926437724,
+      "median_abs_pp": 0.7293296953196666,
+      "worst_pp": -1.900922738949987,
+      "same_sign_as_I": 16,
+      "strictly_between_G_I": 13,
+      "median_fraction_also_I": 0.9635279903485217,
+      "median_fraction_of_I": 0.3966046105772788,
+      "fraction_also_I_range": [
+        0.9052011776251226,
+        0.9964057507987221
+      ],
+      "total_changed": 83441,
+      "total_same": 80084
+    },
+    "P": {
+      "improved": 5,
+      "worse": 11,
+      "mean_pp": 0.05995584431731216,
+      "median_pp": -0.009379354901408732,
+      "median_abs_pp": 0.016889622281940575,
+      "worst_pp": -0.35555939953285787,
+      "same_sign_as_I": 15,
+      "strictly_between_G_I": 15,
+      "median_fraction_also_I": 0.8491035164393927,
+      "median_fraction_of_I": 0.018894462402221174,
+      "fraction_also_I_range": [
+        0.22388059701492538,
+        1.0
+      ],
+      "total_changed": 5191,
+      "total_same": 4528
+    },
+    "I": {
+      "improved": 6,
+      "worse": 10,
+      "mean_pp": 1.6473775752656292,
+      "median_pp": -0.3682735846051379,
+      "median_abs_pp": 2.24020700019587,
+      "worst_pp": -4.16564476435326
+    }
+  },
+  "historical_A_ET": {
+    "2021": {
+      "positive": 181,
+      "negative": 6,
+      "positive_empty": 0,
+      "positive_nonempty_zero": 0,
+      "negative_false_positive": 6
+    },
+    "2020_pilot": {
+      "positive": 11,
+      "negative": 5,
+      "positive_empty": 1,
+      "positive_nonempty_zero": 0,
+      "negative_false_positive": 3
+    },
+    "2020_remaining": {
+      "positive": 39,
+      "negative": 0,
+      "positive_empty": 0,
+      "positive_nonempty_zero": 0,
+      "negative_false_positive": 0
+    }
+  },
+  "by_case": {
+    "BraTS20_Training_011": {
+      "I_changes": 2374,
+      "N": {
+        "changed": 1042,
+        "same_as_I": 1019,
+        "corrected": 317,
+        "damaged": 702,
+        "corrected_only_vs_I": 2,
+        "damaged_without_I_change": 14
+      },
+      "P": {
+        "changed": 37,
+        "same_as_I": 24,
+        "corrected": 14,
+        "damaged": 21,
+        "corrected_only_vs_I": 2,
+        "damaged_without_I_change": 9
+      },
+      "N_ET_also_I": 9229,
+      "N_ET_true_also_I": 5693
+    },
+    "BraTS20_Training_067": {
+      "I_changes": 1493,
+      "N": {
+        "changed": 578,
+        "same_as_I": 561,
+        "corrected": 379,
+        "damaged": 174,
+        "corrected_only_vs_I": 5,
+        "damaged_without_I_change": 8
+      },
+      "P": {
+        "changed": 47,
+        "same_as_I": 35,
+        "corrected": 24,
+        "damaged": 16,
+        "corrected_only_vs_I": 3,
+        "damaged_without_I_change": 5
+      },
+      "N_ET_also_I": 38580,
+      "N_ET_true_also_I": 30465
+    },
+    "BraTS20_Training_092": {
+      "I_changes": 1729,
+      "N": {
+        "changed": 710,
+        "same_as_I": 683,
+        "corrected": 334,
+        "damaged": 329,
+        "corrected_only_vs_I": 17,
+        "damaged_without_I_change": 10
+      },
+      "P": {
+        "changed": 37,
+        "same_as_I": 29,
+        "corrected": 19,
+        "damaged": 15,
+        "corrected_only_vs_I": 6,
+        "damaged_without_I_change": 1
+      },
+      "N_ET_also_I": 32768,
+      "N_ET_true_also_I": 30726
+    },
+    "BraTS20_Training_148": {
+      "I_changes": 44091,
+      "N": {
+        "changed": 22678,
+        "same_as_I": 22009,
+        "corrected": 6244,
+        "damaged": 14160,
+        "corrected_only_vs_I": 49,
+        "damaged_without_I_change": 98
+      },
+      "P": {
+        "changed": 1866,
+        "same_as_I": 1628,
+        "corrected": 329,
+        "damaged": 1350,
+        "corrected_only_vs_I": 25,
+        "damaged_without_I_change": 67
+      },
+      "N_ET_also_I": 42572,
+      "N_ET_true_also_I": 14259
+    },
+    "BraTS20_Training_191": {
+      "I_changes": 6059,
+      "N": {
+        "changed": 3039,
+        "same_as_I": 2977,
+        "corrected": 909,
+        "damaged": 1841,
+        "corrected_only_vs_I": 26,
+        "damaged_without_I_change": 11
+      },
+      "P": {
+        "changed": 143,
+        "same_as_I": 116,
+        "corrected": 60,
+        "damaged": 74,
+        "corrected_only_vs_I": 15,
+        "damaged_without_I_change": 10
+      },
+      "N_ET_also_I": 91031,
+      "N_ET_true_also_I": 82327
+    },
+    "BraTS20_Training_232": {
+      "I_changes": 9094,
+      "N": {
+        "changed": 3981,
+        "same_as_I": 3842,
+        "corrected": 833,
+        "damaged": 2633,
+        "corrected_only_vs_I": 48,
+        "damaged_without_I_change": 68
+      },
+      "P": {
+        "changed": 221,
+        "same_as_I": 189,
+        "corrected": 53,
+        "damaged": 143,
+        "corrected_only_vs_I": 8,
+        "damaged_without_I_change": 13
+      },
+      "N_ET_also_I": 45200,
+      "N_ET_true_also_I": 9043
+    },
+    "BraTS20_Training_268": {
+      "I_changes": 5084,
+      "N": {
+        "changed": 1785,
+        "same_as_I": 1758,
+        "corrected": 1472,
+        "damaged": 292,
+        "corrected_only_vs_I": 19,
+        "damaged_without_I_change": 0
+      },
+      "P": {
+        "changed": 67,
+        "same_as_I": 15,
+        "corrected": 19,
+        "damaged": 48,
+        "corrected_only_vs_I": 11,
+        "damaged_without_I_change": 41
+      },
+      "N_ET_also_I": 0,
+      "N_ET_true_also_I": 0
+    },
+    "BraTS20_Training_323": {
+      "I_changes": 10821,
+      "N": {
+        "changed": 5248,
+        "same_as_I": 4917,
+        "corrected": 1547,
+        "damaged": 3111,
+        "corrected_only_vs_I": 160,
+        "damaged_without_I_change": 104
+      },
+      "P": {
+        "changed": 293,
+        "same_as_I": 247,
+        "corrected": 115,
+        "damaged": 151,
+        "corrected_only_vs_I": 28,
+        "damaged_without_I_change": 14
+      },
+      "N_ET_also_I": 1433,
+      "N_ET_true_also_I": 1
+    },
+    "BraTS20_Training_086": {
+      "I_changes": 7831,
+      "N": {
+        "changed": 2504,
+        "same_as_I": 2495,
+        "corrected": 2330,
+        "damaged": 65,
+        "corrected_only_vs_I": 9,
+        "damaged_without_I_change": 0
+      },
+      "P": {
+        "changed": 146,
+        "same_as_I": 146,
+        "corrected": 135,
+        "damaged": 4,
+        "corrected_only_vs_I": 0,
+        "damaged_without_I_change": 0
+      },
+      "N_ET_also_I": 18,
+      "N_ET_true_also_I": 18
+    },
+    "BraTS20_Training_250": {
+      "I_changes": 15772,
+      "N": {
+        "changed": 6188,
+        "same_as_I": 5886,
+        "corrected": 481,
+        "damaged": 5026,
+        "corrected_only_vs_I": 175,
+        "damaged_without_I_change": 53
+      },
+      "P": {
+        "changed": 253,
+        "same_as_I": 183,
+        "corrected": 71,
+        "damaged": 161,
+        "corrected_only_vs_I": 49,
+        "damaged_without_I_change": 10
+      },
+      "N_ET_also_I": 3498,
+      "N_ET_true_also_I": 2174
+    },
+    "BraTS20_Training_272": {
+      "I_changes": 15150,
+      "N": {
+        "changed": 5968,
+        "same_as_I": 5652,
+        "corrected": 2016,
+        "damaged": 3566,
+        "corrected_only_vs_I": 189,
+        "damaged_without_I_change": 61
+      },
+      "P": {
+        "changed": 332,
+        "same_as_I": 303,
+        "corrected": 100,
+        "damaged": 217,
+        "corrected_only_vs_I": 16,
+        "damaged_without_I_change": 10
+      },
+      "N_ET_also_I": 1550,
+      "N_ET_true_also_I": 0
+    },
+    "BraTS20_Training_281": {
+      "I_changes": 25758,
+      "N": {
+        "changed": 12193,
+        "same_as_I": 11544,
+        "corrected": 3547,
+        "damaged": 6810,
+        "corrected_only_vs_I": 234,
+        "damaged_without_I_change": 108
+      },
+      "P": {
+        "changed": 449,
+        "same_as_I": 374,
+        "corrected": 96,
+        "damaged": 278,
+        "corrected_only_vs_I": 26,
+        "damaged_without_I_change": 21
+      },
+      "N_ET_also_I": 39354,
+      "N_ET_true_also_I": 0
+    },
+    "BraTS20_Training_298": {
+      "I_changes": 21213,
+      "N": {
+        "changed": 5095,
+        "same_as_I": 4612,
+        "corrected": 1395,
+        "damaged": 3366,
+        "corrected_only_vs_I": 137,
+        "damaged_without_I_change": 72
+      },
+      "P": {
+        "changed": 507,
+        "same_as_I": 481,
+        "corrected": 182,
+        "damaged": 298,
+        "corrected_only_vs_I": 8,
+        "damaged_without_I_change": 6
+      },
+      "N_ET_also_I": 24,
+      "N_ET_true_also_I": 13
+    },
+    "BraTS20_Training_321": {
+      "I_changes": 5477,
+      "N": {
+        "changed": 1720,
+        "same_as_I": 1645,
+        "corrected": 224,
+        "damaged": 1379,
+        "corrected_only_vs_I": 47,
+        "damaged_without_I_change": 7
+      },
+      "P": {
+        "changed": 75,
+        "same_as_I": 69,
+        "corrected": 10,
+        "damaged": 55,
+        "corrected_only_vs_I": 4,
+        "damaged_without_I_change": 1
+      },
+      "N_ET_also_I": 0,
+      "N_ET_true_also_I": 0
+    },
+    "BraTS20_Training_330": {
+      "I_changes": 7926,
+      "N": {
+        "changed": 3318,
+        "same_as_I": 3156,
+        "corrected": 2664,
+        "damaged": 616,
+        "corrected_only_vs_I": 112,
+        "damaged_without_I_change": 39
+      },
+      "P": {
+        "changed": 146,
+        "same_as_I": 134,
+        "corrected": 114,
+        "damaged": 31,
+        "corrected_only_vs_I": 10,
+        "damaged_without_I_change": 2
+      },
+      "N_ET_also_I": 401,
+      "N_ET_true_also_I": 0
+    },
+    "BraTS20_Training_361": {
+      "I_changes": 17464,
+      "N": {
+        "changed": 7394,
+        "same_as_I": 7328,
+        "corrected": 461,
+        "damaged": 6678,
+        "corrected_only_vs_I": 44,
+        "damaged_without_I_change": 0
+      },
+      "P": {
+        "changed": 572,
+        "same_as_I": 555,
+        "corrected": 46,
+        "damaged": 504,
+        "corrected_only_vs_I": 16,
+        "damaged_without_I_change": 0
+      },
+      "N_ET_also_I": 118,
+      "N_ET_true_also_I": 2
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "pid": 158082,
+  "device": "NVIDIA RTX 6000 Ada Generation",
+  "uuid": "GPU-ce18f1ea-1f14-c109-4d09-88c6bea8701e",
+  "start": "2026-12-17T04:08:58.010837+00:00",
+  "torch": "2.0.1+cu118",
+  "files": {
+    "/home/hzh/hwh/SegMamba/\u79d1\u7814\u6587\u6863/experiments/A/cross-dataset/2026-12-17-\u6df1\u5c42\u9010\u7a97\u4e2d\u5fc3\u5316\u673a\u5236\u5bf9\u7167/extract.py": "d9bb60b270b602802e0d5bee8a6172fb752115a936e6784e1bb8f8135d49bba6",
+    "/home/hzh/hwh/SegMamba/\u79d1\u7814\u6587\u6863/experiments/A/cross-dataset/2026-12-17-\u6df1\u5c42\u9010\u7a97\u4e2d\u5fc3\u5316\u673a\u5236\u5bf9\u7167/registration.txt": "315d94d46b3cb3db6022d4e1397886a539e876acfbf8b1cb306a1b6087c5cf3d",
+    "/home/hzh/hwh/SegMamba/\u79d1\u7814\u6587\u6863/experiments/A/cross-dataset/2026-12-17-\u6df1\u5c42\u9010\u7a97\u4e2d\u5fc3\u5316\u673a\u5236\u5bf9\u7167/idle.py": "e2d0474fd3f424eaa3706bd5905b817f1eda0162640cc9f09db417387d4f406a",
+    "/home/hzh/hwh/SegMamba/\u79d1\u7814\u6587\u6863/experiments/A/cross-dataset/2026-12-17-\u6df1\u5c42\u9010\u7a97\u4e2d\u5fc3\u5316\u673a\u5236\u5bf9\u7167/guard.py": "be128e0a081bc67f1378428f4cde713f6bf1f6376306b1ce43d96545f0e81865",
+    "/home/hzh/hwh/SegMamba/\u79d1\u7814\u6587\u6863/experiments/B/cross-dataset/2026-12-17-\u6df1\u5c42\u7279\u5f81\u5206\u89e3\u4e0e\u9996\u7ea7\u9009\u62e9\u4e24\u5e74\u9a8c\u8bc1/run_vscan.py": "cbcfbd6e6f7309a319b48a5418a497cd6f959a462a2a1e212a996d1a0816378c",
+    "/home/hzh/hwh/SegMamba/\u79d1\u7814\u6587\u6863/experiments/A/brats2021/2026-12-17-BraTS2021\u6df1\u5c42\u6b8b\u5dee\u5b50\u7a7a\u95f4\u538b\u7f29\u5148\u5bfc/subspace.py": "9e702203b5fc1c1236f40bb65d37a33ac76b2da525f57ea0b0db1b66544cb389",
+    "monai/networks/blocks/dynunet_block.py": "920f0d3532f89c1aaccba801731992e5908fc6585633f881d01cb24d0e007cfb",
+    "model_segmamba/projection.py": "04279a0115259e9e0b4217a6928a56ad1fccca42be8aa18159b8bed625805f0d",
+    "model_segmamba/segmamba.py": "30bcbf03df1b44c630a0834715ee1b93011a075a5f1df81211f63eae1a2bbce7"
+  }
+}

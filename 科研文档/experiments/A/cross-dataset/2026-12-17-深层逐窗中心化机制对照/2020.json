@@ -1,0 +1,178 @@
+{
+  "deep": [
+    "BraTS20_Training_001",
+    "BraTS20_Training_043",
+    "BraTS20_Training_085",
+    "BraTS20_Training_136",
+    "BraTS20_Training_182",
+    "BraTS20_Training_237",
+    "BraTS20_Training_286",
+    "BraTS20_Training_333"
+  ],
+  "scan": [
+    "BraTS20_Training_002",
+    "BraTS20_Training_044",
+    "BraTS20_Training_087",
+    "BraTS20_Training_137",
+    "BraTS20_Training_184",
+    "BraTS20_Training_239",
+    "BraTS20_Training_287",
+    "BraTS20_Training_334"
+  ],
+  "files": {
+    "results/brats2020/analysis/2026-12-17-vscan/protocol.json": "473dc699f2a03dda2c62d0e2afa9dc13d22351d969fa09198b1615b43f578bbe",
+    "results/brats2020/segmamba-baseline/best.pth": "c169a9a70ec315ef1ad2528b53e9da6422b0e46f4409f9d44766c61ec83d047d",
+    "/home/hzh/hwh/datasets/cache/BraTS2020/BraTS20_Training_001/image.npy": "da794a6f72f2da9426c46822442dcbc84a4b49ee86fafb670fe6951405020c97",
+    "/home/hzh/hwh/datasets/cache/BraTS2020/BraTS20_Training_043/image.npy": "7b65f97bbf0cfe31723e1d52460ab0201ebdfac63db744baff1a281082441876",
+    "/home/hzh/hwh/datasets/cache/BraTS2020/BraTS20_Training_085/image.npy": "3a64af2326fb1d062459b7fbb2d174a91342d30240a17a7f3434440928b85998",
+    "/home/hzh/hwh/datasets/cache/BraTS2020/BraTS20_Training_136/image.npy": "f5add7c35d16a137ba33cbac2f666c4b5d4721968cfd862992b83cad55839f20",
+    "/home/hzh/hwh/datasets/cache/BraTS2020/BraTS20_Training_182/image.npy": "c3bdb5ba757cfc85272860b85aa2a3b449a1202b4d3dd17926990c825044d88f",
+    "/home/hzh/hwh/datasets/cache/BraTS2020/BraTS20_Training_237/image.npy": "f117a4b979c03fc28f38b95393a8e179c35837ea4f262b49108582b7d7f08c32",
+    "/home/hzh/hwh/datasets/cache/BraTS2020/BraTS20_Training_286/image.npy": "8742d573902a828efae3fe72102ea9e96750aba0f6e7a5941ccb01ca9295b62c",
+    "/home/hzh/hwh/datasets/cache/BraTS2020/BraTS20_Training_333/image.npy": "0a928061a602f66c6a95d07ef13814e97167240691eca78105dd07bd81da0a29",
+    "/home/hzh/hwh/datasets/cache/BraTS2020/BraTS20_Training_002/image.npy": "983c06dc5424f78d874865fafae34f369de55bb3f49ddeb291a46cbc079793fd",
+    "/home/hzh/hwh/datasets/cache/BraTS2020/BraTS20_Training_044/image.npy": "19bb4b5390fdecbfca0b65a616933e9a59bcce05260647c22be502f1b34fe91a",
+    "/home/hzh/hwh/datasets/cache/BraTS2020/BraTS20_Training_087/image.npy": "0b985ba42c12197a04a3133465f8976d7ccb7d96c70eb4bdcb4f8d699addb82e",
+    "/home/hzh/hwh/datasets/cache/BraTS2020/BraTS20_Training_137/image.npy": "3400b0666d8b96545f8f2fe4342b96bf86dfce5efb78da1b7f990fb575f59c86",
+    "/home/hzh/hwh/datasets/cache/BraTS2020/BraTS20_Training_184/image.npy": "9441d8fbf82c34b9b4567b16d8affb0c51b4595e69f1c82f3d85236b1bd1ced4",
+    "/home/hzh/hwh/datasets/cache/BraTS2020/BraTS20_Training_239/image.npy": "1430a7808858a09abb8f89eef33f1e68a9263dbdbbb04f7729824bc385c2bc7d",
+    "/home/hzh/hwh/datasets/cache/BraTS2020/BraTS20_Training_287/image.npy": "b483b9ffa8233ecded55444c2e0b65978023e4ebb6735631cdf71420fa8c78d2",
+    "/home/hzh/hwh/datasets/cache/BraTS2020/BraTS20_Training_334/image.npy": "1e34c3179e92264b97f864235666337143d1dd76e66d97cec7c32f49ded570e1"
+  },
+  "grid": [
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      64
+    ],
+    [
+      0,
+      0,
+      112
+    ],
+    [
+      0,
+      64,
+      0
+    ],
+    [
+      0,
+      64,
+      64
+    ],
+    [
+      0,
+      64,
+      112
+    ],
+    [
+      0,
+      112,
+      0
+    ],
+    [
+      0,
+      112,
+      64
+    ],
+    [
+      0,
+      112,
+      112
+    ],
+    [
+      27,
+      0,
+      0
+    ],
+    [
+      27,
+      0,
+      64
+    ],
+    [
+      27,
+      0,
+      112
+    ],
+    [
+      27,
+      64,
+      0
+    ],
+    [
+      27,
+      64,
+      64
+    ],
+    [
+      27,
+      64,
+      112
+    ],
+    [
+      27,
+      112,
+      0
+    ],
+    [
+      27,
+      112,
+      64
+    ],
+    [
+      27,
+      112,
+      112
+    ]
+  ],
+  "factors": {
+    "W": [
+      {
+        "w": "bd942138ffc1c94d5b4de6dc778986b7aa7cff4074f0bad20d2e65cfb3887786",
+        "u": "5304626ae848088ea32741883e804a54627dfe92750becc92c8e1065134385d9",
+        "rank": 96,
+        "retained": 0.6715849997327862
+      },
+      {
+        "w": "2668063488806bba6db4535833503f6d4ee6bd9e9c94d4fae4d588b9c7530380",
+        "u": "894f60d233c225876a344a43062673296c35dec12ecd7610417938d13d232c39",
+        "rank": 112,
+        "retained": 0.675439513458624
+      }
+    ],
+    "G": [
+      {
+        "w": "6490e4961b3e61a9ef3a9b49bbcc2e89a0480aef0be99543dce7c805e73d7fda",
+        "u": "494e2084d7fc387b59d45b2a3945a5cbeb4e6cb3b6b86d12cda120fee6ddf812",
+        "rank": 96,
+        "retained": 0.9381445016779476
+      },
+      {
+        "w": "3cc834fefc94484a592cb75ecaa493b38481fbe53cc59ad199be26b447f7e9b1",
+        "u": "5c85bc42a86d25057551eb825652c30079c0df3a6844ae13820c4bf1c22ad292",
+        "rank": 112,
+        "retained": 0.9547471985277164
+      }
+    ],
+    "V": [
+      {
+        "w": "44f0444c89334c0369db66f95c9e98e7cb07dedd561bb3cd6b3b5ef0fac09f02",
+        "u": "1d0eb9922bee2ff0f432ff52224c17a2fabd2a93a82f18994ee13a3f733a2ded",
+        "rank": 96,
+        "retained": 0.9381563991002667
+      },
+      {
+        "w": "1d40c9eb7328f9560f011d32773770be38da8d4001cedc1c003f3088331d1ba0",
+        "u": "feed0b97f77428e1dd70533dc7d190560b0d2aba1d17e6cd8ba7ae34c7bdd369",
+        "rank": 112,
+        "retained": 0.9547658328803431
+      }
+    ]
+  }
+}

@@ -1,0 +1,343 @@
+{
+  "start": "2026-12-17T03:45:11.408573+00:00",
+  "year": 2020,
+  "methods": [
+    "O",
+    "V",
+    "VP4",
+    "VI"
+  ],
+  "manifest": "947f8678605903ce2abf686cf93eddfb4a4357d9c6539ddd67f983fddd5d8ca7",
+  "split": "val",
+  "cases": [
+    "BraTS20_Training_011",
+    "BraTS20_Training_026",
+    "BraTS20_Training_027",
+    "BraTS20_Training_035",
+    "BraTS20_Training_054",
+    "BraTS20_Training_056",
+    "BraTS20_Training_066",
+    "BraTS20_Training_067",
+    "BraTS20_Training_073",
+    "BraTS20_Training_075",
+    "BraTS20_Training_078",
+    "BraTS20_Training_081",
+    "BraTS20_Training_086",
+    "BraTS20_Training_090",
+    "BraTS20_Training_092",
+    "BraTS20_Training_100",
+    "BraTS20_Training_101",
+    "BraTS20_Training_104",
+    "BraTS20_Training_107",
+    "BraTS20_Training_121",
+    "BraTS20_Training_144",
+    "BraTS20_Training_148",
+    "BraTS20_Training_155",
+    "BraTS20_Training_163",
+    "BraTS20_Training_168",
+    "BraTS20_Training_171",
+    "BraTS20_Training_178",
+    "BraTS20_Training_179",
+    "BraTS20_Training_191",
+    "BraTS20_Training_209",
+    "BraTS20_Training_210",
+    "BraTS20_Training_218",
+    "BraTS20_Training_225",
+    "BraTS20_Training_228",
+    "BraTS20_Training_231",
+    "BraTS20_Training_232",
+    "BraTS20_Training_234",
+    "BraTS20_Training_238",
+    "BraTS20_Training_241",
+    "BraTS20_Training_249",
+    "BraTS20_Training_250",
+    "BraTS20_Training_260",
+    "BraTS20_Training_268",
+    "BraTS20_Training_272",
+    "BraTS20_Training_281",
+    "BraTS20_Training_290",
+    "BraTS20_Training_298",
+    "BraTS20_Training_299",
+    "BraTS20_Training_321",
+    "BraTS20_Training_323",
+    "BraTS20_Training_330",
+    "BraTS20_Training_344",
+    "BraTS20_Training_359",
+    "BraTS20_Training_361",
+    "BraTS20_Training_364"
+  ],
+  "calibration": [
+    "BraTS20_Training_001",
+    "BraTS20_Training_043",
+    "BraTS20_Training_085",
+    "BraTS20_Training_136",
+    "BraTS20_Training_182",
+    "BraTS20_Training_237",
+    "BraTS20_Training_286",
+    "BraTS20_Training_333"
+  ],
+  "scan": [
+    "BraTS20_Training_002",
+    "BraTS20_Training_044",
+    "BraTS20_Training_087",
+    "BraTS20_Training_137",
+    "BraTS20_Training_184",
+    "BraTS20_Training_239",
+    "BraTS20_Training_287",
+    "BraTS20_Training_334"
+  ],
+  "repeated": [
+    "BraTS20_Training_011",
+    "BraTS20_Training_067",
+    "BraTS20_Training_092",
+    "BraTS20_Training_148",
+    "BraTS20_Training_191",
+    "BraTS20_Training_232",
+    "BraTS20_Training_268",
+    "BraTS20_Training_323"
+  ],
+  "original": {
+    "epoch": 100,
+    "sha256": "c169a9a70ec315ef1ad2528b53e9da6422b0e46f4409f9d44766c61ec83d047d",
+    "path": "results/brats2020/segmamba-baseline/best.pth",
+    "config": {
+      "data_root": "/home/hzh/hwh/datasets/BraTS2020",
+      "cache_dir": "/home/hzh/hwh/datasets/cache/BraTS2020",
+      "manifest_sha256": "947f8678605903ce2abf686cf93eddfb4a4357d9c6539ddd67f983fddd5d8ca7",
+      "epochs": 100,
+      "steps_per_epoch": 250,
+      "val_interval": 10,
+      "patch_size": [
+        128,
+        128,
+        128
+      ],
+      "batch_size": 1,
+      "allocator_gib": 18,
+      "learning_rate": 0.01,
+      "weight_decay": 3e-05,
+      "foreground_probability": 0.33,
+      "seed": 42,
+      "smoke": false,
+      "save_val_predictions": false,
+      "early_stopping": {
+        "enabled": true,
+        "patience": 5,
+        "min_delta": 0.0001
+      },
+      "modules": {
+        "shallow_modality_fusion": false,
+        "region_dice": false,
+        "et_local_refinement": false,
+        "et_dense_refinement": false,
+        "lightweight_decoder2": false,
+        "encoder5_projection_bypass": false,
+        "complementary_scan": false,
+        "direction_gate": false
+      }
+    },
+    "parameters": 67416196,
+    "state_bytes": 269664784,
+    "surgery": null,
+    "optimizer_updates": 0,
+    "parent_loaded_strictly": true
+  },
+  "files": {
+    "/home/hzh/hwh/SegMamba/科研文档/experiments/B/brats2021/2026-12-16-BraTS2021首级共享更新与跳层验证/infer_2021.py": "a4ee018b7be86e60d64833bbad0ee2f12d0b6f8bd58e603b9d637b9d8557e71c",
+    "/home/hzh/hwh/SegMamba/科研文档/experiments/B/brats2021/2026-12-16-BraTS2021首级共享更新与跳层验证/registration.txt": "31312f807fc3424b6fa0f318d611b159da43b644e2efd41dc7fe0ef06073347e",
+    "train_brats2020.py": "68573f45d3fb5d3b167672c6cf5330f31e5d7e1639724971a9a78b8152c02593",
+    "evaluate_brats2020.py": "4ffa308435dca7ddd34ef1e26772746950f1b495a14aeb18eb8810574c76b406",
+    "/home/hzh/hwh/common/brats2020/data.py": "9935eb5c1ddd427f385214d0fd6b676300c688b8f890bad8799dc5b98950fd8c",
+    "/home/hzh/hwh/common/brats2021/data.py": "f23cac8d09196be05a3f88b13fe3e336ee60ccdd4d741f4fbbeb54a4f40f1862",
+    "model_segmamba/experiment.py": "310bb20e65751c5170c1f671ad5a24f3199368b7639a8ee8e704acffec95dc19",
+    "model_segmamba/segmamba.py": "30bcbf03df1b44c630a0834715ee1b93011a075a5f1df81211f63eae1a2bbce7",
+    "model_segmamba/projection.py": "04279a0115259e9e0b4217a6928a56ad1fccca42be8aa18159b8bed625805f0d",
+    "monai/networks/blocks/dynunet_block.py": "920f0d3532f89c1aaccba801731992e5908fc6585633f881d01cb24d0e007cfb",
+    "monai/inferers/inferer.py": "456f073ff5f4d7b656b6b1b9f32dbfd011fdb85f3b1e1b8d97b29632a444414d",
+    "monai/inferers/utils.py": "765a17b5063fcc8fe1fbfa69a09d8ffb48a3f63daf095122ab95722f593e06cd",
+    "/home/hzh/hwh/SegMamba/科研文档/experiments/B/brats2020/2026-12-16-BraTS2020首级四分之一序列验证/quarter.py": "a003828066442843f83649688c9e5b4bdf6d885efd2e433b7d1783972c5cc53e",
+    "/home/hzh/hwh/SegMamba/科研文档/experiments/B/brats2020/2026-12-16-BraTS2020跨窗共享冻结验证/run.py": "ec1f55b79259d989f5f2ff3d3ac9e664546f7a48997f1c205ff7917a14c7706a",
+    "/home/hzh/hwh/SegMamba/科研文档/experiments/B/brats2020/2026-12-16-BraTS2020固定八窗与补窗诊断/pilot.py": "8732fb9ac0575ff4adafba6313157498a2824b0dcaccee64b28ab16201abe7f4",
+    "/home/hzh/hwh/SegMamba/科研文档/experiments/B/brats2020/2026-12-15-BraTS2020真实自适应推理验证/benchmark.py": "c73f51c78598e12dc65e495ae5c8c941803d397c2ad6d4ff4a759a367f8e9108",
+    "/home/hzh/hwh/SegMamba/科研文档/experiments/B/brats2020/2026-12-15-BraTS2020预测熵跨年复核/infer_transfer.py": "ad5b9c54a8b6bd4243b47748c982516844d75f553f9d14b0c3d2cd06366edcbe",
+    "/home/hzh/hwh/SegMamba/科研文档/experiments/B/brats2021/2026-12-15-BraTS2021固定预算滑窗验证/infer.py": "4f8dc07aafc11ce5c89f7c0c40b60f81962f0f663160d0b9bafeb5288bee2063",
+    "/home/hzh/anaconda3/envs/hwh-segmanba/lib/python3.8/site-packages/mamba_ssm/modules/mamba_simple.py": "af8de8b2537adebd8b54e5090ce3da190ee53f46d043e88fb15a65a58beff556",
+    "/home/hzh/hwh/SegMamba/科研文档/experiments/B/cross-dataset/2026-12-17-深层特征分解与首级选择两年验证/run_vscan.py": "cbcfbd6e6f7309a319b48a5418a497cd6f959a462a2a1e212a996d1a0816378c",
+    "/home/hzh/hwh/SegMamba/科研文档/experiments/B/cross-dataset/2026-12-17-深层特征分解与首级选择两年验证/registration.txt": "1dfdf6475bde1d12ada9a964018bb4fe9c4d2a8fe3a79dde1ef816004f0e4600",
+    "/home/hzh/hwh/SegMamba/科研文档/experiments/B/cross-dataset/2026-12-17-深层特征分解与首级选择两年验证/guard.py": "be128e0a081bc67f1378428f4cde713f6bf1f6376306b1ce43d96545f0e81865",
+    "/home/hzh/hwh/SegMamba/科研文档/experiments/B/cross-dataset/2026-12-17-深层特征分解与首级选择两年验证/idle.py": "e2d0474fd3f424eaa3706bd5905b817f1eda0162640cc9f09db417387d4f406a",
+    "/home/hzh/hwh/SegMamba/科研文档/experiments/B/cross-dataset/2026-12-17-深层特征分解与首级选择两年验证/design.py": "793d3d176175360bc2f079276e5f51524aa245f174e3ff253e3d282089d94bbc",
+    "/home/hzh/hwh/SegMamba/科研文档/experiments/A/brats2021/2026-12-17-BraTS2021深层残差子空间压缩先导/subspace.py": "9e702203b5fc1c1236f40bb65d37a33ac76b2da525f57ea0b0db1b66544cb389",
+    "/home/hzh/hwh/SegMamba/科研文档/experiments/B/cross-dataset/2026-12-17-按预测差异上界选择首级扫描/dice_bound.py": "8993986e11d56231161bb3634913abd9abbf8f97f50b891659aeed1e8dd19053",
+    "/home/hzh/hwh/SegMamba/科研文档/experiments/B/brats2020/2026-12-17-BraTS2020原版及旁路直接跳层对照/protocol.json": "23f8083c2eaaa872ba10ad0726e2ea8fde78e914dff8a7f68f73f8aaf5514c0f",
+    "/home/hzh/hwh/datasets/cache/BraTS2020/BraTS20_Training_001/image.npy": "da794a6f72f2da9426c46822442dcbc84a4b49ee86fafb670fe6951405020c97",
+    "/home/hzh/hwh/datasets/cache/BraTS2020/BraTS20_Training_043/image.npy": "7b65f97bbf0cfe31723e1d52460ab0201ebdfac63db744baff1a281082441876",
+    "/home/hzh/hwh/datasets/cache/BraTS2020/BraTS20_Training_085/image.npy": "3a64af2326fb1d062459b7fbb2d174a91342d30240a17a7f3434440928b85998",
+    "/home/hzh/hwh/datasets/cache/BraTS2020/BraTS20_Training_136/image.npy": "f5add7c35d16a137ba33cbac2f666c4b5d4721968cfd862992b83cad55839f20",
+    "/home/hzh/hwh/datasets/cache/BraTS2020/BraTS20_Training_182/image.npy": "c3bdb5ba757cfc85272860b85aa2a3b449a1202b4d3dd17926990c825044d88f",
+    "/home/hzh/hwh/datasets/cache/BraTS2020/BraTS20_Training_237/image.npy": "f117a4b979c03fc28f38b95393a8e179c35837ea4f262b49108582b7d7f08c32",
+    "/home/hzh/hwh/datasets/cache/BraTS2020/BraTS20_Training_286/image.npy": "8742d573902a828efae3fe72102ea9e96750aba0f6e7a5941ccb01ca9295b62c",
+    "/home/hzh/hwh/datasets/cache/BraTS2020/BraTS20_Training_333/image.npy": "0a928061a602f66c6a95d07ef13814e97167240691eca78105dd07bd81da0a29",
+    "/home/hzh/hwh/datasets/cache/BraTS2020/BraTS20_Training_002/image.npy": "983c06dc5424f78d874865fafae34f369de55bb3f49ddeb291a46cbc079793fd",
+    "/home/hzh/hwh/datasets/cache/BraTS2020/BraTS20_Training_044/image.npy": "19bb4b5390fdecbfca0b65a616933e9a59bcce05260647c22be502f1b34fe91a",
+    "/home/hzh/hwh/datasets/cache/BraTS2020/BraTS20_Training_087/image.npy": "0b985ba42c12197a04a3133465f8976d7ccb7d96c70eb4bdcb4f8d699addb82e",
+    "/home/hzh/hwh/datasets/cache/BraTS2020/BraTS20_Training_137/image.npy": "3400b0666d8b96545f8f2fe4342b96bf86dfce5efb78da1b7f990fb575f59c86",
+    "/home/hzh/hwh/datasets/cache/BraTS2020/BraTS20_Training_184/image.npy": "9441d8fbf82c34b9b4567b16d8affb0c51b4595e69f1c82f3d85236b1bd1ced4",
+    "/home/hzh/hwh/datasets/cache/BraTS2020/BraTS20_Training_239/image.npy": "1430a7808858a09abb8f89eef33f1e68a9263dbdbbb04f7729824bc385c2bc7d",
+    "/home/hzh/hwh/datasets/cache/BraTS2020/BraTS20_Training_287/image.npy": "b483b9ffa8233ecded55444c2e0b65978023e4ebb6735631cdf71420fa8c78d2",
+    "/home/hzh/hwh/datasets/cache/BraTS2020/BraTS20_Training_334/image.npy": "1e34c3179e92264b97f864235666337143d1dd76e66d97cec7c32f49ded570e1"
+  },
+  "grid": [
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      64
+    ],
+    [
+      0,
+      0,
+      112
+    ],
+    [
+      0,
+      64,
+      0
+    ],
+    [
+      0,
+      64,
+      64
+    ],
+    [
+      0,
+      64,
+      112
+    ],
+    [
+      0,
+      112,
+      0
+    ],
+    [
+      0,
+      112,
+      64
+    ],
+    [
+      0,
+      112,
+      112
+    ],
+    [
+      27,
+      0,
+      0
+    ],
+    [
+      27,
+      0,
+      64
+    ],
+    [
+      27,
+      0,
+      112
+    ],
+    [
+      27,
+      64,
+      0
+    ],
+    [
+      27,
+      64,
+      64
+    ],
+    [
+      27,
+      64,
+      112
+    ],
+    [
+      27,
+      112,
+      0
+    ],
+    [
+      27,
+      112,
+      64
+    ],
+    [
+      27,
+      112,
+      112
+    ]
+  ],
+  "gpu": "NVIDIA RTX 6000 Ada Generation",
+  "uuid": "GPU-feb6d3a8-332d-85f3-e204-46e40dea1ffd",
+  "initial": "4040828, 426 MiB",
+  "pid": 131994,
+  "threads": 4,
+  "registration": "1dfdf6475bde1d12ada9a964018bb4fe9c4d2a8fe3a79dde1ef816004f0e4600",
+  "torch": "2.0.1+cu118",
+  "cuda": "11.8",
+  "cudnn": 8907,
+  "python": "3.8.20 (default, Oct  3 2024, 15:24:27) \n[GCC 11.2.0]",
+  "monai": "0+unknown",
+  "warmup": 1,
+  "driver": "595.71.05",
+  "head": "775c28f7391528b19cc61998161993edcdfcc11d",
+  "collect_or_load_s": 19.459667923976667,
+  "fit": [
+    {
+      "rank": 96,
+      "objective_retained": 0.9381563982544595,
+      "variance_error": 0.06184360174554029,
+      "standardized_error": 0.09970653290475423,
+      "weight_error": 0.8609490933314932
+    },
+    {
+      "rank": 112,
+      "objective_retained": 0.9547658309665104,
+      "variance_error": 0.04523416903348983,
+      "standardized_error": 0.07680826127465698,
+      "weight_error": 0.8443047025412707
+    }
+  ],
+  "factor_s": 0.9751874699722975,
+  "factor_sha": {
+    "conv1.0.weight": "44f0444c89334c0369db66f95c9e98e7cb07dedd561bb3cd6b3b5ef0fac09f02",
+    "conv1.1.weight": "1d0eb9922bee2ff0f432ff52224c17a2fabd2a93a82f18994ee13a3f733a2ded",
+    "conv2.0.weight": "1d40c9eb7328f9560f011d32773770be38da8d4001cedc1c003f3088331d1ba0",
+    "conv2.1.weight": "feed0b97f77428e1dd70533dc7d190560b0d2aba1d17e6cd8ba7ae34c7bdd369",
+    "conv3.conv.weight": "e8209522d124925890850796b6564d19eb77e58b7d4fc9cca5d7a7d684fd8b12"
+  },
+  "moments_sha": "5514e278d6f5ace6a531d54968d775a896e4b2fff72069e0129fc0d5373b695b",
+  "variants": {
+    "O": {
+      "parameters": 67416196,
+      "state_bytes": 269664784
+    },
+    "V": {
+      "parameters": 47005828,
+      "state_bytes": 188023312
+    },
+    "VP4": {
+      "parameters": 47005828,
+      "state_bytes": 188023312
+    },
+    "VI": {
+      "parameters": 47005828,
+      "state_bytes": 188023312
+    }
+  },
+  "scan_s": 42.531356361927465,
+  "lock_sha": "f4d8d8b6345fbcd992185dd16ea2cd55327454f1434a76d5893c40f943de2b73",
+  "started": "2026-12-17T03:46:14.947464+00:00"
+}

@@ -1,0 +1,213 @@
+"""Pre-registered comparisons for fixed weights. Percent Dice, mm HD95, seconds."""
+import csv
+from pathlib import Path
+import sys
+
+import numpy as np
+
+from design import ARMS, PAIRS, PARENTS, REPLAY, QUARTER, HERE, order
+from score_transfer import PREV, REGIONS, data, metrics, digest, read
+from summarize_residual import export, describe, interval, FIELDS
+
+
+def median_effect(x):
+    return dict(median=float(np.median(x)), ci95=interval(x,np.median),
+                positive=int((x>0).sum()), zero=int((x==0).sum()), negative=int((x<0).sum()))
+
+
+def interaction(col):
+    return (col('AB')-col('A')) - (col('B')-col('O'))
+
+
+def fidelity(changes, ids):
+    out = {}
+    for parent, (_,p,d) in PARENTS.items():
+        def count(k, f='changed'):
+            return np.array([changes[c][k+'-'+parent][f] for c in ids])
+        v,w = count(p),count(d)
+        keep = w>0
+        result = dict(saved=median_effect(w-v), valid=int(keep.sum()),
+                      relative=median_effect(100*(1-v[keep]/w[keep])) if keep.any() else None)
+        for k in [p,d]:
+            a,b,e = (count(k,f) for f in ('corrected','damaged','both_wrong'))
+            assert np.array_equal(count(k), a+b+e)
+            result[k] = dict(changed_median=float(np.median(count(k))), changed_total=int(count(k).sum()),
+                             corrected=int(a.sum()), damaged=int(b.sum()), both_wrong=int(e.sum()),
+                             net_corrected=median_effect(a-b))
+        out[parent] = result
+    return out
+
+
+def group(db, ids, full=False):
+    def col(k,f):
+        return np.array([db[c][k][f] for c in ids])
+    def who(keep):
+        return [c for c,v in zip(ids,keep) if v]
+    target = col('O','target')
+    positive = target>0
+    levels, comparisons = {}, {}
+    for k in ARMS:
+        assert np.array_equal(target,col(k,'ET_target'))
+        n,tp = col(k,'ET_voxels'),col(k,'ET_tp')
+        levels[k] = {f:float(col(k,f).mean()) for f in FIELDS}
+        levels[k].update(empty=who(positive & (n==0)), nonempty_zero=who(positive & (n>0) & (tp==0)),
+                         fp_cases=who((~positive) & (n>0)), fp_voxels=int(n[~positive].sum()),
+                         recall=float(100*np.mean(tp[positive]/target[positive])) if positive.any() else None)
+    for a,b in PAIRS:
+        change = {f:col(a,f)-col(b,f) for f in FIELDS}
+        res = {f:describe(x,ids,f.endswith('_dice')) for f,x in change.items()}
+        res['drops'] = who(change['macro_dice'] < -1)
+        res['gains'] = who(change['macro_dice'] > 1)
+        if full:
+            res['common'] = {}
+            for r in REGIONS:
+                va,vb = col(a,r+'_voxels'),col(b,r+'_voxels')
+                keep = (col(a,r+'_target')>0) & (va>0) & (vb>0)
+                sub = who(keep)
+                item = dict(n=len(sub), lost=who((vb>0)&(va==0)), new=who((vb==0)&(va>0)))
+                for m in ('dice','hd95_mm'):
+                    if sub:
+                        item[m] = describe(change[r+'_'+m][keep],sub,m=='dice')
+                res['common'][r] = item
+        comparisons[a+'-'+b] = res
+    diff = {f:describe(interaction(lambda k:col(k,f)),ids,f.endswith('_dice')) for f in FIELDS}
+    return dict(n=len(ids),positive=int(positive.sum()),levels=levels,pairs=comparisons,interaction=diff)
+
+
+def time_summary(meta,root):
+    records,rows,snapshots = {},[],set()
+    replay, repeat = {},{}
+    for i,c in enumerate(meta['cases']):
+        rec = records[c] = read(root/'runs'/(c+'.json'))
+        first = order(i)
+        again = c in meta['repeated']
+        assert rec['case']==c and rec['orders']==([first,first[::-1]] if again else [first])
+        assert len(rec['runs'])==len(rec['orders'])
+        assert set(rec['replay'])==set(REPLAY)
+        assert set(rec['repeat_diff'])==(set(ARMS) if again else set())
+        replay.update({c+'_'+k:v for k,v in rec['replay'].items()})
+        repeat.update({c+'_'+k:v for k,v in rec['repeat_diff'].items()})
+        snapshots.update([rec['before'],rec['after']])
+        for j,(trial,seq) in enumerate(zip(rec['runs'],rec['orders']),1):
+            assert list(trial)==seq
+            for pos,k in enumerate(seq,1):
+                assert trial[k]['seconds']>0 and trial[k]['peak']>0
+                rows.append(dict(case=c,round=j,method=k,position=pos,**trial[k]))
+    assert len(rows)==378 and len(replay)==165 and len(repeat)==48
+    export(root/'timing.csv',rows)
+
+    def trial(cases,rounds):
+        def seconds(k):
+            return np.array([np.mean([records[c]['runs'][j][k]['seconds'] for j in rounds]) for c in cases])
+        values = {k:seconds(k) for k in ARMS}
+        levels = {}
+        for k,t in values.items():
+            peak = max(records[c]['runs'][j][k]['peak'] for c in cases for j in rounds)
+            levels[k] = dict(median=float(np.median(t)),p90=float(np.percentile(t,90)),
+                             total=float(t.sum()),peak_gib=peak/2**30)
+        effects,gains = {},{}
+        for a,b in PAIRS:
+            x,y = values[a],values[b]
+            key = a+'-'+b
+            gains[key] = 100*(1-x/y)
+            effects[key] = dict(median_effect(gains[key]),total_gain=float(100*(1-x.sum()/y.sum())),
+                                seconds_saved=median_effect(y-x))
+        return dict(n=len(cases),levels=levels,pairs=effects,
+                    interaction_pp=median_effect(gains['AB-A']-gains['B-O']),
+                    interaction_seconds_saved=median_effect(-interaction(values.get)))
+    repeated = meta['repeated']
+    return dict(first=trial(meta['cases'],[0]),repeat_first=trial(repeated,[0]),
+                repeat_reverse=trial(repeated,[1]),repeated_mean=trial(repeated,[0,1]),
+                snapshots=sorted(snapshots),replayed=len(replay),replay_diff={k:v for k,v in replay.items() if v},
+                repeated=len(repeat),repeat_diff={k:v for k,v in repeat.items() if v})
+
+
+def check(q,t,a,b,speed):
+    key = a+'-'+b
+    x,y = t['levels'][a],t['levels'][b]
+    d = q['pairs'][key]
+    gates = dict(speed=t['pairs'][key]['median']>=speed, total=x['total']<y['total'],
+                 p90=x['p90']<=y['p90'], peak=x['peak_gib']<=y['peak_gib']+.25)
+    for r in ('macro',)+REGIONS:
+        gates[r+'_dice'] = d[r+'_dice']['mean']>=-.5
+        gates[r+'_hd95'] = d[r+'_hd95_mm']['mean']<=(.25 if r=='macro' else .50)
+    for f in ('empty','nonempty_zero','fp_cases'):
+        gates[f] = len(q['levels'][a][f])<=len(q['levels'][b][f])
+    return gates
+
+
+def assess(s,meta):
+    q,t = s['all'],s['time']['first']
+    results = {}
+    for a,b,speed in [('B','O',10),('AB','A',10),('AB','O',20)]:
+        gates = check(q,t,a,b,speed)
+        key = a+'-'+b
+        if key=='AB-O':
+            gates['parameters'] = meta['A']['parameters']<=.70*meta['original']['parameters']
+        results[key] = dict(passed=all(gates.values()),gates=gates,
+                            old_hd95=q['pairs'][key]['macro_hd95_mm']['mean']<=0)
+    for parent,(_,p,d) in PARENTS.items():
+        key = p+'-'+d
+        diff = q['pairs'][key]
+        results[key] = dict(fewer_changes=s['fidelity'][parent]['saved']['ci95'][0]>0,
+                            dice_ci=diff['macro_dice']['ci95'][0]>0,
+                            hd95=diff['macro_hd95_mm']['mean']<=0,
+                            remaining_dice=s['remaining']['pairs'][key]['macro_dice']['mean']>0,
+                            note='Also inspect single-case empty-mask effects before claiming accuracy gain.')
+    return results
+
+
+def main(root):
+    meta, old = read(root/'protocol.json'),read(QUARTER/'protocol.json')
+    ids = meta['cases']
+    assert meta['methods']==ARMS and ids==meta['val']==meta['timed']==old['cases']
+    assert meta['registration']==digest(HERE/'registration.txt')
+    assert meta['repeated']==ids[::7] and len(ids)==len(set(ids))==55
+    assert read(root/'complete.json')['cases']==55
+    for k in ('pilot','grid','manifest'):
+        assert meta[k]==old[k]
+    with (QUARTER/'paired.csv').open() as f:
+        prev = {r['case']:r for r in csv.DictReader(f)}
+    assert list(prev)==ids
+    results,changes,sd,sha = {},{},{},{}
+    for c in ids:
+        rec = read(root/'scores'/(c+'.json'))
+        if not sha:
+            sha = rec['sources']
+        assert sha==rec['sources'] and c==rec['case']
+        results[c],changes[c] = rec['scores'],rec['changes']
+        assert int(prev[c]['G_target'])==results[c]['O']['target']
+        for k in ARMS:
+            assert digest(root/k/(c+'.nii.gz'))==rec['masks_sha256'][k]
+        sd[c] = dict(case=c,max_error=rec['max_hd95_error'],**rec['surfaces'])
+    for p in [HERE/'score_transfer.py',HERE/'design.py',PREV/'score_residual.py',PREV/'check_surfaces.py',
+              Path(metrics.__file__),Path(data.__file__),root/'protocol.json']:
+        assert sha[p.name]==digest(p)
+    groups = {key:[c for c in ids if int(prev[c][key])] for key in ('pilot','low','small')}
+    groups['remaining'] = [c for c in ids if c not in groups['pilot']]
+    groups['positive'] = [c for c in ids if results[c]['O']['target']>0]
+    assert list(map(len,groups.values()))==[16,11,25,39,50]
+    export(root/'paired.csv',[dict(case=c,small=int(prev[c]['small']),low=int(prev[c]['low']),
+        pilot=int(prev[c]['pilot']),**{k+'_'+f:v for k in ARMS for f,v in results[c][k].items()}) for c in ids])
+    export(root/'changes.csv',[dict(case=c,**{k+'_'+f:v for k,obj in changes[c].items()
+                                             for f,v in obj.items()}) for c in ids])
+    export(root/'surfaces.csv',list(sd.values()))
+    report = dict(all=group(results,ids,True),time=time_summary(meta,root),fidelity=fidelity(changes,ids))
+    for label,cases in groups.items():
+        report[label] = group(results,cases)
+    report['sensitivity'] = {}
+    for omit in [('086',),('298',),('281',),('086','298','281')]:
+        keep = [c for c in ids if c[-3:] not in omit]
+        assert len(keep)==55-len(omit)
+        report['sensitivity']['_'.join(omit)] = {
+            a+'-'+b:{f:float(np.mean([results[c][a][f]-results[c][b][f] for c in keep])) for f in FIELDS}
+            for a,b in PAIRS}
+    report['criteria'] = assess(report,meta)
+    report['sources'] = dict(sha,script=digest(Path(__file__)),group_input=digest(QUARTER/'paired.csv'),
+                             helpers=digest(PREV/'summarize_residual.py'))
+    data.write_json(root/'summary.json', report)
+    print(report['criteria'],report['time']['replay_diff'],report['time']['repeat_diff'])
+
+
+if __name__=='__main__':
+    main(Path(sys.argv[1]))

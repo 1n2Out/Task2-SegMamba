@@ -1,0 +1,194 @@
+{
+  "deep": [
+    "BraTS2021_00000",
+    "BraTS2021_00230",
+    "BraTS2021_00440",
+    "BraTS2021_00657",
+    "BraTS2021_01036",
+    "BraTS2021_01191",
+    "BraTS2021_01359",
+    "BraTS2021_01518"
+  ],
+  "scan": [
+    "BraTS2021_00002",
+    "BraTS2021_00124",
+    "BraTS2021_00233",
+    "BraTS2021_00327",
+    "BraTS2021_00444",
+    "BraTS2021_00557",
+    "BraTS2021_00663",
+    "BraTS2021_00787",
+    "BraTS2021_01045",
+    "BraTS2021_01116",
+    "BraTS2021_01198",
+    "BraTS2021_01289",
+    "BraTS2021_01370",
+    "BraTS2021_01453",
+    "BraTS2021_01529",
+    "BraTS2021_01605"
+  ],
+  "files": {
+    "results/brats2021/analysis/2026-12-17-vscan-r2/protocol.json": "6694327e07ad0eabf387b49e0fe97c3e73afa80bd2c7d2e8d8f932c9cd75b1c6",
+    "results/brats2021/segmamba-baseline/best.pth": "56c3866c00d97f768d815fabbb9c87e82c5ab6088545dde0790ee865910a3882",
+    "/home/hzh/hwh/datasets/cache/BraTS2021/BraTS2021_00000/image.npy": "56af7d58dba1140b71f34a7802b3ab2e772f40a02a51311ff70db6ccdfd58236",
+    "/home/hzh/hwh/datasets/cache/BraTS2021/BraTS2021_00230/image.npy": "5fe7ea625e259b90b8b1877e287ccd690a0a056cbe3f50a68ce00df53512ce58",
+    "/home/hzh/hwh/datasets/cache/BraTS2021/BraTS2021_00440/image.npy": "fcf5fa7bfdb8a3a37b4a0e720d88a9cba13bd591071c0ac27fc004ac1a669233",
+    "/home/hzh/hwh/datasets/cache/BraTS2021/BraTS2021_00657/image.npy": "c498c8182057b9267f2ef43492785a3ae11b100b8f837d3de24c0c0b3e1d78b9",
+    "/home/hzh/hwh/datasets/cache/BraTS2021/BraTS2021_01036/image.npy": "ec137d9edae8b72514191a98e5b5c59dc026842a8ecc369bee7599b74a666504",
+    "/home/hzh/hwh/datasets/cache/BraTS2021/BraTS2021_01191/image.npy": "752a22a52868a820c6268921117e48c8b9b2b4b29cfaf999b0a70ffd2056ec73",
+    "/home/hzh/hwh/datasets/cache/BraTS2021/BraTS2021_01359/image.npy": "4b2642798f52aba9087e3c6cf3cb7be72d9e1fa820510891eb58eae970350025",
+    "/home/hzh/hwh/datasets/cache/BraTS2021/BraTS2021_01518/image.npy": "785095078f1b9881ed29b684fae6b28b1d6f1284935bfa978ead7ec3a31da983",
+    "/home/hzh/hwh/datasets/cache/BraTS2021/BraTS2021_00002/image.npy": "eea3dc8e76508bd4aeb1437ee11ec1aa53ef0bfb8b7d81467f5bcf0be45d2155",
+    "/home/hzh/hwh/datasets/cache/BraTS2021/BraTS2021_00124/image.npy": "43e3e6ae8248a869ce0dad1323ea07e05d4b6cdf2daf1ff19ae2a6119ffbab2e",
+    "/home/hzh/hwh/datasets/cache/BraTS2021/BraTS2021_00233/image.npy": "4813830ddf7040bf455595a6690b51edb69f47e049f96c20ed941689d5771668",
+    "/home/hzh/hwh/datasets/cache/BraTS2021/BraTS2021_00327/image.npy": "e954b03b8101a576e438c58c01bd56c1b5d528134380bdb99a4f34a6d7562226",
+    "/home/hzh/hwh/datasets/cache/BraTS2021/BraTS2021_00444/image.npy": "4d43022ca538becd7db9e59147a407e97885e52877657cc9885369ac259d7499",
+    "/home/hzh/hwh/datasets/cache/BraTS2021/BraTS2021_00557/image.npy": "5c7150b7933445378dbff361a70ed1084da5e672826bee96ee85427a825f5775",
+    "/home/hzh/hwh/datasets/cache/BraTS2021/BraTS2021_00663/image.npy": "ea86a0bb4647ede9da59070faf050f3a725adfbd0de75af854a2251eb1816c8f",
+    "/home/hzh/hwh/datasets/cache/BraTS2021/BraTS2021_00787/image.npy": "353bab436daebfc05d4fa66c1e3c1c92a12d91027f147410c398e3b90a098982",
+    "/home/hzh/hwh/datasets/cache/BraTS2021/BraTS2021_01045/image.npy": "6e328ed54a8272c3094dc1dc57e6d19371efbdab9f54259d328a9dc4f3b70109",
+    "/home/hzh/hwh/datasets/cache/BraTS2021/BraTS2021_01116/image.npy": "041353e36f3a54f20bb5adab92adf500b9610a92e34e52048e2089e5fe1072df",
+    "/home/hzh/hwh/datasets/cache/BraTS2021/BraTS2021_01198/image.npy": "7ba83c035b3c8387f59ae0258603876bff34321c051063f08393d85fb27477dd",
+    "/home/hzh/hwh/datasets/cache/BraTS2021/BraTS2021_01289/image.npy": "34bde57fff20fe50a3c30d8682872b85450afd7343c0d3c15fab516610ef4f1f",
+    "/home/hzh/hwh/datasets/cache/BraTS2021/BraTS2021_01370/image.npy": "93ce2ca298fe53a7d3d21d1b4ec3c3c4ef58eeddc95866a8e1f232ba59ec7aef",
+    "/home/hzh/hwh/datasets/cache/BraTS2021/BraTS2021_01453/image.npy": "e2b16420ee88f55e35cfca3629912f245e6c8acb932127baa6e0cd490a2b537f",
+    "/home/hzh/hwh/datasets/cache/BraTS2021/BraTS2021_01529/image.npy": "90347600bb4eb2ed361cf6d80167fd68d56415c38a8b323727bd2cd99b681096",
+    "/home/hzh/hwh/datasets/cache/BraTS2021/BraTS2021_01605/image.npy": "19059a68d7cf41fe3685bf3504d5cde57573423b6e47cc3871ddf3448547c24a"
+  },
+  "grid": [
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      64
+    ],
+    [
+      0,
+      0,
+      112
+    ],
+    [
+      0,
+      64,
+      0
+    ],
+    [
+      0,
+      64,
+      64
+    ],
+    [
+      0,
+      64,
+      112
+    ],
+    [
+      0,
+      112,
+      0
+    ],
+    [
+      0,
+      112,
+      64
+    ],
+    [
+      0,
+      112,
+      112
+    ],
+    [
+      27,
+      0,
+      0
+    ],
+    [
+      27,
+      0,
+      64
+    ],
+    [
+      27,
+      0,
+      112
+    ],
+    [
+      27,
+      64,
+      0
+    ],
+    [
+      27,
+      64,
+      64
+    ],
+    [
+      27,
+      64,
+      112
+    ],
+    [
+      27,
+      112,
+      0
+    ],
+    [
+      27,
+      112,
+      64
+    ],
+    [
+      27,
+      112,
+      112
+    ]
+  ],
+  "factors": {
+    "W": [
+      {
+        "w": "c5ac9256452d4a976ba1ee5f0a03b7a3ac926cd1fbc542004d22ba477e110b62",
+        "u": "f19ea77216b24729ab652fd26aa7300410d3e6563bde6611af3e725a75f156f8",
+        "rank": 96,
+        "retained": 0.7257754468876365
+      },
+      {
+        "w": "4fc363ba96f9fd90f56608699528c8442ee35caff1d258f0a9fae2608a53df04",
+        "u": "d2326263142f922b15c46767b7f103dc516d144e3774efef96b3f8e67f779566",
+        "rank": 112,
+        "retained": 0.7335560348458589
+      }
+    ],
+    "G": [
+      {
+        "w": "6dd32253b9928f223a0a478bd0890a317c7bf843266d2c7b0d612c2595a40df8",
+        "u": "2b8f2a835671f1ece75b70c16c8cc214025aaf645f141501ec7462c6d18c44e0",
+        "rank": 96,
+        "retained": 0.9576590720296779
+      },
+      {
+        "w": "b2e4622a48487e303f0a89458389e9fe63d1077dcd9833469501b955935bb8a5",
+        "u": "8481b63ed7deaf01b43a58582ba9f2b9f3b7b4b0a9729f7778332b18aa88c046",
+        "rank": 112,
+        "retained": 0.9702254274090389
+      }
+    ],
+    "V": [
+      {
+        "w": "46e91f27b7a0e575645aab66a2b663fb2b0eea3da626febdc9a00fbfc06198ef",
+        "u": "ac929ff8c3d6e502c91558d72baf7ac6a7b946ea58e618b4e14a0cee9a454954",
+        "rank": 96,
+        "retained": 0.9576639877962088
+      },
+      {
+        "w": "db58db90975b5069e633dc57b7ccf7aaaaf54a5e0d03454c6c0e740ebe38e936",
+        "u": "9e8e981a1ba3e95e15371ec17ca814c7b7f1ca56e78dc73d5504e356bf1f1712",
+        "rank": 112,
+        "retained": 0.9702334631330446
+      }
+    ]
+  }
+}

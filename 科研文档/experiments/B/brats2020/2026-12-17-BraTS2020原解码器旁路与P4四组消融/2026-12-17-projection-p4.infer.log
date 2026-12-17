@@ -1,0 +1,68 @@
+2026-12-17 10:24:53.522474: I tensorflow/core/platform/cpu_feature_guard.cc:182] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+2026-12-17 10:24:54.106017: W tensorflow/compiler/tf2tensorrt/utils/py_utils.cc:38] TF-TRT Warning: Could not find TensorRT
+/home/hzh/anaconda3/envs/hwh-segmanba/lib/python3.8/site-packages/torchvision/datapoints/__init__.py:12: UserWarning: The torchvision.datapoints and torchvision.transforms.v2 namespaces are still Beta. While we do not expect major breaking changes, some APIs may still change according to user feedback. Please submit any feedback you may have in this issue: https://github.com/pytorch/vision/issues/6753, and you can also check out https://github.com/pytorch/vision/issues/7319 to learn more about the APIs that we suspect might involve future changes. You can silence this warning by calling torchvision.disable_beta_transforms_warning().
+  warnings.warn(_BETA_TRANSFORMS_WARNING)
+/home/hzh/anaconda3/envs/hwh-segmanba/lib/python3.8/site-packages/torchvision/transforms/v2/__init__.py:54: UserWarning: The torchvision.datapoints and torchvision.transforms.v2 namespaces are still Beta. While we do not expect major breaking changes, some APIs may still change according to user feedback. Please submit any feedback you may have in this issue: https://github.com/pytorch/vision/issues/6753, and you can also check out https://github.com/pytorch/vision/issues/7319 to learn more about the APIs that we suspect might involve future changes. You can silence this warning by calling torchvision.disable_beta_transforms_warning().
+  warnings.warn(_BETA_TRANSFORMS_WARNING)
+/home/hzh/anaconda3/envs/hwh-segmanba/lib/python3.8/site-packages/torch/_utils.py:776: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.  To access UntypedStorage directly, use tensor.untyped_storage() instead of tensor.storage()
+  return self.fget.__get__(instance, owner)()
+CPU checked 55 {'O': {'parameters': 67416196, 'state_bytes': 269664784}, 'P4': {'parameters': 67416196, 'state_bytes': 269664784}, 'E': {'parameters': 43528324, 'state_bytes': 174113296}, 'EP4': {'parameters': 43528324, 'state_bytes': 174113296}} {'operation': 'encoder5_projection_bypass', 'optimizer_updates': 0, 'removed_state_keys': ['encoder5.layer.conv1.conv.weight', 'encoder5.layer.conv2.conv.weight'], 'retained_state_keys_exact': 289, 'parameters_before': 67416196, 'parameters_after': 43528324, 'parameters_removed': 23887872, 'parent_loaded_strictly': True}
+START 2026-12-17T02:24:58.642953+00:00 GPU-feb6d3a8-332d-85f3-e204-46e40dea1ffd NVIDIA RTX 6000 Ada Generation
+Warmup complete 2026-12-17T02:25:07.012556+00:00
+1 BraTS20_Training_011 [1.725, 1.721, 1.38, 1.375] {'P4': 0, 'EP4': 0, 'E': 0, 'O': 0} {'O': 2, 'P4': 1} 2026-12-17T02:25:20.627574+00:00
+2 BraTS20_Training_026 [1.735, 1.727, 1.391, 1.377] {} {'P4': 10, 'O': 12} 2026-12-17T02:25:28.004734+00:00
+3 BraTS20_Training_027 [1.734, 1.725, 1.389, 1.38] {} {'P4': 7, 'O': 7} 2026-12-17T02:25:35.350629+00:00
+4 BraTS20_Training_035 [1.738, 1.732, 1.401, 1.394] {} {'O': 6, 'P4': 12} 2026-12-17T02:25:42.912740+00:00
+5 BraTS20_Training_054 [1.747, 1.735, 1.39, 1.4] {} {'O': 5, 'P4': 6} 2026-12-17T02:25:50.615989+00:00
+6 BraTS20_Training_056 [1.747, 1.743, 1.402, 1.394] {} {'P4': 2, 'O': 4} 2026-12-17T02:25:58.245775+00:00
+7 BraTS20_Training_066 [1.747, 1.743, 1.409, 1.396] {} {'P4': 4, 'O': 3} 2026-12-17T02:26:05.953171+00:00
+8 BraTS20_Training_067 [1.75, 1.745, 1.406, 1.415] {'E': 0, 'P4': 0, 'O': 0, 'EP4': 0} {'O': 2, 'P4': 3} 2026-12-17T02:26:20.249002+00:00
+9 BraTS20_Training_073 [1.755, 1.749, 1.411, 1.401] {} {'O': 4, 'P4': 3} 2026-12-17T02:26:27.964989+00:00
+10 BraTS20_Training_075 [1.756, 1.761, 1.423, 1.4] {} {'P4': 9, 'O': 8} 2026-12-17T02:26:35.723127+00:00
+11 BraTS20_Training_078 [1.759, 1.75, 1.423, 1.412] {} {'P4': 4, 'O': 8} 2026-12-17T02:26:43.456780+00:00
+12 BraTS20_Training_081 [1.752, 1.751, 1.414, 1.415] {} {'O': 2, 'P4': 2} 2026-12-17T02:26:51.269904+00:00
+13 BraTS20_Training_086 [1.766, 1.75, 1.406, 1.399] {} {'O': 5, 'P4': 7} 2026-12-17T02:26:58.778731+00:00
+14 BraTS20_Training_090 [1.761, 1.755, 1.422, 1.403] {} {'P4': 2, 'O': 3} 2026-12-17T02:27:06.547024+00:00
+15 BraTS20_Training_092 [1.76, 1.756, 1.422, 1.41] {'O': 0, 'E': 0, 'EP4': 0, 'P4': 0} {'P4': 7, 'O': 6} 2026-12-17T02:27:20.928193+00:00
+16 BraTS20_Training_100 [1.761, 1.752, 1.423, 1.421] {} {'O': 9, 'P4': 12} 2026-12-17T02:27:28.697896+00:00
+17 BraTS20_Training_101 [1.767, 1.756, 1.419, 1.409] {} {'O': 5, 'P4': 6} 2026-12-17T02:27:36.570832+00:00
+18 BraTS20_Training_104 [1.766, 1.765, 1.42, 1.404] {} {'P4': 4, 'O': 3} 2026-12-17T02:27:44.301924+00:00
+19 BraTS20_Training_107 [1.767, 1.758, 1.427, 1.423] {} {'P4': 3, 'O': 3} 2026-12-17T02:27:52.046787+00:00
+20 BraTS20_Training_121 [1.763, 1.757, 1.42, 1.425] {} {'O': 8, 'P4': 9} 2026-12-17T02:27:59.837870+00:00
+21 BraTS20_Training_144 [1.771, 1.761, 1.417, 1.414] {} {'O': 8, 'P4': 9} 2026-12-17T02:28:07.569634+00:00
+22 BraTS20_Training_148 [1.767, 1.765, 1.432, 1.409] {'EP4': 0, 'O': 0, 'P4': 0, 'E': 0} {'P4': 29, 'O': 33} 2026-12-17T02:28:21.983420+00:00
+23 BraTS20_Training_155 [1.771, 1.752, 1.427, 1.427] {} {'P4': 6, 'O': 5} 2026-12-17T02:28:29.721109+00:00
+24 BraTS20_Training_163 [1.765, 1.755, 1.421, 1.42] {} {'O': 4, 'P4': 9} 2026-12-17T02:28:37.445694+00:00
+25 BraTS20_Training_168 [1.768, 1.758, 1.416, 1.41] {} {'O': 6, 'P4': 10} 2026-12-17T02:28:44.946446+00:00
+26 BraTS20_Training_171 [1.767, 1.763, 1.428, 1.412] {} {'P4': 16, 'O': 7} 2026-12-17T02:28:52.764714+00:00
+27 BraTS20_Training_178 [1.763, 1.762, 1.426, 1.412] {} {'P4': 2, 'O': 6} 2026-12-17T02:29:00.495772+00:00
+28 BraTS20_Training_179 [1.766, 1.755, 1.422, 1.417] {} {'O': 7, 'P4': 12} 2026-12-17T02:29:08.197886+00:00
+29 BraTS20_Training_191 [1.767, 1.754, 1.413, 1.409] {'P4': 0, 'EP4': 0, 'E': 0, 'O': 0} {'O': 17, 'P4': 12} 2026-12-17T02:29:22.228158+00:00
+30 BraTS20_Training_209 [1.772, 1.765, 1.425, 1.41] {} {'P4': 4, 'O': 5} 2026-12-17T02:29:29.933576+00:00
+31 BraTS20_Training_210 [1.769, 1.766, 1.435, 1.413] {} {'P4': 11, 'O': 19} 2026-12-17T02:29:37.719898+00:00
+32 BraTS20_Training_218 [1.77, 1.759, 1.427, 1.424] {} {'O': 9, 'P4': 7} 2026-12-17T02:29:45.638024+00:00
+33 BraTS20_Training_225 [1.772, 1.763, 1.417, 1.415] {} {'O': 15, 'P4': 16} 2026-12-17T02:29:53.482719+00:00
+34 BraTS20_Training_228 [1.765, 1.763, 1.424, 1.407] {} {'P4': 7, 'O': 5} 2026-12-17T02:30:01.046741+00:00
+35 BraTS20_Training_231 [1.763, 1.764, 1.429, 1.421] {} {'P4': 3, 'O': 3} 2026-12-17T02:30:08.775515+00:00
+36 BraTS20_Training_232 [1.763, 1.759, 1.418, 1.421] {'E': 0, 'P4': 0, 'O': 0, 'EP4': 0} {'O': 7, 'P4': 10} 2026-12-17T02:30:22.936471+00:00
+37 BraTS20_Training_234 [1.773, 1.762, 1.413, 1.401] {} {'O': 8, 'P4': 13} 2026-12-17T02:30:31.063773+00:00
+38 BraTS20_Training_238 [1.771, 1.764, 1.455, 1.441] {} {'P4': 2, 'O': 3} 2026-12-17T02:30:39.321987+00:00
+39 BraTS20_Training_241 [1.767, 1.762, 1.444, 1.413] {} {'P4': 10, 'O': 17} 2026-12-17T02:30:47.284861+00:00
+40 BraTS20_Training_249 [1.768, 1.762, 1.422, 1.426] {} {'O': 2, 'P4': 4} 2026-12-17T02:30:54.994871+00:00
+41 BraTS20_Training_250 [1.775, 1.765, 1.432, 1.418] {} {'O': 16, 'P4': 9} 2026-12-17T02:31:02.767062+00:00
+42 BraTS20_Training_260 [1.77, 1.767, 1.44, 1.41] {} {'P4': 11, 'O': 9} 2026-12-17T02:31:10.682134+00:00
+43 BraTS20_Training_268 [1.762, 1.767, 1.432, 1.425] {'O': 0, 'E': 0, 'EP4': 0, 'P4': 0} {'P4': 2, 'O': 1} 2026-12-17T02:31:25.213598+00:00
+44 BraTS20_Training_272 [1.772, 1.77, 1.439, 1.417] {} {'O': 10, 'P4': 15} 2026-12-17T02:31:33.092771+00:00
+45 BraTS20_Training_281 [1.774, 1.758, 1.422, 1.422] {} {'O': 15, 'P4': 13} 2026-12-17T02:31:41.013759+00:00
+46 BraTS20_Training_290 [1.772, 1.782, 1.473, 1.458] {} {'P4': 20, 'O': 18} 2026-12-17T02:31:49.158658+00:00
+47 BraTS20_Training_298 [1.767, 1.762, 1.433, 1.442] {} {'P4': 11, 'O': 8} 2026-12-17T02:31:57.028229+00:00
+48 BraTS20_Training_299 [1.77, 1.76, 1.419, 1.425] {} {'O': 13, 'P4': 11} 2026-12-17T02:32:04.823055+00:00
+49 BraTS20_Training_321 [1.774, 1.757, 1.429, 1.418] {} {'O': 8, 'P4': 3} 2026-12-17T02:32:12.639824+00:00
+50 BraTS20_Training_323 [1.774, 1.764, 1.421, 1.453] {'EP4': 0, 'O': 0, 'P4': 0, 'E': 0} {'P4': 15, 'O': 14} 2026-12-17T02:32:27.029802+00:00
+51 BraTS20_Training_330 [1.775, 1.764, 1.437, 1.416] {} {'P4': 7, 'O': 6} 2026-12-17T02:32:34.941157+00:00
+52 BraTS20_Training_344 [1.774, 1.764, 1.478, 1.423] {} {'O': 5, 'P4': 4} 2026-12-17T02:32:42.710815+00:00
+53 BraTS20_Training_359 [1.77, 1.765, 1.414, 1.416] {} {'O': 3, 'P4': 3} 2026-12-17T02:32:50.461650+00:00
+54 BraTS20_Training_361 [1.767, 1.769, 1.457, 1.408] {} {'P4': 6, 'O': 6} 2026-12-17T02:32:58.302586+00:00
+55 BraTS20_Training_364 [1.762, 1.76, 1.473, 1.417] {} {'P4': 7, 'O': 4} 2026-12-17T02:33:06.034333+00:00
+COMPLETE 2026-12-17T02:33:06.034654+00:00

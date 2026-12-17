@@ -1,0 +1,677 @@
+{
+  "sources": {
+    "/home/hzh/hwh/SegMamba/科研文档/experiments/B/brats2021/2026-12-16-BraTS2021轻量模型组合与跳层验证/supplement.txt": "c836505189cd651bd0dc12efbd3d18f0b2664cd441752d9508b7dfdeea72e63a",
+    "/home/hzh/hwh/SegMamba/科研文档/experiments/B/brats2021/2026-12-16-BraTS2021首级共享更新与跳层验证/review.sha256": "f85051a1c7343f8153d9fa55d39921b5e6e1822e4b3e7b3b5a66c766ade88ce3",
+    "/home/hzh/hwh/SegMamba/科研文档/experiments/B/brats2021/2026-12-16-BraTS2021轻量模型组合与跳层验证/analyze_light.py": "761f73bc2117eb2aa2028347d351ed922d655effc4f261637784d78f54451066",
+    "科研文档/experiments/B/brats2021/2026-12-16-BraTS2021轻量模型组合与跳层验证/parents_light.py": "29404b050b39813c1c4e24eba298acc2713a8d56a3ab56888464f38b86028f59",
+    "/home/hzh/hwh/SegMamba/科研文档/experiments/B/brats2021/2026-12-16-BraTS2021首级共享更新与跳层验证/protocol.json": "1e23e6ff654f08254b2f4a86eab96a531fa5dde34157679ae58ba617434c3fdb",
+    "/home/hzh/hwh/SegMamba/科研文档/experiments/B/brats2021/2026-12-16-BraTS2021首级共享更新与跳层验证/probe.csv": "5d062b12e066f4fd3cf8b7f50590ce3a48091da184b0a82630c340b3312ab482",
+    "/home/hzh/hwh/SegMamba/科研文档/experiments/B/brats2021/2026-12-16-BraTS2021首级共享更新与跳层验证/probe.json": "9585195ed4d52eae55002495ce24f90c12af2aebb656a3e41b1db2ad71faafc9",
+    "/home/hzh/hwh/SegMamba/科研文档/experiments/B/brats2021/2026-12-16-BraTS2021首级共享更新与跳层验证/changes.csv": "9fd9812d307ac8bd293785086840da0526558b1381118577e65488206c5fc5ce",
+    "/home/hzh/hwh/SegMamba/科研文档/experiments/B/brats2021/2026-12-16-BraTS2021首级共享更新与跳层验证/paired.csv": "88e4e4621f2d8f6a64863db8cf84df82da04173e9919b7a01d9a59061953b364",
+    "results/brats2021/analysis/2026-12-16-stage0-light/protocol.json": "b202a6805bb13e325ad66d7a7a600bf8a7ec1203f8fbdbb288abb8d3ea67432e",
+    "results/brats2021/analysis/2026-12-16-stage0-light/probe.csv": "4c28096fb8980a8f466b6a82b91013f8f26d82bbe26f6a383d060ddd504e2b28",
+    "results/brats2021/analysis/2026-12-16-stage0-light/probe.json": "ae19eeece489690700660aa5d714a041a52acc49a653ce50d75c9668a69f0449",
+    "results/brats2021/analysis/2026-12-16-stage0-light/changes.csv": "738263b3b201997b70cb34ddac0a719f3ee03ce4724dd6283e71dcb880473636",
+    "results/brats2021/analysis/2026-12-16-stage0-light/paired.csv": "920479f1d9c97aebf558d723fcbd26384f04f967c2d7223f956087143f901c6f"
+  },
+  "replay_diff": 0,
+  "features_pct": {
+    "update": {
+      "O": {
+        "median": 0.49161710776388645,
+        "ci95": [
+          0.4741017706692219,
+          0.5023785401135683
+        ],
+        "positive": 16,
+        "zero": 0,
+        "negative": 0
+      },
+      "A": {
+        "median": 0.7568523404188454,
+        "ci95": [
+          0.7384761236608028,
+          0.7804610067978501
+        ],
+        "positive": 16,
+        "zero": 0,
+        "negative": 0
+      },
+      "difference_pp": {
+        "median": 0.26729193050414324,
+        "ci95": [
+          0.24241677019745111,
+          0.2877182560041547
+        ],
+        "positive": 16,
+        "zero": 0,
+        "negative": 0
+      }
+    },
+    "p_bias": {
+      "O": {
+        "median": 0.1361042377538979,
+        "ci95": [
+          0.1291504653636366,
+          0.14317664899863303
+        ],
+        "positive": 16,
+        "zero": 0,
+        "negative": 0
+      },
+      "A": {
+        "median": 0.21742313401773572,
+        "ci95": [
+          0.21088810171931982,
+          0.22863633348606527
+        ],
+        "positive": 16,
+        "zero": 0,
+        "negative": 0
+      },
+      "difference_pp": {
+        "median": 0.08136770338751376,
+        "ci95": [
+          0.07562378887087107,
+          0.08980676648207009
+        ],
+        "positive": 16,
+        "zero": 0,
+        "negative": 0
+      }
+    },
+    "i_bias": {
+      "O": {
+        "median": 0.4914944991469383,
+        "ci95": [
+          0.4739876138046384,
+          0.5022483645007014
+        ],
+        "positive": 16,
+        "zero": 0,
+        "negative": 0
+      },
+      "A": {
+        "median": 0.7565659005194902,
+        "ci95": [
+          0.7382538984529674,
+          0.7802219362929463
+        ],
+        "positive": 16,
+        "zero": 0,
+        "negative": 0
+      },
+      "difference_pp": {
+        "median": 0.267138984054327,
+        "ci95": [
+          0.2424130216240883,
+          0.2875352278351784
+        ],
+        "positive": 16,
+        "zero": 0,
+        "negative": 0
+      }
+    },
+    "error_vs_update": {
+      "O": {
+        "median": 27.877432107925415,
+        "ci95": [
+          27.51997858285904,
+          28.538207709789276
+        ],
+        "positive": 16,
+        "zero": 0,
+        "negative": 0
+      },
+      "A": {
+        "median": 29.152653366327286,
+        "ci95": [
+          27.840089797973633,
+          29.96189147233963
+        ],
+        "positive": 16,
+        "zero": 0,
+        "negative": 0
+      },
+      "difference_pp": {
+        "median": 1.391051709651947,
+        "ci95": [
+          0.2691999077796936,
+          1.8990352749824524
+        ],
+        "positive": 13,
+        "zero": 0,
+        "negative": 3
+      }
+    }
+  },
+  "parents": {
+    "O": {
+      "P4-G": {
+        "macro_dice": {
+          "mean": -0.0002693356834241661,
+          "median": 0.00014179372608680296,
+          "ci95": [
+            -0.0013850682226633773,
+            0.0005941774399031034
+          ],
+          "better": 103,
+          "tied": 4,
+          "worse": 80,
+          "median_abs": 0.0010960623048532625,
+          "worst": -0.0763085745312253,
+          "worst_case": "BraTS2021_01405",
+          "best": 0.01944195878805033,
+          "best_case": "BraTS2021_00732",
+          "loo_range": [
+            -0.0003753103848837064,
+            0.00013947742866078622
+          ],
+          "influential": "BraTS2021_01405",
+          "without_influential": 0.00013947742866078622
+        },
+        "drops": [],
+        "macro_hd95_mm": {
+          "mean": -0.00016272914510048796,
+          "median": 0.0,
+          "ci95": [
+            -0.0006909084476942352,
+            0.00033959331461002516
+          ],
+          "better": 9,
+          "tied": 167,
+          "worse": 11,
+          "median_abs": 0.0,
+          "worst": 0.021297369422789814,
+          "worst_case": "BraTS2021_01208",
+          "best": -0.022943913307113206,
+          "best_case": "BraTS2021_00501",
+          "loo_range": [
+            -0.0002781060191214036,
+            -4.024966035848411e-05
+          ],
+          "influential": "BraTS2021_00501",
+          "without_influential": -4.024966035848411e-05
+        },
+        "WT_hd95_mm": {
+          "mean": -0.0002354324185352505,
+          "median": 0.0,
+          "ci95": [
+            -0.0012638134622382014,
+            0.0008292754071620952
+          ],
+          "better": 6,
+          "tied": 177,
+          "worse": 4,
+          "median_abs": 0.0,
+          "worst": 0.06389210826837655,
+          "worst_case": "BraTS2021_01208",
+          "best": -0.04963846612387712,
+          "best_case": "BraTS2021_01464",
+          "loo_range": [
+            -0.0005802041426584322,
+            3.0175289557985382e-05
+          ],
+          "influential": "BraTS2021_01208",
+          "without_influential": -0.0005802041426584322
+        },
+        "changed": {
+          "median": 8.0,
+          "ci95": [
+            7.0,
+            9.0
+          ],
+          "positive": 185,
+          "zero": 2,
+          "negative": 0
+        }
+      },
+      "I-G": {
+        "macro_dice": {
+          "mean": -0.0017343464716361343,
+          "median": 1.0527122597636662e-05,
+          "ci95": [
+            -0.005287027313959021,
+            0.0011846169335229494
+          ],
+          "better": 94,
+          "tied": 0,
+          "worse": 93,
+          "median_abs": 0.003255428056661458,
+          "worst": -0.20577784732166293,
+          "worst_case": "BraTS2021_01366",
+          "best": 0.06143312643330745,
+          "best_case": "BraTS2021_00390",
+          "loo_range": [
+            -0.0020739565410175516,
+            -0.0006373384025499687
+          ],
+          "influential": "BraTS2021_01366",
+          "without_influential": -0.0006373384025499687
+        },
+        "drops": [],
+        "macro_hd95_mm": {
+          "mean": -0.0007483257030913927,
+          "median": 0.0,
+          "ci95": [
+            -0.004672254424947466,
+            0.002037973388469825
+          ],
+          "better": 19,
+          "tied": 147,
+          "worse": 21,
+          "median_abs": 0.0,
+          "worst": 0.0628372686389369,
+          "worst_case": "BraTS2021_01366",
+          "best": -0.285566220803398,
+          "best_case": "BraTS2021_01464",
+          "loo_range": [
+            -0.001090183737188319,
+            0.0007829533028242342
+          ],
+          "influential": "BraTS2021_01464",
+          "without_influential": 0.0007829533028242342
+        },
+        "WT_hd95_mm": {
+          "mean": -0.002549536254071049,
+          "median": 0.0,
+          "ci95": [
+            -0.014921811835950292,
+            0.005372436177286181
+          ],
+          "better": 8,
+          "tied": 169,
+          "worse": 10,
+          "median_abs": 0.0,
+          "worst": 0.1885118059168125,
+          "worst_case": "BraTS2021_01366",
+          "best": -0.9607681913136936,
+          "best_case": "BraTS2021_01464",
+          "loo_range": [
+            -0.0035767477711188098,
+            0.0026021769451742335
+          ],
+          "influential": "BraTS2021_01464",
+          "without_influential": 0.0026021769451742335
+        },
+        "changed": {
+          "median": 24.0,
+          "ci95": [
+            22.0,
+            27.0
+          ],
+          "positive": 187,
+          "zero": 0,
+          "negative": 0
+        }
+      },
+      "P4-I": {
+        "macro_dice": {
+          "mean": 0.0014650107882119682,
+          "median": 0.0003075871036344324,
+          "ci95": [
+            -0.001281736266611177,
+            0.004827178938272141
+          ],
+          "better": 98,
+          "tied": 0,
+          "worse": 89,
+          "median_abs": 0.0033718638798205802,
+          "worst": -0.0661286332587423,
+          "worst_case": "BraTS2021_00390",
+          "best": 0.20577784732166293,
+          "best_case": "BraTS2021_01366",
+          "loo_range": [
+            0.0003665546778170705,
+            0.0018284174766364535
+          ],
+          "influential": "BraTS2021_01366",
+          "without_influential": 0.0003665546778170705
+        },
+        "drops": [],
+        "macro_hd95_mm": {
+          "mean": 0.0005855965579909046,
+          "median": 0.0,
+          "ci95": [
+            -0.002165136138274269,
+            0.0043191411424176865
+          ],
+          "better": 19,
+          "tied": 148,
+          "worse": 20,
+          "median_abs": 0.0,
+          "worst": 0.2690200654287711,
+          "worst_case": "BraTS2021_01464",
+          "best": -0.0628372686389369,
+          "best_case": "BraTS2021_01366",
+          "loo_range": [
+            -0.0008575995112068383,
+            0.0009265797042109467
+          ],
+          "influential": "BraTS2021_01464",
+          "without_influential": -0.0008575995112068383
+        },
+        "WT_hd95_mm": {
+          "mean": 0.0023141038355357986,
+          "median": 0.0,
+          "ci95": [
+            -0.005338695303579384,
+            0.014055651949560368
+          ],
+          "better": 8,
+          "tied": 170,
+          "worse": 9,
+          "median_abs": 0.0,
+          "worst": 0.9111297251898165,
+          "worst_case": "BraTS2021_01464",
+          "best": -0.1885118059168125,
+          "best_case": "BraTS2021_01366",
+          "loo_range": [
+            -0.0025720016556162483,
+            0.0033400495868925097
+          ],
+          "influential": "BraTS2021_01464",
+          "without_influential": -0.0025720016556162483
+        }
+      }
+    },
+    "A": {
+      "AB-A": {
+        "macro_dice": {
+          "mean": -0.000623205780144969,
+          "median": 2.1225499132526693e-05,
+          "ci95": [
+            -0.0018197628224043173,
+            0.0002305726637198237
+          ],
+          "better": 94,
+          "tied": 2,
+          "worse": 91,
+          "median_abs": 0.001910706979032284,
+          "worst": -0.08670901535380438,
+          "worst_case": "BraTS2021_01405",
+          "best": 0.012056089554235427,
+          "best_case": "BraTS2021_00288",
+          "loo_range": [
+            -0.0006913740346308851,
+            -0.0001603788469532517
+          ],
+          "influential": "BraTS2021_01405",
+          "without_influential": -0.0001603788469532517
+        },
+        "drops": [],
+        "macro_hd95_mm": {
+          "mean": 0.0006314339202889369,
+          "median": 0.0,
+          "ci95": [
+            -0.0019167436706668268,
+            0.003658537870743994
+          ],
+          "better": 15,
+          "tied": 155,
+          "worse": 17,
+          "median_abs": 0.0,
+          "worst": 0.19998345194195366,
+          "worst_case": "BraTS2021_01428",
+          "best": -0.08485057760292891,
+          "best_case": "BraTS2021_01033",
+          "loo_range": [
+            -0.00044035112283829283,
+            0.0010910146274030112
+          ],
+          "influential": "BraTS2021_01428",
+          "without_influential": -0.00044035112283829283
+        },
+        "WT_hd95_mm": {
+          "mean": 0.0010181805365110576,
+          "median": 0.0,
+          "ci95": [
+            -0.005876926379824088,
+            0.009759912139505719
+          ],
+          "better": 8,
+          "tied": 173,
+          "worse": 6,
+          "median_abs": 0.0,
+          "worst": 0.599950355825861,
+          "worst_case": "BraTS2021_01428",
+          "best": -0.25455173280878673,
+          "best_case": "BraTS2021_01033",
+          "loo_range": [
+            -0.0022018849220338346,
+            0.002392212328690078
+          ],
+          "influential": "BraTS2021_01428",
+          "without_influential": -0.0022018849220338346
+        },
+        "changed": {
+          "median": 15.0,
+          "ci95": [
+            13.0,
+            16.0
+          ],
+          "positive": 186,
+          "zero": 1,
+          "negative": 0
+        }
+      },
+      "AI-A": {
+        "macro_dice": {
+          "mean": 0.0012946663640208541,
+          "median": -0.001126898901972595,
+          "ci95": [
+            -0.0035153683177303716,
+            0.006634081675706382
+          ],
+          "better": 82,
+          "tied": 0,
+          "worse": 105,
+          "median_abs": 0.007866396413533039,
+          "worst": -0.12183358555827795,
+          "worst_case": "BraTS2021_01208",
+          "best": 0.24510902143806845,
+          "best_case": "BraTS2021_00116",
+          "loo_range": [
+            -1.6163501968649187e-05,
+            0.0019566462130654713
+          ],
+          "influential": "BraTS2021_00116",
+          "without_influential": -1.6163501968649187e-05
+        },
+        "drops": [],
+        "macro_hd95_mm": {
+          "mean": 0.045255459001104476,
+          "median": 0.0,
+          "ci95": [
+            -0.0681073121843591,
+            0.19856107623271074
+          ],
+          "better": 16,
+          "tied": 134,
+          "worse": 37,
+          "median_abs": 0.0,
+          "worst": 11.802673329167542,
+          "worst_case": "BraTS2021_01428",
+          "best": -5.040701907515828,
+          "best_case": "BraTS2021_00518",
+          "loo_range": [
+            -0.01795646503204841,
+            0.0725993158103353
+          ],
+          "influential": "BraTS2021_01428",
+          "without_influential": -0.01795646503204841
+        },
+        "WT_hd95_mm": {
+          "mean": 0.12185169582224513,
+          "median": 0.0,
+          "ci95": [
+            -0.22355188440989132,
+            0.5802553053732636
+          ],
+          "better": 10,
+          "tied": 161,
+          "worse": 16,
+          "median_abs": 0.0,
+          "worst": 35.40801998750262,
+          "worst_case": "BraTS2021_01428",
+          "best": -15.083102032199552,
+          "best_case": "BraTS2021_00518",
+          "loo_range": [
+            -0.06785888639109022,
+            0.20359875887612572
+          ],
+          "influential": "BraTS2021_01428",
+          "without_influential": -0.06785888639109022
+        },
+        "changed": {
+          "median": 55.0,
+          "ci95": [
+            46.0,
+            66.0
+          ],
+          "positive": 187,
+          "zero": 0,
+          "negative": 0
+        }
+      },
+      "AB-AI": {
+        "macro_dice": {
+          "mean": -0.0019178721441658229,
+          "median": 0.0005480843172449568,
+          "ci95": [
+            -0.007083245337281561,
+            0.002628194237204664
+          ],
+          "better": 95,
+          "tied": 1,
+          "worse": 91,
+          "median_abs": 0.006861268183413927,
+          "worst": -0.23596967678544445,
+          "worst_case": "BraTS2021_00116",
+          "best": 0.11328010899021024,
+          "best_case": "BraTS2021_01208",
+          "loo_range": [
+            -0.0025372161287592425,
+            -0.0006595291084600239
+          ],
+          "influential": "BraTS2021_00116",
+          "without_influential": -0.0006595291084600239
+        },
+        "drops": [],
+        "macro_hd95_mm": {
+          "mean": -0.04462402508081556,
+          "median": 0.0,
+          "ci95": [
+            -0.19538894682401023,
+            0.06847112121906951
+          ],
+          "better": 33,
+          "tied": 140,
+          "worse": 14,
+          "median_abs": 0.0,
+          "worst": 5.040701907515828,
+          "worst_case": "BraTS2021_00518",
+          "best": -11.602689877225588,
+          "best_case": "BraTS2021_01428",
+          "loo_range": [
+            -0.07196448708402332,
+            0.0175161139092101
+          ],
+          "influential": "BraTS2021_01428",
+          "without_influential": 0.0175161139092101
+        },
+        "WT_hd95_mm": {
+          "mean": -0.12083351528573408,
+          "median": 0.0,
+          "ci95": [
+            -0.5722254682062384,
+            0.22103282465751634
+          ],
+          "better": 14,
+          "tied": 167,
+          "worse": 6,
+          "median_abs": 0.0,
+          "worst": 15.083102032199552,
+          "worst_case": "BraTS2021_00518",
+          "best": -34.80806963167676,
+          "best_case": "BraTS2021_01428",
+          "loo_range": [
+            -0.2025751042507087,
+            0.06565700146905638
+          ],
+          "influential": "BraTS2021_01428",
+          "without_influential": 0.06565700146905638
+        }
+      }
+    }
+  },
+  "interaction": {
+    "macro_dice": {
+      "mean": -0.003382882932377791,
+      "median": 0.0004955069783676436,
+      "ci95": [
+        -0.009410628445704602,
+        0.0017757739674410043
+      ],
+      "better": 96,
+      "tied": 0,
+      "worse": 91,
+      "median_abs": 0.0073098530227753145,
+      "worst": -0.2655217792971172,
+      "worst_case": "BraTS2021_01182",
+      "best": 0.10979467044775504,
+      "best_case": "BraTS2021_01245",
+      "loo_range": [
+        -0.003991364402163452,
+        -0.00197353402719102
+      ],
+      "influential": "BraTS2021_01182",
+      "without_influential": -0.00197353402719102
+    },
+    "macro_hd95_mm": {
+      "mean": -0.04520962163880645,
+      "median": 0.0,
+      "ci95": [
+        -0.1959385500110454,
+        0.06749535150824972
+      ],
+      "better": 40,
+      "tied": 123,
+      "worse": 24,
+      "median_abs": 0.0,
+      "worst": 5.040059693204189,
+      "worst_case": "BraTS2021_00518",
+      "best": -11.606905660525443,
+      "best_case": "BraTS2021_01428",
+      "loo_range": [
+        -0.07254977924548922,
+        0.016950034484239988
+      ],
+      "influential": "BraTS2021_01428",
+      "without_influential": 0.016950034484239988
+    },
+    "WT_hd95_mm": {
+      "mean": -0.12314761912126987,
+      "median": 0.0,
+      "ci95": [
+        -0.5744663684552992,
+        0.21629179676613888
+      ],
+      "better": 16,
+      "tied": 159,
+      "worse": 12,
+      "median_abs": 0.0,
+      "worst": 15.081175389264644,
+      "worst_case": "BraTS2021_00518",
+      "best": -34.820716981576325,
+      "best_case": "BraTS2021_01428",
+      "loo_range": [
+        -0.20489129120936617,
+        0.06339845271988634
+      ],
+      "influential": "BraTS2021_01428",
+      "without_influential": 0.06339845271988634
+    }
+  }
+}

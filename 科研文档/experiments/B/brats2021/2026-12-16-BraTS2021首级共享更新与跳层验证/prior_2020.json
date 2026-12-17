@@ -1,0 +1,1207 @@
+{
+  "script": "b06c558bb05f58ef4d187a5adc46f02feedc6ce6ad965b8871f74de9f0800f2d",
+  "sources": {
+    "2026-12-16-BraTS2020首级序列压缩与残差验证/paired.csv": "19445a241bf0e22d1236356e53d9a6388e9a65835813b9336a7d212bca794c27",
+    "2026-12-16-BraTS2020首级序列压缩与残差验证/changes.csv": "c7e40a1332d5b969577ccee99c65580c26b2413a75271b0bf98687f3c84870bf",
+    "2026-12-16-BraTS2020首级序列压缩与残差验证/protocol.json": "11c20197973b4749163928a41c12e7e235a9f42d0bff6206fcbec747775c0fef",
+    "2026-12-16-BraTS2020原版权重迁移与组合验证/paired.csv": "95209e08bd73b317635dec7a41cb6820cb27a254b042b3e22fa599066fa58c52",
+    "2026-12-16-BraTS2020原版权重迁移与组合验证/changes.csv": "5f45c93cb844a87164ba4b7425c24ecf1379c5314d1831f1604b585d034bfd25",
+    "2026-12-16-BraTS2020原版权重迁移与组合验证/protocol.json": "8fe2b66cbba3f4cb8e8fc94ab5c593a71cc83e6efad206a1263932e0004bb826"
+  },
+  "same_A_masks": {
+    "BraTS20_Training_011": "b0cf7cb11801263100d0887214c709e867fb2a2ac190cd2a37a470f5d11641a8",
+    "BraTS20_Training_026": "948bb2289b6a60d2f2e37d2234ff62d4cf33fd68be42093edc47b5b2d25e3bc8",
+    "BraTS20_Training_027": "797d1880cc3955944ba24f823c59dace84918ea77231eac1c87213c1642079c6",
+    "BraTS20_Training_035": "3e73e421415ea0ff2210164be8cd0b1f291721b62a729e002f42b674401c61fe",
+    "BraTS20_Training_054": "23c8d01ca8c8aed62f36ebc56384d69e804274d91ddcb00b7403f7b17781c9ab",
+    "BraTS20_Training_056": "c822fd6902c7f7535054b7cdaf29ebbb7110961ce72de4dc0f302ed0d1e0829c",
+    "BraTS20_Training_066": "cbb6b03b87a85fcbaa24d5488604f24ac528ce6694c490a5df81579ec8392720",
+    "BraTS20_Training_067": "9ecd2b21b202c0a7c64ea5f59eb37caaeaf2e429fbcf58300cee618ec586aa43",
+    "BraTS20_Training_073": "7d397fb44d19412a6cdd74ce6e894430932a1eac4148ec48361f5327639192d0",
+    "BraTS20_Training_075": "bb704cf0b250f3fcc87631e6ca26b394b931ee4bae502cbcf5e79f6b61efa1a3",
+    "BraTS20_Training_078": "7288934404c7e606f30d79b9a48f3a1107c646fbe698c64aadd414c8118096d4",
+    "BraTS20_Training_081": "2bed434ba01328663a06bb01e0c9e45daaf6df3728d36e5264988f0eb97347db",
+    "BraTS20_Training_086": "9cdf46957d72e123ce237ef8b6126d36a79a6ec20594c01a3d6f2c336782d214",
+    "BraTS20_Training_090": "4bb8333ecdb9f75a8f105d7a3deef38a888e8795d4a63e838b7e3e108b71e28a",
+    "BraTS20_Training_092": "517babb20a6dc4f49b13a1b6eabbb76d1633e0e28f2c9e3fdbb85b0d02a8196f",
+    "BraTS20_Training_100": "55d600279da7c5eaa38acb2bb834ac94497ad1947b6ec4d8b0e420d2ee5a9063",
+    "BraTS20_Training_101": "fd1caa76a2cac035c8f082852c1a99a257613bdbb32a6c4e77bd8680b2c02951",
+    "BraTS20_Training_104": "749feb553abd82bd78c3db2d8748e7bad6d0ea77feea49ec812df138564f8f21",
+    "BraTS20_Training_107": "6baea3b490a3f2f69abed0ecbe6b7fab9c872a2854362cb818837df84cb29239",
+    "BraTS20_Training_121": "f58761fd4c5024b6d784a478f0f4fe5cb86974072ee4fc6187ab0fac7055e9b6",
+    "BraTS20_Training_144": "8518be958fe597e30be3d230aa47f38cbd23970b405d1d4dbf500cec2d8db4a8",
+    "BraTS20_Training_148": "4d0ffcae441078d8efe599dae0899e612bb82f9c661d9bfc159aa4ce04452ee3",
+    "BraTS20_Training_155": "6fb94c4e839f0f56b66b2745fb23a3fb94d0daf080fade83a4dda5aaac591cae",
+    "BraTS20_Training_163": "2f877f9a548914b85334275da406d7e18abe6bdadafdbf1ae7fcb82c4bd37f6a",
+    "BraTS20_Training_168": "a29a3f0d0d1032864d21dca309566697ddd44d6b2c19b74e61f809c3ef3113b5",
+    "BraTS20_Training_171": "bac05a0a9f4e10c1ea9b5b28ecc258e556272f49cca5e1bed36456219448a204",
+    "BraTS20_Training_178": "52c406bad33d70d117f138c34bd294c201e1b37b03c1619b928e119e4588009a",
+    "BraTS20_Training_179": "9094d2998015086616a1250848a7c9bbe448ed76a77629ec2b56b5d3292f785a",
+    "BraTS20_Training_191": "afbf4536aecb9414e17a5f9b4bf8162d235dfe2c3d276291cfc8e3dcfac5fb29",
+    "BraTS20_Training_209": "551b593accbd78cc203c6a5135cf445cd4c0ffadf95cd2a48ab971bc0598a6e4",
+    "BraTS20_Training_210": "420b21ac6c44f95a596f09010d0b58ede5592b90d9e24aa5ce33f93706709d93",
+    "BraTS20_Training_218": "43e1740726981570106be2182c3a08ba92c7e76827977ea7d00adcc2aa52533b",
+    "BraTS20_Training_225": "9d4be43880fb1479e8be710735e55cbc50ebc7d26e14d5e1c96b263a9b1d241d",
+    "BraTS20_Training_228": "b4b20a71a058d9efe7e319b36deb8fdd49f4ac4f405235d15646f82b59602f3a",
+    "BraTS20_Training_231": "75649cb6adcb87e0a5d2a631ef21833f5fa113f492ab0c9e2dd215a9aa2212b9",
+    "BraTS20_Training_232": "7ec2e2c5468198ac39507630f2c89ae42ebe6e244c355e9d3c2f73cb579dac9d",
+    "BraTS20_Training_234": "e0bf935a175ca5eba3794d5599afc8e73de24747d5c63745ee60d30fd0ab7cf7",
+    "BraTS20_Training_238": "d79da6ba0e4983b4c7bf64e82927d0f6ec12f6b02f06873d9cdb361264f93afb",
+    "BraTS20_Training_241": "361eee58dafbdd990a9f315a9730a23ef01a19d25d561f3bf2be0490ac0450a5",
+    "BraTS20_Training_249": "78cfc8b6f751b55044fbff205d911553c40905facdd00f1ef3e2a75f36b345fe",
+    "BraTS20_Training_250": "ac431649c359536a2f084f6acef489033d578c63f14c69ebedf7ce39a99201b2",
+    "BraTS20_Training_260": "78566a06ed69bd25d9eb214d9150432a9cc76225b53d4bc29680b1f70fa8dd3d",
+    "BraTS20_Training_268": "0d9a06001f55ca8fc358dffa2ea98d05727d71c6c0e4475aa552740de5319ed9",
+    "BraTS20_Training_272": "3fd1afff455c9251299c0854d7e0a1ba5310c7866b57f9a7df13ef2e4f8cf246",
+    "BraTS20_Training_281": "2f42a443d192a4434ee80b349e0128029a92a61865703555257bf91ee5d2fb91",
+    "BraTS20_Training_290": "7bdf82ea0fe604dfb08c0535b07dca1a4f58cf9cd788279e77a98b4b9ca528aa",
+    "BraTS20_Training_298": "ab3689b0db813f211d6586605ed32fcb9a9c5a4ee6de62da6521a762b1fa2eae",
+    "BraTS20_Training_299": "110f780e9c4323ba17c2ef79f96db29e7643605207c4a5f32a2fa367ee966e59",
+    "BraTS20_Training_321": "11b1a2234d6c10a94ad360392f6465050b2015ac1b1106c72fdffebfe342680a",
+    "BraTS20_Training_323": "0559d36720a45d0db8fe8d7a3b120eb610127f49d6817d18ddeec27fec6458e4",
+    "BraTS20_Training_330": "a0858dd6bdb7fc5a71f76a6cb678cee60d1afc991fbac128928706826908a670",
+    "BraTS20_Training_344": "0e897e1cef4b4f924dcdb30e384321602b47bd9d245f52d1259691f0e4196bbc",
+    "BraTS20_Training_359": "d5f916522e57d360630061067dda40cacadcfa99588ca190e903507f18d9aabe",
+    "BraTS20_Training_361": "46e544b731578cf4f12fcbd82280d4414667b4843e3b800938da69a72abf46b5",
+    "BraTS20_Training_364": "8ed45e8bf5a02de50837d51e705e3f9ba1129b9461beab56a203b7dc39a3fede"
+  },
+  "epoch": 100,
+  "checkpoint": "c03c160e63601d48fc3ec8a1aa36f7d7bd867a6daeab4578d540c30b92144176",
+  "all": {
+    "n": 55,
+    "P4-A": {
+      "macro_dice": {
+        "mean": 0.021277360127014915,
+        "median": 0.0023897847795666394,
+        "ci95": [
+          -0.0138737142860923,
+          0.07487142004172352
+        ],
+        "better": 29,
+        "tied": 0,
+        "worse": 26,
+        "median_abs": 0.009643252104012845,
+        "worst": -0.3393986856480069,
+        "worst_case": "BraTS20_Training_148",
+        "best": 1.1906307185487321,
+        "best_case": "BraTS20_Training_298",
+        "loo_range": [
+          -0.0003773316956094788,
+          0.02795654615988569
+        ],
+        "influential": "BraTS20_Training_298",
+        "without_influential": -0.0003773316956094788
+      },
+      "macro_hd95_mm": {
+        "mean": 0.01107594676927733,
+        "median": 0.0,
+        "ci95": [
+          0.0013080891147617642,
+          0.024349417197746383
+        ],
+        "better": 7,
+        "tied": 36,
+        "worse": 12,
+        "median_abs": 0.0,
+        "worst": 0.23150412357745864,
+        "worst_case": "BraTS20_Training_361",
+        "best": -0.04822545597451722,
+        "best_case": "BraTS20_Training_330",
+        "loo_range": [
+          0.006993943495051751,
+          0.012174120894162414
+        ],
+        "influential": "BraTS20_Training_361",
+        "without_influential": 0.006993943495051751
+      },
+      "WT_dice": {
+        "mean": 0.010363281070649644,
+        "median": -0.0011252318913506087,
+        "ci95": [
+          -0.011053715491607712,
+          0.04500688656817961
+        ],
+        "better": 23,
+        "tied": 0,
+        "worse": 32,
+        "median_abs": 0.006684895674766267,
+        "worst": -0.17243295995760377,
+        "worst_case": "BraTS20_Training_148",
+        "best": 0.8183534589855057,
+        "best_case": "BraTS20_Training_086",
+        "loo_range": [
+          -0.00459950000184769,
+          0.01374839664524693
+        ],
+        "influential": "BraTS20_Training_086",
+        "without_influential": -0.00459950000184769
+      },
+      "WT_hd95_mm": {
+        "mean": 0.020720184237466393,
+        "median": 0.0,
+        "ci95": [
+          -0.0010382904941775885,
+          0.0531430261558952
+        ],
+        "better": 3,
+        "tied": 47,
+        "worse": 5,
+        "median_abs": 0.0,
+        "worst": 0.6822047575001946,
+        "worst_case": "BraTS20_Training_148",
+        "best": -0.09901951359278449,
+        "best_case": "BraTS20_Training_078",
+        "loo_range": [
+          0.00847046991778624,
+          0.022937586049137707
+        ],
+        "influential": "BraTS20_Training_148",
+        "without_influential": 0.00847046991778624
+      },
+      "TC_dice": {
+        "mean": -0.002433000361329181,
+        "median": -0.0003331161469759536,
+        "ci95": [
+          -0.02597217579564632,
+          0.021530508389047093
+        ],
+        "better": 24,
+        "tied": 3,
+        "worse": 28,
+        "median_abs": 0.008285341060968676,
+        "worst": -0.3504976013238519,
+        "worst_case": "BraTS20_Training_148",
+        "best": 0.32601019523066554,
+        "best_case": "BraTS20_Training_298",
+        "loo_range": [
+          -0.008515281761180936,
+          0.004012640397236054
+        ],
+        "influential": "BraTS20_Training_148",
+        "without_influential": 0.004012640397236054
+      },
+      "TC_hd95_mm": {
+        "mean": 0.006962152716913569,
+        "median": 0.0,
+        "ci95": [
+          -0.0034258026992007944,
+          0.019022790541742732
+        ],
+        "better": 3,
+        "tied": 44,
+        "worse": 8,
+        "median_abs": 0.0,
+        "worst": 0.23897457029901759,
+        "worst_case": "BraTS20_Training_298",
+        "best": -0.14467636792354988,
+        "best_case": "BraTS20_Training_330",
+        "loo_range": [
+          0.0026656264653931246,
+          0.009770273469514744
+        ],
+        "influential": "BraTS20_Training_298",
+        "without_influential": 0.0026656264653931246
+      },
+      "ET_dice": {
+        "mean": 0.05590179967171963,
+        "median": 0.0,
+        "ci95": [
+          -0.021281608766824292,
+          0.18907929114904248
+        ],
+        "better": 26,
+        "tied": 7,
+        "worse": 22,
+        "median_abs": 0.008227230663337082,
+        "worst": -0.49526549566257927,
+        "worst_case": "BraTS20_Training_148",
+        "best": 3.316590927210397,
+        "best_case": "BraTS20_Training_298",
+        "loo_range": [
+          -0.004481332319737357,
+          0.06610860143716961
+        ],
+        "influential": "BraTS20_Training_298",
+        "without_influential": -0.004481332319737357
+      },
+      "ET_hd95_mm": {
+        "mean": 0.0055455033534532495,
+        "median": 0.0,
+        "ci95": [
+          -0.003616676752808507,
+          0.020720442367789662
+        ],
+        "better": 4,
+        "tied": 48,
+        "worse": 3,
+        "median_abs": 0.0,
+        "worst": 0.3712956700703529,
+        "worst_case": "BraTS20_Training_361",
+        "best": -0.062197675238229166,
+        "best_case": "BraTS20_Training_298",
+        "loo_range": [
+          -0.0012276478820448923,
+          0.006800006660706627
+        ],
+        "influential": "BraTS20_Training_361",
+        "without_influential": -0.0012276478820448923
+      },
+      "drops": []
+    },
+    "I-A": {
+      "macro_dice": {
+        "mean": 0.39646723184815824,
+        "median": -0.06532898226133455,
+        "ci95": [
+          -0.456464274741414,
+          1.748180198456041
+        ],
+        "better": 23,
+        "tied": 0,
+        "worse": 32,
+        "median_abs": 0.24114665673181435,
+        "worst": -4.16564476435326,
+        "worst_case": "BraTS20_Training_148",
+        "best": 31.18566247548737,
+        "best_case": "BraTS20_Training_086",
+        "loo_range": [
+          -0.17370305044145676,
+          0.4809507873333697
+        ],
+        "influential": "BraTS20_Training_086",
+        "without_influential": -0.17370305044145676
+      },
+      "macro_hd95_mm": {
+        "mean": -2.97414970502785,
+        "median": 0.07114058842779625,
+        "ci95": [
+          -12.895900959129335,
+          2.951916399177918
+        ],
+        "better": 17,
+        "tied": 8,
+        "worse": 30,
+        "median_abs": 0.27281981654931475,
+        "worst": 46.191807334064876,
+        "worst_case": "BraTS20_Training_249",
+        "best": -245.89596215199734,
+        "best_case": "BraTS20_Training_086",
+        "loo_range": [
+          -3.884630390936975,
+          1.5244023773234365
+        ],
+        "influential": "BraTS20_Training_086",
+        "without_influential": 1.5244023773234365
+      },
+      "WT_dice": {
+        "mean": 0.2896782568234034,
+        "median": -0.03400291100835773,
+        "ci95": [
+          -0.5987063614657234,
+          1.695315864737659
+        ],
+        "better": 25,
+        "tied": 0,
+        "worse": 30,
+        "median_abs": 0.5253607590628917,
+        "worst": -4.384217464129151,
+        "worst_case": "BraTS20_Training_361",
+        "best": 32.79433991842009,
+        "best_case": "BraTS20_Training_086",
+        "loo_range": [
+          -0.31225992209505377,
+          0.3762318812854878
+        ],
+        "influential": "BraTS20_Training_086",
+        "without_influential": -0.31225992209505377
+      },
+      "WT_hd95_mm": {
+        "mean": 2.1638050387168404,
+        "median": 0.0,
+        "ci95": [
+          0.42647118142902224,
+          4.695085088470608
+        ],
+        "better": 14,
+        "tied": 21,
+        "worse": 20,
+        "median_abs": 0.25834261322605867,
+        "worst": 53.06401883594238,
+        "worst_case": "BraTS20_Training_249",
+        "best": -6.296981697420616,
+        "best_case": "BraTS20_Training_086",
+        "loo_range": [
+          1.2212084869163673,
+          2.3204862745712376
+        ],
+        "influential": "BraTS20_Training_249",
+        "without_influential": 1.2212084869163673
+      },
+      "TC_dice": {
+        "mean": 0.08534453167841613,
+        "median": -0.05974919777348475,
+        "ci95": [
+          -0.788717595152485,
+          1.0945655029490475
+        ],
+        "better": 23,
+        "tied": 0,
+        "worse": 32,
+        "median_abs": 0.30089783980349694,
+        "worst": -7.991296858868019,
+        "worst_case": "BraTS20_Training_281",
+        "best": 17.65885269937523,
+        "best_case": "BraTS20_Training_268",
+        "loo_range": [
+          -0.2400908047604138,
+          0.23491196483668342
+        ],
+        "influential": "BraTS20_Training_268",
+        "without_influential": -0.2400908047604138
+      },
+      "TC_hd95_mm": {
+        "mean": -4.573497643929482,
+        "median": 0.0,
+        "ci95": [
+          -19.460322169987087,
+          4.867826870018822
+        ],
+        "better": 10,
+        "tied": 19,
+        "worse": 26,
+        "median_abs": 0.26733707148636743,
+        "worst": 83.7697457794783,
+        "worst_case": "BraTS20_Training_249",
+        "best": -364.20437174626517,
+        "best_case": "BraTS20_Training_086",
+        "loo_range": [
+          -6.209483633251848,
+          2.086333357965623
+        ],
+        "influential": "BraTS20_Training_086",
+        "without_influential": 2.086333357965623
+      },
+      "ET_dice": {
+        "mean": 0.8143789070426491,
+        "median": -0.0006435722723214937,
+        "ci95": [
+          -0.501780689711909,
+          2.951827536331695
+        ],
+        "better": 22,
+        "tied": 5,
+        "worse": 28,
+        "median_abs": 0.11192939464091012,
+        "worst": -5.7672170043187805,
+        "worst_case": "BraTS20_Training_250",
+        "best": 49.079754601226995,
+        "best_case": "BraTS20_Training_086",
+        "loo_range": [
+          -0.07942434655335723,
+          0.9362603128086016
+        ],
+        "influential": "BraTS20_Training_086",
+        "without_influential": -0.07942434655335723
+      },
+      "ET_hd95_mm": {
+        "mean": -6.51275650987091,
+        "median": 0.0,
+        "ci95": [
+          -20.209880340970095,
+          0.6804611043037753
+        ],
+        "better": 11,
+        "tied": 29,
+        "worse": 15,
+        "median_abs": 0.0,
+        "worst": 14.044823801740996,
+        "worst_case": "BraTS20_Training_290",
+        "best": -367.18653301230626,
+        "best_case": "BraTS20_Training_086",
+        "loo_range": [
+          -6.893452441567428,
+          0.16638749943344752
+        ],
+        "influential": "BraTS20_Training_086",
+        "without_influential": 0.16638749943344752
+      },
+      "drops": [
+        "BraTS20_Training_027",
+        "BraTS20_Training_078",
+        "BraTS20_Training_148",
+        "BraTS20_Training_232",
+        "BraTS20_Training_249",
+        "BraTS20_Training_250",
+        "BraTS20_Training_281",
+        "BraTS20_Training_290",
+        "BraTS20_Training_321"
+      ]
+    },
+    "P4-I": {
+      "macro_dice": {
+        "mean": -0.37518987172114343,
+        "median": 0.054291379661293604,
+        "ci95": [
+          -1.7117537335745217,
+          0.4596977986056899
+        ],
+        "better": 33,
+        "tied": 0,
+        "worse": 22,
+        "median_abs": 0.23556916730659339,
+        "worst": -30.912877989158872,
+        "worst_case": "BraTS20_Training_086",
+        "best": 3.8262460787052532,
+        "best_case": "BraTS20_Training_148",
+        "loo_range": [
+          -0.4529942411734841,
+          0.19032287119437008
+        ],
+        "influential": "BraTS20_Training_086",
+        "without_influential": 0.19032287119437008
+      },
+      "macro_hd95_mm": {
+        "mean": 2.985225651797127,
+        "median": -0.07114058842779625,
+        "ci95": [
+          -2.943270790669693,
+          12.904130490012056
+        ],
+        "better": 30,
+        "tied": 8,
+        "worse": 17,
+        "median_abs": 0.27281981654931475,
+        "worst": 245.89075505350132,
+        "worst_case": "BraTS20_Training_086",
+        "best": -46.191807334064876,
+        "best_case": "BraTS20_Training_249",
+        "loo_range": [
+          -1.5130248926788763,
+          3.8959114478316086
+        ],
+        "influential": "BraTS20_Training_086",
+        "without_influential": -1.5130248926788763
+      },
+      "WT_dice": {
+        "mean": -0.27931497575275377,
+        "median": 0.03818463148486728,
+        "ci95": [
+          -1.6528721046240418,
+          0.5899005084094077
+        ],
+        "better": 31,
+        "tied": 0,
+        "worse": 24,
+        "median_abs": 0.51598640555423,
+        "worst": -31.975986459434587,
+        "worst_case": "BraTS20_Training_086",
+        "best": 4.346921088741496,
+        "best_case": "BraTS20_Training_361",
+        "loo_range": [
+          -0.3649860139841288,
+          0.3076604220932061
+        ],
+        "influential": "BraTS20_Training_086",
+        "without_influential": 0.3076604220932061
+      },
+      "WT_hd95_mm": {
+        "mean": -2.143084854479374,
+        "median": 0.0,
+        "ci95": [
+          -4.66574188531053,
+          -0.42038689501105797
+        ],
+        "better": 21,
+        "tied": 20,
+        "worse": 14,
+        "median_abs": 0.25834261322605867,
+        "worst": 6.281360401932593,
+        "worst_case": "BraTS20_Training_086",
+        "best": -53.06401883594238,
+        "best_case": "BraTS20_Training_249",
+        "loo_range": [
+          -2.299093099968484,
+          -1.2001045955633924
+        ],
+        "influential": "BraTS20_Training_249",
+        "without_influential": -1.2001045955633924
+      },
+      "TC_dice": {
+        "mean": -0.08777753203974531,
+        "median": 0.06646902911076324,
+        "ci95": [
+          -1.099424971718578,
+          0.7798409124004793
+        ],
+        "better": 33,
+        "tied": 0,
+        "worse": 22,
+        "median_abs": 0.31413159961299186,
+        "worst": -17.903078084872007,
+        "worst_case": "BraTS20_Training_268",
+        "best": 7.849853564966558,
+        "best_case": "BraTS20_Training_281",
+        "loo_range": [
+          -0.234770700502825,
+          0.24213544116085212
+        ],
+        "influential": "BraTS20_Training_268",
+        "without_influential": 0.24213544116085212
+      },
+      "TC_hd95_mm": {
+        "mean": 4.5804597966463945,
+        "median": 0.0,
+        "ci95": [
+          -4.8700416199783945,
+          19.466202148315784
+        ],
+        "better": 25,
+        "tied": 20,
+        "worse": 10,
+        "median_abs": 0.26733707148636743,
+        "worst": 364.20437174626517,
+        "worst_case": "BraTS20_Training_086",
+        "best": -83.7697457794783,
+        "best_case": "BraTS20_Training_249",
+        "loo_range": [
+          -2.0792422764946936,
+          6.2165747147227775
+        ],
+        "influential": "BraTS20_Training_086",
+        "without_influential": -2.0792422764946936
+      },
+      "ET_dice": {
+        "mean": -0.7584771073709294,
+        "median": 0.0005998738390332256,
+        "ci95": [
+          -2.8392381481515603,
+          0.49565700357349757
+        ],
+        "better": 29,
+        "tied": 5,
+        "worse": 21,
+        "median_abs": 0.1215429836293822,
+        "worst": -49.079754601226995,
+        "worst_case": "BraTS20_Training_086",
+        "best": 5.715534357487755,
+        "best_case": "BraTS20_Training_250",
+        "loo_range": [
+          -0.8783662085720162,
+          0.13636136473751617
+        ],
+        "influential": "BraTS20_Training_086",
+        "without_influential": 0.13636136473751617
+      },
+      "ET_hd95_mm": {
+        "mean": 6.518302013224363,
+        "median": 0.0,
+        "ci95": [
+          -0.6758896519348946,
+          20.21621383028413
+        ],
+        "better": 15,
+        "tied": 29,
+        "worse": 11,
+        "median_abs": 0.0,
+        "worst": 367.18653301230626,
+        "worst_case": "BraTS20_Training_086",
+        "best": -14.044823801740996,
+        "best_case": "BraTS20_Training_290",
+        "loo_range": [
+          -0.1607393015734494,
+          6.899100639427426
+        ],
+        "influential": "BraTS20_Training_086",
+        "without_influential": -0.1607393015734494
+      },
+      "drops": [
+        "BraTS20_Training_086",
+        "BraTS20_Training_268",
+        "BraTS20_Training_298",
+        "BraTS20_Training_330"
+      ]
+    },
+    "changes_vs_A": {
+      "I": 3441.0,
+      "P4": 85.0,
+      "saved_by_P4": {
+        "median": 3372.0,
+        "ci95": [
+          2327.0,
+          5053.0
+        ],
+        "positive": 55,
+        "zero": 0,
+        "negative": 0
+      }
+    }
+  },
+  "without_086": {
+    "n": 54,
+    "P4-A": {
+      "macro_dice": {
+        "mean": 0.016619820752913326,
+        "median": 0.002132346827799836,
+        "ci95": [
+          -0.01733701987345485,
+          0.06925871470146357
+        ],
+        "better": 28,
+        "tied": 0,
+        "worse": 26,
+        "median_abs": 0.008822387364887163,
+        "worst": -0.3393986856480069,
+        "worst_case": "BraTS20_Training_148",
+        "best": 1.1906307185487321,
+        "best_case": "BraTS20_Training_298",
+        "loo_range": [
+          -0.005531328262102124,
+          0.023337151062364652
+        ],
+        "influential": "BraTS20_Training_298",
+        "without_influential": -0.005531328262102124
+      },
+      "macro_hd95_mm": {
+        "mean": 0.011377484644560528,
+        "median": 0.0,
+        "ci95": [
+          0.001340355277299207,
+          0.024563341126244836
+        ],
+        "better": 6,
+        "tied": 36,
+        "worse": 12,
+        "median_abs": 0.0,
+        "worst": 0.23150412357745864,
+        "worst_case": "BraTS20_Training_361",
+        "best": -0.04822545597451722,
+        "best_case": "BraTS20_Training_330",
+        "loo_range": [
+          0.007224151834505846,
+          0.012502068429826145
+        ],
+        "influential": "BraTS20_Training_361",
+        "without_influential": 0.007224151834505846
+      },
+      "WT_dice": {
+        "mean": -0.00459950000184769,
+        "median": -0.00124748770360128,
+        "ci95": [
+          -0.013648569885716277,
+          0.0031404198729087806
+        ],
+        "better": 22,
+        "tied": 0,
+        "worse": 32,
+        "median_abs": 0.006537725506014169,
+        "worst": -0.17243295995760377,
+        "worst_case": "BraTS20_Training_148",
+        "best": 0.06541790364144617,
+        "best_case": "BraTS20_Training_228",
+        "loo_range": [
+          -0.005920583089457008,
+          -0.0014328309460787073
+        ],
+        "influential": "BraTS20_Training_148",
+        "without_influential": -0.0014328309460787073
+      },
+      "WT_hd95_mm": {
+        "mean": 0.02139317460275323,
+        "median": 0.0,
+        "ci95": [
+          -0.0010874513162770524,
+          0.053113776873007265
+        ],
+        "better": 2,
+        "tied": 47,
+        "worse": 5,
+        "median_abs": 0.0,
+        "worst": 0.6822047575001946,
+        "worst_case": "BraTS20_Training_148",
+        "best": -0.09901951359278449,
+        "best_case": "BraTS20_Training_078",
+        "loo_range": [
+          0.008925031529216601,
+          0.023665112115876585
+        ],
+        "influential": "BraTS20_Training_148",
+        "without_influential": 0.008925031529216601
+      },
+      "TC_dice": {
+        "mean": -0.0024780559235760176,
+        "median": -0.00040188025683107753,
+        "ci95": [
+          -0.026420260795874395,
+          0.021524032830162212
+        ],
+        "better": 24,
+        "tied": 2,
+        "worse": 28,
+        "median_abs": 0.008375983878863735,
+        "worst": -0.3504976013238519,
+        "worst_case": "BraTS20_Training_148",
+        "best": 0.32601019523066554,
+        "best_case": "BraTS20_Training_298",
+        "loo_range": [
+          -0.008675947454788122,
+          0.004088350593410319
+        ],
+        "influential": "BraTS20_Training_148",
+        "without_influential": 0.004088350593410319
+      },
+      "TC_hd95_mm": {
+        "mean": 0.007091081470930487,
+        "median": 0.0,
+        "ci95": [
+          -0.003064437447947522,
+          0.019347783982363868
+        ],
+        "better": 3,
+        "tied": 43,
+        "worse": 8,
+        "median_abs": 0.0,
+        "worst": 0.23897457029901759,
+        "worst_case": "BraTS20_Training_298",
+        "best": -0.14467636792354988,
+        "best_case": "BraTS20_Training_330",
+        "loo_range": [
+          0.002715921304362806,
+          0.009954618251958418
+        ],
+        "influential": "BraTS20_Training_298",
+        "without_influential": 0.002715921304362806
+      },
+      "ET_dice": {
+        "mean": 0.05693701818415889,
+        "median": 0.0,
+        "ci95": [
+          -0.021368295921538934,
+          0.1925049512858442
+        ],
+        "better": 26,
+        "tied": 6,
+        "worse": 22,
+        "median_abs": 0.00884400447502287,
+        "worst": -0.49526549566257927,
+        "worst_case": "BraTS20_Training_148",
+        "best": 3.316590927210397,
+        "best_case": "BraTS20_Training_298",
+        "loo_range": [
+          -0.004565885759732401,
+          0.06735593353975772
+        ],
+        "influential": "BraTS20_Training_298",
+        "without_influential": -0.004565885759732401
+      },
+      "ET_hd95_mm": {
+        "mean": 0.0056481978599986805,
+        "median": 0.0,
+        "ci95": [
+          -0.003614596458730717,
+          0.021380676410600843
+        ],
+        "better": 4,
+        "tied": 47,
+        "worse": 3,
+        "median_abs": 0.0,
+        "worst": 0.3712956700703529,
+        "worst_case": "BraTS20_Training_361",
+        "best": -0.062197675238229166,
+        "best_case": "BraTS20_Training_298",
+        "loo_range": [
+          -0.001250811049630645,
+          0.00692830867317279
+        ],
+        "influential": "BraTS20_Training_361",
+        "without_influential": -0.001250811049630645
+      },
+      "drops": []
+    },
+    "I-A": {
+      "macro_dice": {
+        "mean": -0.17370305044145676,
+        "median": -0.08394832086283799,
+        "ci95": [
+          -0.5433459174660001,
+          0.2297350376863235
+        ],
+        "better": 22,
+        "tied": 0,
+        "worse": 32,
+        "median_abs": 0.2366793018514457,
+        "worst": -4.16564476435326,
+        "worst_case": "BraTS20_Training_148",
+        "best": 6.3147342007067095,
+        "best_case": "BraTS20_Training_268",
+        "loo_range": [
+          -0.2961263948027429,
+          -0.09838339546198877
+        ],
+        "influential": "BraTS20_Training_268",
+        "without_influential": -0.2961263948027429
+      },
+      "macro_hd95_mm": {
+        "mean": 1.5244023773234363,
+        "median": 0.07342047899001469,
+        "ci95": [
+          0.3096301891674707,
+          3.577903926667387
+        ],
+        "better": 16,
+        "tied": 8,
+        "worse": 30,
+        "median_abs": 0.26196785295410485,
+        "worst": 46.191807334064876,
+        "worst_case": "BraTS20_Training_249",
+        "best": -2.6332385662199114,
+        "best_case": "BraTS20_Training_299",
+        "loo_range": [
+          0.6816211517245413,
+          1.60284843286199
+        ],
+        "influential": "BraTS20_Training_249",
+        "without_influential": 0.6816211517245413
+      },
+      "WT_dice": {
+        "mean": -0.31225992209505377,
+        "median": -0.05206188327323247,
+        "ci95": [
+          -0.7023122906304164,
+          0.05996246095609803
+        ],
+        "better": 24,
+        "tied": 0,
+        "worse": 30,
+        "median_abs": 0.4868662219056361,
+        "worst": -4.384217464129151,
+        "worst_case": "BraTS20_Training_361",
+        "best": 3.683371596080292,
+        "best_case": "BraTS20_Training_290",
+        "loo_range": [
+          -0.3876491960228905,
+          -0.23543053450950477
+        ],
+        "influential": "BraTS20_Training_361",
+        "without_influential": -0.23543053450950477
+      },
+      "WT_hd95_mm": {
+        "mean": 2.320486274571237,
+        "median": 0.0,
+        "ci95": [
+          0.5288250132821207,
+          4.892541715955851
+        ],
+        "better": 13,
+        "tied": 21,
+        "worse": 20,
+        "median_abs": 0.23588218925472337,
+        "worst": 53.06401883594238,
+        "worst_case": "BraTS20_Training_249",
+        "best": -2.6279239622179142,
+        "best_case": "BraTS20_Training_290",
+        "loo_range": [
+          1.3630611319038572,
+          2.4138525054540514
+        ],
+        "influential": "BraTS20_Training_249",
+        "without_influential": 1.3630611319038572
+      },
+      "TC_dice": {
+        "mean": -0.12942488267596544,
+        "median": -0.06273656622082058,
+        "ci95": [
+          -0.9162059303925872,
+          0.8202024184730938
+        ],
+        "better": 22,
+        "tied": 0,
+        "worse": 32,
+        "median_abs": 0.2782555936423492,
+        "worst": -7.991296858868019,
+        "worst_case": "BraTS20_Training_281",
+        "best": 17.65885269937523,
+        "best_case": "BraTS20_Training_268",
+        "loo_range": [
+          -0.4650527615825918,
+          0.018912324421997837
+        ],
+        "influential": "BraTS20_Training_268",
+        "without_influential": -0.4650527615825918
+      },
+      "TC_hd95_mm": {
+        "mean": 2.086333357965623,
+        "median": 0.0,
+        "ci95": [
+          0.19235529409847915,
+          5.517256617433772
+        ],
+        "better": 9,
+        "tied": 19,
+        "worse": 26,
+        "median_abs": 0.21480736582737348,
+        "worst": 83.7697457794783,
+        "worst_case": "BraTS20_Training_249",
+        "best": -3.4031242374328485,
+        "best_case": "BraTS20_Training_268",
+        "loo_range": [
+          0.5451368971823649,
+          2.1899080295769147
+        ],
+        "influential": "BraTS20_Training_249",
+        "without_influential": 0.5451368971823649
+      },
+      "ET_dice": {
+        "mean": -0.07942434655335723,
+        "median": -0.004573785014470595,
+        "ci95": [
+          -0.6126023090417391,
+          0.5929387206795745
+        ],
+        "better": 21,
+        "tied": 5,
+        "worse": 28,
+        "median_abs": 0.10957694854881339,
+        "worst": -5.7672170043187805,
+        "worst_case": "BraTS20_Training_250",
+        "best": 13.34158586066983,
+        "best_case": "BraTS20_Training_298",
+        "loo_range": [
+          -0.3326509542368136,
+          0.027892496045990384
+        ],
+        "influential": "BraTS20_Training_298",
+        "without_influential": -0.3326509542368136
+      },
+      "ET_hd95_mm": {
+        "mean": 0.16638749943344758,
+        "median": 0.0,
+        "ci95": [
+          -0.47934044187056,
+          0.8679507417470073
+        ],
+        "better": 10,
+        "tied": 29,
+        "worse": 15,
+        "median_abs": 0.0,
+        "worst": 14.044823801740996,
+        "worst_case": "BraTS20_Training_290",
+        "best": -8.663647721159947,
+        "best_case": "BraTS20_Training_299",
+        "loo_range": [
+          -0.09546978928933636,
+          0.3329919375578512
+        ],
+        "influential": "BraTS20_Training_290",
+        "without_influential": -0.09546978928933636
+      },
+      "drops": [
+        "BraTS20_Training_027",
+        "BraTS20_Training_078",
+        "BraTS20_Training_148",
+        "BraTS20_Training_232",
+        "BraTS20_Training_249",
+        "BraTS20_Training_250",
+        "BraTS20_Training_281",
+        "BraTS20_Training_290",
+        "BraTS20_Training_321"
+      ]
+    },
+    "P4-I": {
+      "macro_dice": {
+        "mean": 0.19032287119437008,
+        "median": 0.07962441195260084,
+        "ci95": [
+          -0.19381638461819478,
+          0.5449265894128894
+        ],
+        "better": 33,
+        "tied": 0,
+        "worse": 21,
+        "median_abs": 0.23444668804383895,
+        "worst": -6.3940988911149645,
+        "worst_case": "BraTS20_Training_268",
+        "best": 3.8262460787052532,
+        "best_case": "BraTS20_Training_148",
+        "loo_range": [
+          0.12172054652435342,
+          0.3145572440681311
+        ],
+        "influential": "BraTS20_Training_268",
+        "without_influential": 0.3145572440681311
+      },
+      "macro_hd95_mm": {
+        "mean": -1.513024892678876,
+        "median": -0.07342047899001469,
+        "ci95": [
+          -3.5598118250072552,
+          -0.3010207372060218
+        ],
+        "better": 30,
+        "tied": 8,
+        "worse": 16,
+        "median_abs": 0.26196785295410485,
+        "worst": 2.6332385662199114,
+        "worst_case": "BraTS20_Training_299",
+        "best": -46.191807334064876,
+        "best_case": "BraTS20_Training_249",
+        "loo_range": [
+          -1.5912562786958344,
+          -0.6700289975583854
+        ],
+        "influential": "BraTS20_Training_249",
+        "without_influential": -0.6700289975583854
+      },
+      "WT_dice": {
+        "mean": 0.3076604220932061,
+        "median": 0.05395840712724009,
+        "ci95": [
+          -0.05906575035490733,
+          0.6933526781363786
+        ],
+        "better": 31,
+        "tied": 0,
+        "worse": 23,
+        "median_abs": 0.47480316054188165,
+        "worst": -3.624436345478202,
+        "worst_case": "BraTS20_Training_290",
+        "best": 4.346921088741496,
+        "best_case": "BraTS20_Training_361",
+        "loo_range": [
+          0.2314479566847478,
+          0.3818509271417232
+        ],
+        "influential": "BraTS20_Training_361",
+        "without_influential": 0.2314479566847478
+      },
+      "WT_hd95_mm": {
+        "mean": -2.299093099968484,
+        "median": 0.0,
+        "ci95": [
+          -4.866104403423171,
+          -0.5211051348444117
+        ],
+        "better": 21,
+        "tied": 20,
+        "worse": 13,
+        "median_abs": 0.23588218925472337,
+        "worst": 2.5692015911389534,
+        "worst_case": "BraTS20_Training_290",
+        "best": -53.06401883594238,
+        "best_case": "BraTS20_Training_249",
+        "loo_range": [
+          -2.3909477167818323,
+          -1.3412643124972787
+        ],
+        "influential": "BraTS20_Training_249",
+        "without_influential": -1.3412643124972787
+      },
+      "TC_dice": {
+        "mean": 0.1269468267523894,
+        "median": 0.0674284730435275,
+        "ci95": [
+          -0.8189851004381102,
+          0.9082797425808011
+        ],
+        "better": 33,
+        "tied": 0,
+        "worse": 21,
+        "median_abs": 0.29063524407149544,
+        "worst": -17.903078084872007,
+        "worst_case": "BraTS20_Training_268",
+        "best": 7.849853564966558,
+        "best_case": "BraTS20_Training_281",
+        "loo_range": [
+          -0.01876839472334963,
+          0.4671359760283214
+        ],
+        "influential": "BraTS20_Training_268",
+        "without_influential": 0.4671359760283214
+      },
+      "TC_hd95_mm": {
+        "mean": -2.0792422764946927,
+        "median": 0.0,
+        "ci95": [
+          -5.507404158300573,
+          -0.19070745121125676
+        ],
+        "better": 25,
+        "tied": 20,
+        "worse": 9,
+        "median_abs": 0.21480736582737348,
+        "worst": 3.4031242374328485,
+        "worst_case": "BraTS20_Training_268",
+        "best": -83.7697457794783,
+        "best_case": "BraTS20_Training_249",
+        "loo_range": [
+          -2.182683154115967,
+          -0.537912021721417
+        ],
+        "influential": "BraTS20_Training_249",
+        "without_influential": -0.537912021721417
+      },
+      "ET_dice": {
+        "mean": 0.1363613647375161,
+        "median": 0.005525599846839684,
+        "ci95": [
+          -0.40248859300751444,
+          0.5975859348886478
+        ],
+        "better": 29,
+        "tied": 5,
+        "worse": 20,
+        "median_abs": 0.1191862044443468,
+        "worst": -10.024994933459434,
+        "worst_case": "BraTS20_Training_298",
+        "best": 5.715534357487755,
+        "best_case": "BraTS20_Training_250",
+        "loo_range": [
+          0.03109394977996442,
+          0.32808506847708124
+        ],
+        "influential": "BraTS20_Training_298",
+        "without_influential": 0.32808506847708124
+      },
+      "ET_hd95_mm": {
+        "mean": -0.1607393015734489,
+        "median": 0.0,
+        "ci95": [
+          -0.8603432246395404,
+          0.48289180837423523
+        ],
+        "better": 15,
+        "tied": 29,
+        "worse": 10,
+        "median_abs": 0.0,
+        "worst": 8.663647721159947,
+        "worst_case": "BraTS20_Training_299",
+        "best": -14.044823801740996,
+        "best_case": "BraTS20_Training_290",
+        "loo_range": [
+          -0.32723716992690915,
+          0.10122455692027842
+        ],
+        "influential": "BraTS20_Training_290",
+        "without_influential": 0.10122455692027842
+      },
+      "drops": [
+        "BraTS20_Training_268",
+        "BraTS20_Training_298",
+        "BraTS20_Training_330"
+      ]
+    },
+    "changes_vs_A": {
+      "I": 3436.0,
+      "P4": 84.5,
+      "saved_by_P4": {
+        "median": 3356.5,
+        "ci95": [
+          2326.0,
+          5053.0
+        ],
+        "positive": 54,
+        "zero": 0,
+        "negative": 0
+      }
+    }
+  }
+}

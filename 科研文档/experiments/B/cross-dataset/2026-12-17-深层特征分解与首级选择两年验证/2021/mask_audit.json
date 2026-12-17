@@ -1,0 +1,37 @@
+{
+  "year": 2021,
+  "n": 187,
+  "registration": "1dfdf6475bde1d12ada9a964018bb4fe9c4d2a8fe3a79dde1ef816004f0e4600",
+  "script": "ee652ee58437cd23be569f72e61e269b36e81187b1b2e85a13155875d663d5dd",
+  "checkpoint": "56c3866c00d97f768d815fabbb9c87e82c5ab6088545dde0790ee865910a3882",
+  "manifest": "a27e07f4fb5a1290ee0c4542c21993249afc73d399cb43d67e83fdb648ac1def",
+  "parameters": {
+    "O": 67416196,
+    "V": 47005828,
+    "VP4": 47005828,
+    "VI": 47005828
+  },
+  "n_timing": 816,
+  "repeat_matches": 68,
+  "snapshots": [
+    "148322, 3520 MiB"
+  ],
+  "raw_label_matches": 187,
+  "verified_masks": 748,
+  "verified_changes": 1122,
+  "n_hd95": 2244,
+  "n_dice": 2244,
+  "groups_sha256": "3ebf99a549439f7dc85aab33d3e167bcde9093cafda6eddb0688fed51a8c3c51",
+  "input_history_sha256": "3f98f808f8f576d2a3c9f037e63eeae71da6e1bf61ff84847df448557878ddee",
+  "score_sources": {
+    "score_projection.py": "28957845df2666a9914aad66f1326cb3554f92055d5d3d8f91cf9324a999c561",
+    "design.py": "793d3d176175360bc2f079276e5f51524aa245f174e3ff253e3d282089d94bbc",
+    "score_residual.py": "3f256fd61812a68e65d3a9d27244d3bcfecd5e00b58005110776adbd0677f9d1",
+    "check_surfaces.py": "ec4ac7bf883f24175e1aac004e632206712031bd264ea00d1a1c6faae863e38d",
+    "metrics.py": "9aa36a4c80026da32b15e5625ef4bb1f4e04dc21911fac96025cf140f13d96f8",
+    "data.py": "f23cac8d09196be05a3f88b13fe3e336ee60ccdd4d741f4fbbeb54a4f40f1862",
+    "protocol.json": "6694327e07ad0eabf387b49e0fe97c3e73afa80bd2c7d2e8d8f932c9cd75b1c6"
+  },
+  "records_sha256": "55f0115d8d7c73ac82b28efe0053b86c6018b38e6afdf41affad78a5693b1922",
+  "max_hd95_error": 0.0
+}

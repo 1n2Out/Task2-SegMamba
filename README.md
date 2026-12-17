@@ -2,74 +2,17 @@
 
 ## 科研文档入口
 
-本仓库的研究进展、实验状态、问题追踪和历史归档统一从 [`科研文档/README.md`](科研文档/README.md) 进入。先阅读 [`当前科研状态.md`](科研文档/当前科研状态.md)，再按需查看实验索引、问题索引和具体实验记录。
-
-实验记录按共同基线和创新点查阅。[创新点总览](科研文档/ideas/README.md) · [实验索引](科研文档/实验索引.md) · [BraTS2020 实验索引](科研文档/实验索引.md#brats2020) · [BraTS2021 实验索引](科研文档/实验索引.md#brats2021) · [实验协议](科研文档/实验协议.md) · [文档规范](科研文档/文档规范.md)
+[科研文档总览](科研文档/README.md) · [当前科研状态](科研文档/当前科研状态.md) · [研究路线图](科研文档/研究路线图.md) · [论文证据表](科研文档/论文证据表.md) · [实验协议](科研文档/实验协议.md) · [实验索引](科研文档/实验索引.md) · [配对复核](research/README.md) · [上游说明与 BraTS2023 示例](#上游说明与-brats2023-示例)
 
 ## 本课题的科研宗旨
 
-在有限的研究时间内，用尽量少的实验找到相对原始 SegMamba 有可量化收益的改进方案，再依据实验结果提炼论文创新点。项目追求更好的分割表现（如提高 Dice、降低 HD95）、更少的模型参数和更高的实际运行效率（如缩短整卷推理时间、降低峰值显存），优先考虑能同时改善多个维度的方案。
+研究如何在控制三维脑肿瘤分割质量代价的同时，减少常驻参数并缩短整卷推理时间。分别报告 WT、TC、ET 的 Dice 和 HD95、患者风险及部署成本。
 
-1. **优先从基线证据选题。** 先看已有基线结果和失败分析，优先选择有实证、影响较明确的问题。提出方案时说明它为何可能产生预期收益，以及用哪项指标判断改动是否有效。[当前科研状态](科研文档/当前科研状态.md) · [问题索引](科研文档/问题索引.md)
-2. **用最少的实验判断方案去留。** 优先复用已有权重、预测掩膜、日志和逐病例结果。需要新实验时，先明确本轮改动、主要指标、需要兼顾的指标和通过条件，优先做能判断方案是否值得继续的单因素验证。通过验证集筛选后，再按需补正式测试或关键消融。收益不足时记录结果并结束本轮，避免反复调参或铺开组合实验。[实验协议](科研文档/实验协议.md)
-3. **在可比条件下量化收益与代价。** 沿用同一数据集的固定划分、评价口径和原始 SegMamba 基线，效率实测使用相同硬件与推理设置。同时检查整体分割指标、与目标问题有关的指标、参数量和实际效率。用验证集筛选与选模，冻结方案后再做内部测试。[实验协议](科研文档/实验协议.md)
-4. **按证据写创新点。** 交代现有问题或改进动机、具体方法、相对基线的量化收益及主要代价。候选方案先作为待验证假设，论文表述以正式对照结果支持的收益和适用范围为准。
+当前论文主线为[深层残差压缩](科研文档/ideas/A/README.md)与[首级扫描选择](科研文档/ideas/B/README.md)。[两年联合开发验证](科研文档/experiments/B/cross-dataset/2026-12-17-深层特征分解与首级选择两年验证.md)已完成并复核。新组合 VI 在两年均通过预登记开发筛选。[历史 A+B](科研文档/当前科研状态.md#两年冻结验证)的总体质量筛选未通过。两种组合分开报告。
 
-**Recent news: If you are interested in the research about vision language models, please refers to the latest work: https://github.com/MrGiovanni/RadGPT (ICCV2025)**
+## 本地 BraTS2020 与 BraTS2021 研究
 
-**Now we have open-sourced the pre-processing, training, inference, and metrics computation codes.**
-
-SegMamba: Long-range Sequential Modeling Mamba For 3D Medical Image Segmentation
-
-[https://arxiv.org/abs/2401.13560](https://arxiv.org/abs/2401.13560)
-
-![](images/method_figure.jpg)
-
-![](images/modules.jpg)
-
-Our advantage in speed and memory.
-![](images/segmamba_ablation.jpg)
-
-## Contact 
-If you have any questions about our project, please feel free to contact us by email at zxing565@connect.hkust-gz.edu.cn or via WeChat at 18340097191. Furthermore, the data underlying this article will be shared on reasonable request to gaof57@mail.sysu.edu.cn.
-
-## Environment install
-Clone this repository and navigate to the root directory of the project.
-
-```bash
-git clone https://github.com/ge-xing/SegMamba.git
-
-cd SegMamba
-```
-### Install causal-conv1d
-
-```bash
-cd causal-conv1d
-
-python setup.py install
-```
-
-### Install mamba
-
-```bash
-cd mamba
-
-python setup.py install
-```
-
-### Install monai 
-
-```bash
-pip install monai
-```
-
-## Simple test
-
-```bash
-python 0_inference.py
-```
-
-## Preprocessing, training, testing, inference, and metrics computation
+从项目根目录运行以下脚本。数据位置、环境、运行目录和既往权重见[运行环境与研究位置](科研文档/运行环境与研究位置.md)。原版示例和本课题的训练流程分开维护。
 
 ### 本地 BraTS 2021 数据
 
@@ -170,29 +113,81 @@ python evaluate_brats2020.py compare \
   --output-dir results/brats2020/paired-val
 ```
 
-`comparison.json` 输出候选模型减去基线的 Mean Dice 差值（百分点）、Mean HD95 差值（mm）和 95% 区间。另附 ET 分组结果及 `paired_patients.csv`。报告会标明两次效率实测的配置是否一致。
+`comparison.json` 输出候选模型减去基线的 Mean Dice 差值（百分点）、Mean HD95 差值（mm）和 95% 区间。另附 ET 分组结果及 `paired_patients.csv`。报告会标明两次效率实测的配置是否一致。在 `compare` 命令末尾加 `--review` 可同时查看各区及宏观的 Dice 和 HD95 分布、单例影响与 ET 判空变化。
 
-### B2 空间自适应双组方向门控
+### B 的冻结与复算入口
 
-只开启 `modules.direction_gate`，保留原始 v3 扫描顺序。八个 Mamba 层分别用零初始化的线性层在每个位置调节正反向组与跨切片组的权重，整模新增 1,448 个参数。默认关闭，旧权重沿用原路径。正式 B2 从头训练，不能给旧权重直接打开开关做正式评估。
-
-在配套 Linux GPU 环境先运行 `python -m pytest -q tests/test_direction_gate.py` 和 `python verify_brats2021_direction_gate.py`。后者使用原版权重和固定验证首例核对整卷输出，通过后生成本轮配置快照。真实 GPU 结果待验证。
-
-[门控实现](model_segmamba/direction_gate.py) · [B2 实验登记](科研文档/experiments/B/brats2021/2026-12-14-BraTS2021空间自适应双组方向门控.md) · [服务器任务单](科研文档/任务单/2026-12-14-BraTS2021空间自适应双组方向门控.md)
-
-### B1 层间互补扫描（已结项）
-
-BraTS2021 首轮只开启 `modules.complementary_scan`。每个编码阶段的第二层 Mamba 交换 H、W 轴并反转 D，输出在残差相加前恢复原坐标。使用与基线相同的 128³ 输入和 v3 后端。该开关需在训练前设置，默认关闭，评估从权重配置恢复。首轮训练和固定验证已完成，候选宏 Dice 下降 0.467 个百分点，未通过初筛。
-
-[方法与进度](科研文档/ideas/B/README.md) · [单因素实验](科研文档/experiments/B/brats2021/2026-12-12-BraTS2021层间互补扫描.md) · [归档任务单](科研文档/archive/已完成任务交接/2026-12-12-BraTS2021层间互补扫描.md) · [旧 TC 校正归档](科研文档/archive/B第二阶段/README.md)
+[冻结实验](科研文档/experiments/B/brats2020/2026-12-16-BraTS2020跨窗共享冻结验证.md#复现与核查)采用独立推理脚本。已有逐例表可直接用[配对复核工具](research/README.md)分析，无需加载模型。旧[滑窗对照](科研文档/experiments/B/brats2021/2026-12-15-BraTS2021固定预算滑窗验证.md#复现)、[B1 扫描和 B2 门控](科研文档/archive/B第三阶段/README.md)保留原路径供复现。
 
 ### 项目测试与历史脚本
 
-项目回归测试保存在 `tests/`。在已安装项目依赖的环境中运行 `python -m pytest -q`；`pytest.ini` 将默认收集范围限定为该目录，第三方 Mamba、causal-conv1d 的 CUDA 测试按需指定路径单独运行。`test_scale_lightweight.py` 检查配置、严格父权重加载和冻结旁路，`test_et_refinement.py` 检查候选区与空候选反传；轻量化结构测试用 Identity 替代 CUDA Mamba。`test_complementary_scan.py` 用顺序敏感的探针检查序列与梯度，并单独提供真实 CUDA 前后向测试。
+项目回归测试保存在 `tests/`。`test_paired_review.py` 用七组冻结结果和模拟配对表核对复算口径。在已安装项目依赖的环境中运行 `python -m pytest -q`；`pytest.ini` 将默认收集范围限定为该目录，第三方 Mamba、causal-conv1d 的 CUDA 测试按需指定路径单独运行。`test_scale_lightweight.py` 检查配置、严格父权重加载和冻结旁路，`test_et_refinement.py` 检查候选区与空候选反传；轻量化结构测试用 Identity 替代 CUDA Mamba。`test_complementary_scan.py` 用顺序敏感的探针检查序列与梯度，并单独提供真实 CUDA 前后向测试。
 
 `0_inference.py` 至 `5_compute_metrics.py` 为下文的原始 BraTS2023 示例。BraTS2020/2021 实验使用 `train_brats2020.py`、`train_brats2021.py` 及对应评估入口。已结项的 ET 候选、增强、校正及五折诊断脚本可从[探索归档](科研文档/archive/2026-12-07-ET探索/README.md)复现。
 
-### Data downloading 
+---
+
+## 上游说明与 BraTS2023 示例
+
+以下保留原项目说明、安装示例和致谢。毕业论文实验使用上文的本地入口。
+
+**Recent news: If you are interested in the research about vision language models, please refers to the latest work: https://github.com/MrGiovanni/RadGPT (ICCV2025)**
+
+**Now we have open-sourced the pre-processing, training, inference, and metrics computation codes.**
+
+SegMamba: Long-range Sequential Modeling Mamba For 3D Medical Image Segmentation
+
+[https://arxiv.org/abs/2401.13560](https://arxiv.org/abs/2401.13560)
+
+![](images/method_figure.jpg)
+
+![](images/modules.jpg)
+
+Our advantage in speed and memory.
+![](images/segmamba_ablation.jpg)
+
+## Contact
+If you have any questions about our project, please feel free to contact us by email at zxing565@connect.hkust-gz.edu.cn or via WeChat at 18340097191. Furthermore, the data underlying this article will be shared on reasonable request to gaof57@mail.sysu.edu.cn.
+
+## Environment install
+Clone this repository and navigate to the root directory of the project.
+
+```bash
+git clone https://github.com/ge-xing/SegMamba.git
+
+cd SegMamba
+```
+### Install causal-conv1d
+
+```bash
+cd causal-conv1d
+
+python setup.py install
+```
+
+### Install mamba
+
+```bash
+cd mamba
+
+python setup.py install
+```
+
+### Install monai
+
+```bash
+pip install monai
+```
+
+## Simple test
+
+```bash
+python 0_inference.py
+```
+
+## Preprocessing, training, testing, inference, and metrics computation
+
+### Data downloading
 
 Data is from [https://arxiv.org/abs/2305.17033](https://arxiv.org/abs/2305.17033)
 
@@ -218,7 +213,7 @@ python 2_preprocessing_mri.py
 After pre-processing, the data structure will be in this format:
 
 ![](images/data_structure.jpg)
-### Training 
+### Training
 
 When the pre-processing process is done, we can train our model.
 
@@ -235,7 +230,7 @@ The training logs and checkpoints are saved in:
 
 
 
-### Inference 
+### Inference
 
 When we have trained our models, we can inference all the data in testing set.
 

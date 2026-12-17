@@ -1,0 +1,41 @@
+2026-12-17 11:25:38.861735: I tensorflow/core/platform/cpu_feature_guard.cc:182] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+2026-12-17 11:25:39.428968: W tensorflow/compiler/tf2tensorrt/utils/py_utils.cc:38] TF-TRT Warning: Could not find TensorRT
+/home/hzh/anaconda3/envs/hwh-segmanba/lib/python3.8/site-packages/torchvision/datapoints/__init__.py:12: UserWarning: The torchvision.datapoints and torchvision.transforms.v2 namespaces are still Beta. While we do not expect major breaking changes, some APIs may still change according to user feedback. Please submit any feedback you may have in this issue: https://github.com/pytorch/vision/issues/6753, and you can also check out https://github.com/pytorch/vision/issues/7319 to learn more about the APIs that we suspect might involve future changes. You can silence this warning by calling torchvision.disable_beta_transforms_warning().
+  warnings.warn(_BETA_TRANSFORMS_WARNING)
+/home/hzh/anaconda3/envs/hwh-segmanba/lib/python3.8/site-packages/torchvision/transforms/v2/__init__.py:54: UserWarning: The torchvision.datapoints and torchvision.transforms.v2 namespaces are still Beta. While we do not expect major breaking changes, some APIs may still change according to user feedback. Please submit any feedback you may have in this issue: https://github.com/pytorch/vision/issues/6753, and you can also check out https://github.com/pytorch/vision/issues/7319 to learn more about the APIs that we suspect might involve future changes. You can silence this warning by calling torchvision.disable_beta_transforms_warning().
+  warnings.warn(_BETA_TRANSFORMS_WARNING)
+/home/hzh/anaconda3/envs/hwh-segmanba/lib/python3.8/site-packages/torch/_utils.py:776: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.  To access UntypedStorage directly, use tensor.untyped_storage() instead of tensor.storage()
+  return self.fget.__get__(instance, owner)()
+Validated ['BraTS2021_00000', 'BraTS2021_00230', 'BraTS2021_00440', 'BraTS2021_00657', 'BraTS2021_01036', 'BraTS2021_01191', 'BraTS2021_01359', 'BraTS2021_01518'] ['BraTS2021_00006', 'BraTS2021_00100', 'BraTS2021_00273', 'BraTS2021_00386', 'BraTS2021_00512', 'BraTS2021_00625', 'BraTS2021_00753', 'BraTS2021_01038', 'BraTS2021_01113', 'BraTS2021_01158', 'BraTS2021_01221', 'BraTS2021_01284', 'BraTS2021_01385', 'BraTS2021_01435', 'BraTS2021_01436', 'BraTS2021_01440', 'BraTS2021_01448', 'BraTS2021_01491', 'BraTS2021_01511', 'BraTS2021_01545', 'BraTS2021_01551', 'BraTS2021_01664']
+Moments BraTS2021_00000
+Moments BraTS2021_00230
+Moments BraTS2021_00440
+Moments BraTS2021_00657
+Moments BraTS2021_01036
+Moments BraTS2021_01191
+Moments BraTS2021_01359
+Moments BraTS2021_01518
+Calibrated {'W': [{'rank': 96, 'objective_retained': 0.18603112793232646, 'variance_error': 0.27422455297938486, 'standardized_error': 0.3706758617058428, 'weight_error': 0.8139688720676725}, {'rank': 112, 'objective_retained': 0.19550060078963136, 'variance_error': 0.2664439672225524, 'standardized_error': 0.37269043544383035, 'weight_error': 0.8044993992103674}], 'V': [{'rank': 96, 'objective_retained': 0.9576639871090566, 'variance_error': 0.04233601289094341, 'standardized_error': 0.05788051870383496, 'weight_error': 0.8578625137548391}, {'rank': 112, 'objective_retained': 0.9702334647315413, 'variance_error': 0.029766535268458436, 'standardized_error': 0.04466728536053066, 'weight_error': 0.8407535381185713}], 'C': [{'rank': 96, 'objective_retained': 0.9444074635258021, 'variance_error': 0.04397354568246019, 'standardized_error': 0.05559253647419796, 'weight_error': 0.8824390641481659}, {'rank': 112, 'objective_retained': 0.9593955637313448, 'variance_error': 0.032213977501825065, 'standardized_error': 0.04060443626865523, 'weight_error': 0.886252548066394}]}
+1 BraTS2021_00006 [1.769, 1.788, 1.791, 1.771, 1.763, 1.284] {'V': 0, 'C': 0, 'W': 0, 'CI': 0, 'E': 0, 'O': 0}
+2 BraTS2021_00100 [1.798, 1.77, 1.772, 1.773, 1.78, 1.309] {}
+3 BraTS2021_00273 [1.797, 1.775, 1.776, 1.776, 1.779, 1.282] {}
+4 BraTS2021_00386 [1.78, 1.777, 1.779, 1.778, 1.773, 1.286] {}
+5 BraTS2021_00512 [1.785, 1.774, 1.779, 1.78, 1.778, 1.291] {}
+6 BraTS2021_00625 [1.777, 1.776, 1.789, 1.783, 1.783, 1.294] {}
+7 BraTS2021_00753 [1.783, 1.77, 1.784, 1.788, 1.782, 1.301] {}
+8 BraTS2021_01038 [1.783, 1.774, 1.786, 1.787, 1.789, 1.292] {'C': 0, 'CI': 0, 'V': 0, 'O': 0, 'W': 0, 'E': 0}
+9 BraTS2021_01113 [1.795, 1.786, 1.782, 1.783, 1.79, 1.296] {}
+10 BraTS2021_01158 [1.787, 1.781, 1.784, 1.789, 1.779, 1.296] {}
+11 BraTS2021_01221 [1.794, 1.791, 1.787, 1.785, 1.783, 1.296] {}
+12 BraTS2021_01284 [1.791, 1.78, 1.792, 1.788, 1.78, 1.298] {}
+13 BraTS2021_01385 [1.788, 1.781, 1.78, 1.788, 1.782, 1.298] {}
+14 BraTS2021_01435 [1.789, 1.781, 1.785, 1.78, 1.788, 1.296] {}
+15 BraTS2021_01436 [1.793, 1.782, 1.785, 1.782, 1.778, 1.293] {'CI': 0, 'O': 0, 'C': 0, 'E': 0, 'V': 0, 'W': 0}
+16 BraTS2021_01440 [1.796, 1.785, 1.787, 1.783, 1.786, 1.303] {}
+17 BraTS2021_01448 [1.792, 1.785, 1.788, 1.792, 1.779, 1.298] {}
+18 BraTS2021_01491 [1.789, 1.786, 1.79, 1.798, 1.787, 1.302] {}
+19 BraTS2021_01511 [1.785, 1.78, 1.796, 1.786, 1.786, 1.297] {}
+20 BraTS2021_01545 [1.794, 1.777, 1.789, 1.791, 1.791, 1.298] {}
+21 BraTS2021_01551 [1.793, 1.78, 1.784, 1.797, 1.78, 1.291] {}
+22 BraTS2021_01664 [1.79, 1.783, 1.783, 1.787, 1.788, 1.292] {'O': 0, 'E': 0, 'CI': 0, 'W': 0, 'C': 0, 'V': 0}

@@ -1,0 +1,368 @@
+{
+  "script_sha256": "471f5e4732f261f045ec2fa17f472dec33f49f7eac58f3efb4ba9d81beef0639",
+  "overlap": [
+    [
+      "BraTS20_Training_066",
+      "BraTS2021_01258"
+    ],
+    [
+      "BraTS20_Training_067",
+      "BraTS2021_01260"
+    ],
+    [
+      "BraTS20_Training_090",
+      "BraTS2021_01220"
+    ],
+    [
+      "BraTS20_Training_100",
+      "BraTS2021_01256"
+    ],
+    [
+      "BraTS20_Training_168",
+      "BraTS2021_01284"
+    ],
+    [
+      "BraTS20_Training_179",
+      "BraTS2021_01002"
+    ],
+    [
+      "BraTS20_Training_249",
+      "BraTS2021_00148"
+    ]
+  ],
+  "historical_ablation": {
+    "macro_HD95_2020": {
+      "original": 12.626558214757441,
+      "deep_only": 12.579370131368963,
+      "light_decoder2": 17.513062952334387,
+      "both": 17.337016715167557
+    },
+    "deep_only_parameter_reduction_pct": 35.43343204947369,
+    "new_negative_ET_FP_2021": {
+      "BraTS2021_01435": 2,
+      "BraTS2021_01551": 1
+    },
+    "A_stage0_share_of_profiled_gpu_time_pct": [
+      33.21826555506582,
+      33.181604200750485,
+      33.16543357152372
+    ]
+  },
+  "A_2020_drops_gt_1pp": {
+    "I-A": [
+      "BraTS20_Training_027",
+      "BraTS20_Training_078",
+      "BraTS20_Training_148",
+      "BraTS20_Training_232",
+      "BraTS20_Training_249",
+      "BraTS20_Training_250",
+      "BraTS20_Training_281",
+      "BraTS20_Training_290",
+      "BraTS20_Training_321"
+    ],
+    "P4-A": []
+  },
+  "2026-12-16-BraTS2020原版权重迁移与组合验证": {
+    "files": 30,
+    "review_sha256": "d4355a080d17c755fcec21f66ce190916ecd22bcf5a99868ecefa427d0cbe626",
+    "n": 55,
+    "device": "GPU-963bae64-ec19-6586-204e-6b7574eb51fc",
+    "timings": 378,
+    "reverse_matches": 48,
+    "mask_fingerprints": 330,
+    "A_parameter_reduction_pct": 35.731615589820585,
+    "probe_patients": 8,
+    "probe_update_pct": {
+      "O": 0.5874580005183816,
+      "A": 16.612912341952324
+    },
+    "ET_counts": {
+      "O": {
+        "empty": 0,
+        "nonempty_zero": 0,
+        "fp_cases": 3
+      },
+      "A": {
+        "empty": 1,
+        "nonempty_zero": 0,
+        "fp_cases": 3
+      },
+      "B": {
+        "empty": 0,
+        "nonempty_zero": 0,
+        "fp_cases": 3
+      },
+      "AB": {
+        "empty": 1,
+        "nonempty_zero": 0,
+        "fp_cases": 3
+      },
+      "D": {
+        "empty": 0,
+        "nonempty_zero": 0,
+        "fp_cases": 3
+      },
+      "AD": {
+        "empty": 0,
+        "nonempty_zero": 0,
+        "fp_cases": 3
+      }
+    },
+    "pairs": {
+      "B-O": {
+        "macro_dice_pp": 0.001035342896949164,
+        "macro_hd95_mm": -3.3484483931932694e-05,
+        "paired_saving_pct": 20.39715396646573,
+        "drops_gt_1pp": 0,
+        "failed_gates": []
+      },
+      "AB-A": {
+        "macro_dice_pp": 0.021277360127014915,
+        "macro_hd95_mm": 0.01107594676927733,
+        "paired_saving_pct": 25.356982180585717,
+        "drops_gt_1pp": 0,
+        "failed_gates": []
+      },
+      "A-O": {
+        "macro_dice_pp": -0.06341369203451912,
+        "macro_hd95_mm": 4.710052781447709,
+        "paired_saving_pct": 19.157168846740234,
+        "drops_gt_1pp": 11
+      },
+      "AB-O": {
+        "macro_dice_pp": -0.04213633190750427,
+        "macro_hd95_mm": 4.7211287282169865,
+        "paired_saving_pct": 39.66572285580604,
+        "drops_gt_1pp": 10,
+        "failed_gates": [
+          "ET_hd95",
+          "TC_hd95",
+          "WT_hd95",
+          "empty",
+          "macro_hd95"
+        ]
+      },
+      "AB-B": {
+        "macro_dice_pp": -0.04317167480445337,
+        "macro_hd95_mm": 4.721162212700919,
+        "paired_saving_pct": 24.273898623932833,
+        "drops_gt_1pp": 10
+      },
+      "B-D": {
+        "macro_dice_pp": 0.029382349574695352,
+        "macro_hd95_mm": -0.11967029564838053,
+        "paired_saving_pct": -0.05455986183890982,
+        "drops_gt_1pp": 1
+      },
+      "AB-AD": {
+        "macro_dice_pp": -0.014869260480538412,
+        "macro_hd95_mm": 4.41939907216412,
+        "paired_saving_pct": -0.03847171098139146,
+        "drops_gt_1pp": 1
+      },
+      "D-O": {
+        "macro_dice_pp": -0.028347006677746187,
+        "macro_hd95_mm": 0.11963681116444859,
+        "paired_saving_pct": 20.515002146931504,
+        "drops_gt_1pp": 1
+      },
+      "AD-A": {
+        "macro_dice_pp": 0.036146620607553324,
+        "macro_hd95_mm": -4.408323125394843,
+        "paired_saving_pct": 25.375139796939827,
+        "drops_gt_1pp": 2
+      }
+    }
+  },
+  "2026-12-16-BraTS2021首级共享更新与跳层验证": {
+    "files": 35,
+    "review_sha256": "f85051a1c7343f8153d9fa55d39921b5e6e1822e4b3e7b3b5a66c766ade88ce3",
+    "n": 187,
+    "device": "GPU-963bae64-ec19-6586-204e-6b7574eb51fc",
+    "timings": 812,
+    "reverse_matches": 64,
+    "mask_fingerprints": 748,
+    "probe_patients": 16,
+    "probe_update_pct": {
+      "O": 0.49161710776388645
+    },
+    "ET_counts": {
+      "G": {
+        "empty": 0,
+        "nonempty_zero": 0,
+        "fp_cases": 4
+      },
+      "P4": {
+        "empty": 0,
+        "nonempty_zero": 0,
+        "fp_cases": 4
+      },
+      "D4": {
+        "empty": 0,
+        "nonempty_zero": 0,
+        "fp_cases": 4
+      },
+      "I": {
+        "empty": 0,
+        "nonempty_zero": 0,
+        "fp_cases": 4
+      }
+    },
+    "pairs": {
+      "P4-G": {
+        "macro_dice_pp": -0.0002693356834241661,
+        "macro_hd95_mm": -0.00016272914510048796,
+        "paired_saving_pct": 20.486011455817486,
+        "drops_gt_1pp": 0,
+        "failed_gates": []
+      },
+      "P4-D4": {
+        "macro_dice_pp": 0.04597183183159522,
+        "macro_hd95_mm": 0.06581860362899025,
+        "paired_saving_pct": -0.0329687268564971,
+        "drops_gt_1pp": 3
+      },
+      "P4-I": {
+        "macro_dice_pp": 0.0014650107882119682,
+        "macro_hd95_mm": 0.0005855965579909046,
+        "paired_saving_pct": -8.042439147160053,
+        "drops_gt_1pp": 0
+      },
+      "D4-G": {
+        "macro_dice_pp": -0.04624116751501939,
+        "macro_hd95_mm": -0.06598133277409074,
+        "paired_saving_pct": 20.43911220231257,
+        "drops_gt_1pp": 1,
+        "failed_gates": []
+      },
+      "I-G": {
+        "macro_dice_pp": -0.0017343464716361343,
+        "macro_hd95_mm": -0.0007483257030913927,
+        "paired_saving_pct": 26.358865993805935,
+        "drops_gt_1pp": 0,
+        "failed_gates": []
+      },
+      "D4-I": {
+        "macro_dice_pp": -0.04450682104338326,
+        "macro_hd95_mm": -0.06523300707099931,
+        "paired_saving_pct": -8.041171876274,
+        "drops_gt_1pp": 1
+      }
+    },
+    "P4_fewer_changes_median_ci95": [
+      14.0,
+      17.0
+    ],
+    "skip_vs_P4_saving_pct": 7.443777843820976,
+    "reverse_patient_first_arms": {
+      "G": 16,
+      "P4": 0,
+      "D4": 0,
+      "I": 0
+    }
+  },
+  "2026-12-16-BraTS2021轻量模型组合与跳层验证": {
+    "files": 37,
+    "review_sha256": "72dfb45fac6e1c58a74ab43030c06012c1246d77a676a55e7f8c16013c93a3e2",
+    "n": 187,
+    "device": "GPU-963bae64-ec19-6586-204e-6b7574eb51fc",
+    "timings": 812,
+    "reverse_matches": 64,
+    "mask_fingerprints": 748,
+    "A_parameter_reduction_pct": 35.731615589820585,
+    "A_stage0_parameter_share_pct": 0.145349467887452,
+    "probe_patients": 16,
+    "probe_update_pct": {
+      "A": 0.7568523404188454
+    },
+    "ET_counts": {
+      "O": {
+        "empty": 0,
+        "nonempty_zero": 0,
+        "fp_cases": 4
+      },
+      "A": {
+        "empty": 0,
+        "nonempty_zero": 0,
+        "fp_cases": 6
+      },
+      "AB": {
+        "empty": 0,
+        "nonempty_zero": 0,
+        "fp_cases": 6
+      },
+      "AI": {
+        "empty": 0,
+        "nonempty_zero": 0,
+        "fp_cases": 6
+      }
+    },
+    "pairs": {
+      "AB-A": {
+        "macro_dice_pp": -0.000623205780144969,
+        "macro_hd95_mm": 0.0006314339202889369,
+        "paired_saving_pct": 25.03419952321051,
+        "drops_gt_1pp": 0,
+        "failed_gates": []
+      },
+      "AI-A": {
+        "macro_dice_pp": 0.0012946663640208541,
+        "macro_hd95_mm": 0.045255459001104476,
+        "paired_saving_pct": 32.68964250372115,
+        "drops_gt_1pp": 0,
+        "failed_gates": []
+      },
+      "AB-AI": {
+        "macro_dice_pp": -0.0019178721441658229,
+        "macro_hd95_mm": -0.04462402508081556,
+        "paired_saving_pct": -11.394766620450225,
+        "drops_gt_1pp": 0
+      },
+      "A-O": {
+        "macro_dice_pp": -0.5105658423209021,
+        "macro_hd95_mm": 1.7610064481615233,
+        "paired_saving_pct": 19.499142926660173,
+        "drops_gt_1pp": 29
+      },
+      "AB-O": {
+        "macro_dice_pp": -0.5111890481010471,
+        "macro_hd95_mm": 1.7616378820818124,
+        "paired_saving_pct": 39.64003331649949,
+        "drops_gt_1pp": 29,
+        "failed_gates": [
+          "ET_dice",
+          "ET_hd95",
+          "TC_hd95",
+          "fp_cases",
+          "macro_dice",
+          "macro_hd95"
+        ]
+      },
+      "AI-O": {
+        "macro_dice_pp": -0.5092711759568812,
+        "macro_hd95_mm": 1.8062619071626278,
+        "paired_saving_pct": 45.81766071370738,
+        "drops_gt_1pp": 28,
+        "failed_gates": [
+          "ET_dice",
+          "ET_hd95",
+          "TC_hd95",
+          "fp_cases",
+          "macro_dice",
+          "macro_hd95"
+        ]
+      }
+    },
+    "P4_fewer_changes_median_ci95": [
+      33.0,
+      49.0
+    ],
+    "skip_vs_P4_saving_pct": 10.22917589950616,
+    "reverse_patient_first_arms": {
+      "O": 4,
+      "A": 4,
+      "AB": 4,
+      "AI": 4
+    }
+  }
+}

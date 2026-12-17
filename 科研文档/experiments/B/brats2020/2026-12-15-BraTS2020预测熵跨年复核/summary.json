@@ -1,0 +1,775 @@
+{
+  "n": 55,
+  "units": "Dice levels %, gains pp, HD95 mm",
+  "threshold": 0.5354811841486439,
+  "overlap_ids": [
+    "BraTS20_Training_066",
+    "BraTS20_Training_067",
+    "BraTS20_Training_090",
+    "BraTS20_Training_100",
+    "BraTS20_Training_168",
+    "BraTS20_Training_179",
+    "BraTS20_Training_249"
+  ],
+  "original": {
+    "n": 55,
+    "selected": 55,
+    "improved": 23,
+    "worse": 32,
+    "hurt_gt1": 1,
+    "hit_gt1": 4,
+    "total_gt1": 4,
+    "gain_pp": 0.1888313523310462,
+    "hd_change_mm": -0.08152527765480427,
+    "levels": {
+      "macro_dice": 81.57637590156943,
+      "WT_dice": 90.99952009386426,
+      "TC_dice": 82.14678117072312,
+      "ET_dice": 71.58282644012087,
+      "macro_hd95_mm": 12.626558214757441,
+      "WT_hd95_mm": 4.292253261260508,
+      "TC_hd95_mm": 7.297272239579872,
+      "ET_hd95_mm": 26.290149143431943
+    },
+    "et_negative": 5,
+    "et_fp_ids": [
+      "BraTS20_Training_272",
+      "BraTS20_Training_281",
+      "BraTS20_Training_330"
+    ],
+    "et_fp_voxels": 8827,
+    "et_positive": 50,
+    "et_blank": 0,
+    "et_zero_nonempty": 0,
+    "et_positive_dice": 74.74110908413294
+  },
+  "E2": {
+    "n": 55,
+    "selected": 0,
+    "improved": 0,
+    "worse": 0,
+    "hurt_gt1": 0,
+    "hit_gt1": 0,
+    "total_gt1": 4,
+    "gain_pp": 0.0,
+    "hd_change_mm": 0.0,
+    "levels": {
+      "macro_dice": 81.38754454923837,
+      "WT_dice": 90.7923177647905,
+      "TC_dice": 82.13979374643318,
+      "ET_dice": 71.23052213649142,
+      "macro_hd95_mm": 12.708083492412248,
+      "WT_hd95_mm": 4.466158698872598,
+      "TC_hd95_mm": 7.18944338722264,
+      "ET_hd95_mm": 26.468648391141496
+    },
+    "et_negative": 5,
+    "et_fp_ids": [
+      "BraTS20_Training_272",
+      "BraTS20_Training_281",
+      "BraTS20_Training_330"
+    ],
+    "et_fp_voxels": 5637,
+    "et_positive": 50,
+    "et_blank": 0,
+    "et_zero_nonempty": 0,
+    "et_positive_dice": 74.35357435014056
+  },
+  "R2_quantiles": [
+    0.14614663236079187,
+    0.33773594191454387,
+    0.5893676487679526,
+    0.8433740966324093
+  ],
+  "grids_shared": 0,
+  "main": {
+    "k": 7,
+    "avg_windows": 10.290909090909091,
+    "selected_ids": [
+      "BraTS20_Training_086",
+      "BraTS20_Training_148",
+      "BraTS20_Training_250",
+      "BraTS20_Training_268",
+      "BraTS20_Training_281",
+      "BraTS20_Training_298",
+      "BraTS20_Training_330"
+    ],
+    "full": {
+      "R2": {
+        "n": 55,
+        "selected": 7,
+        "improved": 6,
+        "worse": 1,
+        "hurt_gt1": 0,
+        "hit_gt1": 3,
+        "total_gt1": 4,
+        "gain_pp": 0.27483418478587746,
+        "hd_change_mm": -0.08954661687302697,
+        "levels": {
+          "macro_dice": 81.66237873402426,
+          "WT_dice": 91.06397176749057,
+          "TC_dice": 82.27371625867092,
+          "ET_dice": 71.64944817591123,
+          "macro_hd95_mm": 12.61853687553922,
+          "WT_hd95_mm": 4.407455652140853,
+          "TC_hd95_mm": 7.198791962529992,
+          "ET_hd95_mm": 26.249363011946816
+        },
+        "et_negative": 5,
+        "et_fp_ids": [
+          "BraTS20_Training_272",
+          "BraTS20_Training_281",
+          "BraTS20_Training_330"
+        ],
+        "et_fp_voxels": 8737,
+        "et_positive": 50,
+        "et_blank": 0,
+        "et_zero_nonempty": 0,
+        "et_positive_dice": 74.81439299350237
+      },
+      "R1": {
+        "n": 55,
+        "selected": 7,
+        "improved": 5,
+        "worse": 2,
+        "hurt_gt1": 0,
+        "hit_gt1": 2,
+        "total_gt1": 4,
+        "gain_pp": 0.23489526630251395,
+        "hd_change_mm": -0.14089727924770806,
+        "levels": {
+          "macro_dice": 81.62243981554089,
+          "WT_dice": 91.06529073590609,
+          "TC_dice": 82.2475885664376,
+          "ET_dice": 71.55444014427893,
+          "macro_hd95_mm": 12.56718621316454,
+          "WT_hd95_mm": 4.30871366556155,
+          "TC_hd95_mm": 7.132716508806741,
+          "ET_hd95_mm": 26.260128465125323
+        },
+        "et_negative": 5,
+        "et_fp_ids": [
+          "BraTS20_Training_272",
+          "BraTS20_Training_281",
+          "BraTS20_Training_330"
+        ],
+        "et_fp_voxels": 5604,
+        "et_positive": 50,
+        "et_blank": 0,
+        "et_zero_nonempty": 0,
+        "et_positive_dice": 74.70988415870684
+      },
+      "R0_gain_pp": 0.024033081205769514,
+      "R0_hd_change_mm": -0.01037594442879327
+    },
+    "positive": {
+      "R2": {
+        "n": 50,
+        "selected": 4,
+        "improved": 4,
+        "worse": 0,
+        "hurt_gt1": 0,
+        "hit_gt1": 3,
+        "total_gt1": 4,
+        "gain_pp": 0.2953295164805661,
+        "hd_change_mm": -0.11311698677617382,
+        "levels": {
+          "macro_dice": 82.98812251456734,
+          "WT_dice": 91.01977343483773,
+          "TC_dice": 83.13020111536188,
+          "ET_dice": 74.81439299350237,
+          "macro_hd95_mm": 5.929352201342182,
+          "WT_hd95_mm": 4.571543581405733,
+          "TC_hd95_mm": 6.729933557646081,
+          "ET_hd95_mm": 6.48657946497473
+        },
+        "et_negative": 0,
+        "et_fp_ids": [],
+        "et_fp_voxels": 0,
+        "et_positive": 50,
+        "et_blank": 0,
+        "et_zero_nonempty": 0,
+        "et_positive_dice": 74.81439299350237
+      },
+      "R1": {
+        "n": 50,
+        "selected": 4,
+        "improved": 3,
+        "worse": 1,
+        "hurt_gt1": 0,
+        "hit_gt1": 2,
+        "total_gt1": 4,
+        "gain_pp": 0.25942294470570076,
+        "hd_change_mm": -0.15527868880110554,
+        "levels": {
+          "macro_dice": 82.95221594279246,
+          "WT_dice": 91.02448279092782,
+          "TC_dice": 83.12228087874274,
+          "ET_dice": 74.70988415870684,
+          "macro_hd95_mm": 5.887190499317249,
+          "WT_hd95_mm": 4.4629273961684985,
+          "TC_hd95_mm": 6.700222638312159,
+          "ET_hd95_mm": 6.49842146347109
+        },
+        "et_negative": 0,
+        "et_fp_ids": [],
+        "et_fp_voxels": 0,
+        "et_positive": 50,
+        "et_blank": 0,
+        "et_zero_nonempty": 0,
+        "et_positive_dice": 74.70988415870684
+      },
+      "R0_gain_pp": 0.02477923347932196,
+      "R0_hd_change_mm": -0.013548456529640394
+    },
+    "nonoverlap_fixed": {
+      "R2": {
+        "n": 48,
+        "selected": 7,
+        "improved": 6,
+        "worse": 1,
+        "hurt_gt1": 0,
+        "hit_gt1": 3,
+        "total_gt1": 4,
+        "gain_pp": 0.3149141700671512,
+        "hd_change_mm": -0.1026054985003434,
+        "levels": {
+          "macro_dice": 80.24697979330405,
+          "WT_dice": 90.81708661941565,
+          "TC_dice": 80.71541998430835,
+          "ET_dice": 69.20843277618818,
+          "macro_hd95_mm": 13.931671383846151,
+          "WT_hd95_mm": 4.550590667502761,
+          "TC_hd95_mm": 7.45770371740834,
+          "ET_hd95_mm": 29.786719766627346
+        },
+        "et_negative": 5,
+        "et_fp_ids": [
+          "BraTS20_Training_272",
+          "BraTS20_Training_281",
+          "BraTS20_Training_330"
+        ],
+        "et_fp_voxels": 8737,
+        "et_positive": 43,
+        "et_blank": 0,
+        "et_zero_nonempty": 0,
+        "et_positive_dice": 72.60476216876819
+      },
+      "R1": {
+        "n": 48,
+        "selected": 7,
+        "improved": 5,
+        "worse": 2,
+        "hurt_gt1": 0,
+        "hit_gt1": 2,
+        "total_gt1": 4,
+        "gain_pp": 0.2691508259716306,
+        "hd_change_mm": -0.1614447991379988,
+        "levels": {
+          "macro_dice": 80.20121644920853,
+          "WT_dice": 90.81859793739177,
+          "TC_dice": 80.68548200362433,
+          "ET_dice": 69.09956940660952,
+          "macro_hd95_mm": 13.872832083208495,
+          "WT_hd95_mm": 4.437448807880643,
+          "TC_hd95_mm": 7.3819922600171175,
+          "ET_hd95_mm": 29.799055181727724
+        },
+        "et_negative": 5,
+        "et_fp_ids": [
+          "BraTS20_Training_272",
+          "BraTS20_Training_281",
+          "BraTS20_Training_330"
+        ],
+        "et_fp_voxels": 5604,
+        "et_positive": 43,
+        "et_blank": 0,
+        "et_zero_nonempty": 0,
+        "et_positive_dice": 72.48324026784317
+      },
+      "R0_gain_pp": 0.02894238848477335,
+      "R0_hd_change_mm": -0.013039609608886936
+    },
+    "largest": "BraTS20_Training_086",
+    "without_largest": {
+      "R2": {
+        "n": 54,
+        "selected": 6,
+        "improved": 5,
+        "worse": 1,
+        "hurt_gt1": 0,
+        "hit_gt1": 2,
+        "total_gt1": 3,
+        "gain_pp": 0.10496550477637409,
+        "hd_change_mm": -0.06622177625957736,
+        "levels": {
+          "macro_dice": 82.61031826261818,
+          "WT_dice": 91.54584946041969,
+          "TC_dice": 83.71342180559559,
+          "ET_dice": 72.57168352183925,
+          "macro_hd95_mm": 12.73525172588213,
+          "WT_hd95_mm": 4.3341381593038175,
+          "TC_hd95_mm": 7.206504221407856,
+          "ET_hd95_mm": 26.66511279693471
+        },
+        "et_negative": 5,
+        "et_fp_ids": [
+          "BraTS20_Training_272",
+          "BraTS20_Training_281",
+          "BraTS20_Training_330"
+        ],
+        "et_fp_voxels": 8737,
+        "et_positive": 49,
+        "et_blank": 0,
+        "et_zero_nonempty": 0,
+        "et_positive_dice": 75.89532469753713
+      },
+      "R1": {
+        "n": 54,
+        "selected": 6,
+        "improved": 4,
+        "worse": 2,
+        "hurt_gt1": 0,
+        "hit_gt1": 1,
+        "total_gt1": 3,
+        "gain_pp": 0.06428697669146682,
+        "hd_change_mm": -0.11852337682638216,
+        "levels": {
+          "macro_dice": 82.56963973453328,
+          "WT_dice": 91.54719285417625,
+          "TC_dice": 83.6868102672098,
+          "ET_dice": 72.47491608221377,
+          "macro_hd95_mm": 12.682950125315324,
+          "WT_hd95_mm": 4.23356761741749,
+          "TC_hd95_mm": 7.1392051481712135,
+          "ET_hd95_mm": 26.676077610357268
+        },
+        "et_negative": 5,
+        "et_fp_ids": [
+          "BraTS20_Training_272",
+          "BraTS20_Training_281",
+          "BraTS20_Training_330"
+        ],
+        "et_fp_voxels": 5604,
+        "et_positive": 49,
+        "et_blank": 0,
+        "et_zero_nonempty": 0,
+        "et_positive_dice": 75.78868302937843
+      },
+      "R0_gain_pp": 0.002210730744228747,
+      "R0_hd_change_mm": -0.007388422837408918
+    },
+    "nonoverlap_matched": {
+      "R2": {
+        "n": 48,
+        "selected": 7,
+        "improved": 6,
+        "worse": 1,
+        "hurt_gt1": 0,
+        "hit_gt1": 3,
+        "total_gt1": 4,
+        "gain_pp": 0.3149141700671512,
+        "hd_change_mm": -0.1026054985003434,
+        "levels": {
+          "macro_dice": 80.24697979330405,
+          "WT_dice": 90.81708661941565,
+          "TC_dice": 80.71541998430835,
+          "ET_dice": 69.20843277618818,
+          "macro_hd95_mm": 13.931671383846151,
+          "WT_hd95_mm": 4.550590667502761,
+          "TC_hd95_mm": 7.45770371740834,
+          "ET_hd95_mm": 29.786719766627346
+        },
+        "et_negative": 5,
+        "et_fp_ids": [
+          "BraTS20_Training_272",
+          "BraTS20_Training_281",
+          "BraTS20_Training_330"
+        ],
+        "et_fp_voxels": 8737,
+        "et_positive": 43,
+        "et_blank": 0,
+        "et_zero_nonempty": 0,
+        "et_positive_dice": 72.60476216876819
+      },
+      "R1": {
+        "n": 48,
+        "selected": 7,
+        "improved": 5,
+        "worse": 2,
+        "hurt_gt1": 0,
+        "hit_gt1": 2,
+        "total_gt1": 4,
+        "gain_pp": 0.2691508259716306,
+        "hd_change_mm": -0.1614447991379988,
+        "levels": {
+          "macro_dice": 80.20121644920853,
+          "WT_dice": 90.81859793739177,
+          "TC_dice": 80.68548200362433,
+          "ET_dice": 69.09956940660952,
+          "macro_hd95_mm": 13.872832083208495,
+          "WT_hd95_mm": 4.437448807880643,
+          "TC_hd95_mm": 7.3819922600171175,
+          "ET_hd95_mm": 29.799055181727724
+        },
+        "et_negative": 5,
+        "et_fp_ids": [
+          "BraTS20_Training_272",
+          "BraTS20_Training_281",
+          "BraTS20_Training_330"
+        ],
+        "et_fp_voxels": 5604,
+        "et_positive": 43,
+        "et_blank": 0,
+        "et_zero_nonempty": 0,
+        "et_positive_dice": 72.48324026784317
+      },
+      "R0_gain_pp": 0.033163153472136137,
+      "R0_hd_change_mm": -0.014941219343516284
+    }
+  },
+  "five": {
+    "k": 5,
+    "avg_windows": 9.636363636363637,
+    "selected_ids": [
+      "BraTS20_Training_086",
+      "BraTS20_Training_148",
+      "BraTS20_Training_268",
+      "BraTS20_Training_281",
+      "BraTS20_Training_298"
+    ],
+    "full": {
+      "R2": {
+        "n": 55,
+        "selected": 5,
+        "improved": 4,
+        "worse": 1,
+        "hurt_gt1": 0,
+        "hit_gt1": 3,
+        "total_gt1": 4,
+        "gain_pp": 0.2622249971436951,
+        "hd_change_mm": -0.08197544690467583,
+        "levels": {
+          "macro_dice": 81.64976954638206,
+          "WT_dice": 91.0495396777364,
+          "TC_dice": 82.2493676326301,
+          "ET_dice": 71.65040132877968,
+          "macro_hd95_mm": 12.626108045507573,
+          "WT_hd95_mm": 4.4085532669820005,
+          "TC_hd95_mm": 7.199045857890732,
+          "ET_hd95_mm": 26.27072501164998
+        },
+        "et_negative": 5,
+        "et_fp_ids": [
+          "BraTS20_Training_272",
+          "BraTS20_Training_281",
+          "BraTS20_Training_330"
+        ],
+        "et_fp_voxels": 8770,
+        "et_positive": 50,
+        "et_blank": 0,
+        "et_zero_nonempty": 0,
+        "et_positive_dice": 74.81544146165764
+      },
+      "R1": {
+        "n": 55,
+        "selected": 5,
+        "improved": 3,
+        "worse": 2,
+        "hurt_gt1": 0,
+        "hit_gt1": 2,
+        "total_gt1": 4,
+        "gain_pp": 0.21935703843653623,
+        "hd_change_mm": -0.10282979902772156,
+        "levels": {
+          "macro_dice": 81.6069015876749,
+          "WT_dice": 91.053372015746,
+          "TC_dice": 82.22261468168733,
+          "ET_dice": 71.54471806559134,
+          "macro_hd95_mm": 12.605253693384526,
+          "WT_hd95_mm": 4.424635682935705,
+          "TC_hd95_mm": 7.131010023722501,
+          "ET_hd95_mm": 26.260115373495367
+        },
+        "et_negative": 5,
+        "et_fp_ids": [
+          "BraTS20_Training_272",
+          "BraTS20_Training_281",
+          "BraTS20_Training_330"
+        ],
+        "et_fp_voxels": 5637,
+        "et_positive": 50,
+        "et_blank": 0,
+        "et_zero_nonempty": 0,
+        "et_positive_dice": 74.69918987215048
+      },
+      "R0_gain_pp": 0.017166486575549655,
+      "R0_hd_change_mm": -0.007411388877709479
+    },
+    "positive": {
+      "R2": {
+        "n": 50,
+        "selected": 3,
+        "improved": 3,
+        "worse": 0,
+        "hurt_gt1": 0,
+        "hit_gt1": 3,
+        "total_gt1": 4,
+        "gain_pp": 0.2888686011203129,
+        "hd_change_mm": -0.1049929130320125,
+        "levels": {
+          "macro_dice": 82.98166159920707,
+          "WT_dice": 91.0001474257278,
+          "TC_dice": 83.12939591023579,
+          "ET_dice": 74.81544146165764,
+          "macro_hd95_mm": 5.937476275086343,
+          "WT_hd95_mm": 4.579107702634911,
+          "TC_hd95_mm": 6.723243457975906,
+          "ET_hd95_mm": 6.510077664648211
+        },
+        "et_negative": 0,
+        "et_fp_ids": [],
+        "et_fp_voxels": 0,
+        "et_positive": 50,
+        "et_blank": 0,
+        "et_zero_nonempty": 0,
+        "et_positive_dice": 74.81544146165764
+      },
+      "R1": {
+        "n": 50,
+        "selected": 3,
+        "improved": 2,
+        "worse": 1,
+        "hurt_gt1": 0,
+        "hit_gt1": 2,
+        "total_gt1": 4,
+        "gain_pp": 0.2497400850992726,
+        "hd_change_mm": -0.11360867378014533,
+        "levels": {
+          "macro_dice": 82.94253308318602,
+          "WT_dice": 91.00762148837137,
+          "TC_dice": 83.12078788903625,
+          "ET_dice": 74.69918987215048,
+          "macro_hd95_mm": 5.92886051433821,
+          "WT_hd95_mm": 4.596798360183985,
+          "TC_hd95_mm": 6.691376120152504,
+          "ET_hd95_mm": 6.498407062678139
+        },
+        "et_negative": 0,
+        "et_fp_ids": [],
+        "et_fp_voxels": 0,
+        "et_positive": 50,
+        "et_blank": 0,
+        "et_zero_nonempty": 0,
+        "et_positive_dice": 74.69918987215048
+      },
+      "R0_gain_pp": 0.01769945248522997,
+      "R0_hd_change_mm": -0.00967746894974314
+    },
+    "nonoverlap_fixed": {
+      "R2": {
+        "n": 48,
+        "selected": 5,
+        "improved": 4,
+        "worse": 1,
+        "hurt_gt1": 0,
+        "hit_gt1": 3,
+        "total_gt1": 4,
+        "gain_pp": 0.300466142560484,
+        "hd_change_mm": -0.09393019957827438,
+        "levels": {
+          "macro_dice": 80.23253176579739,
+          "WT_dice": 90.80054984990566,
+          "TC_dice": 80.68752051696991,
+          "ET_dice": 69.2095249305166,
+          "macro_hd95_mm": 13.94034668276822,
+          "WT_hd95_mm": 4.551848351174909,
+          "TC_hd95_mm": 7.457994639175857,
+          "ET_hd95_mm": 29.811197057953894
+        },
+        "et_negative": 5,
+        "et_fp_ids": [
+          "BraTS20_Training_272",
+          "BraTS20_Training_281",
+          "BraTS20_Training_330"
+        ],
+        "et_fp_voxels": 8770,
+        "et_positive": 43,
+        "et_blank": 0,
+        "et_zero_nonempty": 0,
+        "et_positive_dice": 72.60598131778596
+      },
+      "R1": {
+        "n": 48,
+        "selected": 5,
+        "improved": 3,
+        "worse": 2,
+        "hurt_gt1": 0,
+        "hit_gt1": 2,
+        "total_gt1": 4,
+        "gain_pp": 0.2513466065418644,
+        "hd_change_mm": -0.11782581138593096,
+        "levels": {
+          "macro_dice": 80.18341222977877,
+          "WT_dice": 90.80494107054169,
+          "TC_dice": 80.65686609401466,
+          "ET_dice": 69.08842952477997,
+          "macro_hd95_mm": 13.916451070960562,
+          "WT_hd95_mm": 4.570276119455195,
+          "TC_hd95_mm": 7.380036912524759,
+          "ET_hd95_mm": 29.799040180901738
+        },
+        "et_negative": 5,
+        "et_fp_ids": [
+          "BraTS20_Training_272",
+          "BraTS20_Training_281",
+          "BraTS20_Training_330"
+        ],
+        "et_fp_voxels": 5637,
+        "et_positive": 43,
+        "et_blank": 0,
+        "et_zero_nonempty": 0,
+        "et_positive_dice": 72.47080505091718
+      },
+      "R0_gain_pp": 0.020673134631980967,
+      "R0_hd_change_mm": -0.009314006863490671
+    },
+    "largest": "BraTS20_Training_086",
+    "without_largest": {
+      "R2": {
+        "n": 54,
+        "selected": 4,
+        "improved": 3,
+        "worse": 1,
+        "hurt_gt1": 0,
+        "hit_gt1": 2,
+        "total_gt1": 3,
+        "gain_pp": 0.09212281365933653,
+        "hd_change_mm": -0.058510399439960455,
+        "levels": {
+          "macro_dice": 82.59747557150115,
+          "WT_dice": 91.53115010974415,
+          "TC_dice": 83.68862227907253,
+          "ET_dice": 72.57265432568674,
+          "macro_hd95_mm": 12.742963102701745,
+          "WT_hd95_mm": 4.335256100345727,
+          "TC_hd95_mm": 7.206762818534537,
+          "ET_hd95_mm": 26.68687038922497
+        },
+        "et_negative": 5,
+        "et_fp_ids": [
+          "BraTS20_Training_272",
+          "BraTS20_Training_281",
+          "BraTS20_Training_330"
+        ],
+        "et_fp_voxels": 8770,
+        "et_positive": 49,
+        "et_blank": 0,
+        "et_zero_nonempty": 0,
+        "et_positive_dice": 75.8963945630017
+      },
+      "R1": {
+        "n": 54,
+        "selected": 4,
+        "improved": 2,
+        "worse": 2,
+        "hurt_gt1": 0,
+        "hit_gt1": 1,
+        "total_gt1": 3,
+        "gain_pp": 0.04846100386500804,
+        "hd_change_mm": -0.07975094326898852,
+        "levels": {
+          "macro_dice": 82.55381376170682,
+          "WT_dice": 91.53505341697617,
+          "TC_dice": 83.6613739031123,
+          "ET_dice": 72.46501396503196,
+          "macro_hd95_mm": 12.721722558872719,
+          "WT_hd95_mm": 4.351636338817093,
+          "TC_hd95_mm": 7.13746706151134,
+          "ET_hd95_mm": 26.676064276289722
+        },
+        "et_negative": 5,
+        "et_fp_ids": [
+          "BraTS20_Training_272",
+          "BraTS20_Training_281",
+          "BraTS20_Training_330"
+        ],
+        "et_fp_voxels": 5637,
+        "et_positive": 49,
+        "et_blank": 0,
+        "et_zero_nonempty": 0,
+        "et_positive_dice": 75.77777049207603
+      },
+      "R0_gain_pp": 0.0015790933887348195,
+      "R0_hd_change_mm": -0.005277444883863514
+    },
+    "nonoverlap_matched": {
+      "R2": {
+        "n": 48,
+        "selected": 5,
+        "improved": 4,
+        "worse": 1,
+        "hurt_gt1": 0,
+        "hit_gt1": 3,
+        "total_gt1": 4,
+        "gain_pp": 0.300466142560484,
+        "hd_change_mm": -0.09393019957827438,
+        "levels": {
+          "macro_dice": 80.23253176579739,
+          "WT_dice": 90.80054984990566,
+          "TC_dice": 80.68752051696991,
+          "ET_dice": 69.2095249305166,
+          "macro_hd95_mm": 13.94034668276822,
+          "WT_hd95_mm": 4.551848351174909,
+          "TC_hd95_mm": 7.457994639175857,
+          "ET_hd95_mm": 29.811197057953894
+        },
+        "et_negative": 5,
+        "et_fp_ids": [
+          "BraTS20_Training_272",
+          "BraTS20_Training_281",
+          "BraTS20_Training_330"
+        ],
+        "et_fp_voxels": 8770,
+        "et_positive": 43,
+        "et_blank": 0,
+        "et_zero_nonempty": 0,
+        "et_positive_dice": 72.60598131778596
+      },
+      "R1": {
+        "n": 48,
+        "selected": 5,
+        "improved": 3,
+        "worse": 2,
+        "hurt_gt1": 0,
+        "hit_gt1": 2,
+        "total_gt1": 4,
+        "gain_pp": 0.2513466065418644,
+        "hd_change_mm": -0.11782581138593096,
+        "levels": {
+          "macro_dice": 80.18341222977877,
+          "WT_dice": 90.80494107054169,
+          "TC_dice": 80.65686609401466,
+          "ET_dice": 69.08842952477997,
+          "macro_hd95_mm": 13.916451070960562,
+          "WT_hd95_mm": 4.570276119455195,
+          "TC_hd95_mm": 7.380036912524759,
+          "ET_hd95_mm": 29.799040180901738
+        },
+        "et_negative": 5,
+        "et_fp_ids": [
+          "BraTS20_Training_272",
+          "BraTS20_Training_281",
+          "BraTS20_Training_330"
+        ],
+        "et_fp_voxels": 5637,
+        "et_positive": 43,
+        "et_blank": 0,
+        "et_zero_nonempty": 0,
+        "et_positive_dice": 72.47080505091718
+      },
+      "R0_gain_pp": 0.023687966765811527,
+      "R0_hd_change_mm": -0.01067229953108306
+    }
+  }
+}

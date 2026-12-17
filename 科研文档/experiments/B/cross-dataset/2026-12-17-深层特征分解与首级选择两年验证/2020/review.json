@@ -1,0 +1,16 @@
+{
+  "n_monitor": 531,
+  "pmon": "d4094f044048cb5e4621bdac58f8df4d64c224d4f7c1f6e57d1d707806cb753f",
+  "joint": true,
+  "choice": "I",
+  "projection_error": [
+    8.458068689876086e-10,
+    1.9138330920043245e-09
+  ],
+  "hashes": {
+    "audit.json": "9669f89a92e09154879e2c18666515af5be37a5416b92a3be00f85b0841c1af1",
+    "checks.json": "dd2299dcd9526a0b79f9ccc9674b2d6f6ef27021dce871a392139f9e0afda185",
+    "summary.json": "616406cb5b6f5c7379d335bf844a69a097ca70cb11c9ab85fd8b8af85704eeb1"
+  },
+  "script": "17c3e550ab08b3af91f803e55fde051292eb2a86d2d5313ccb50d9c56c0b3144"
+}

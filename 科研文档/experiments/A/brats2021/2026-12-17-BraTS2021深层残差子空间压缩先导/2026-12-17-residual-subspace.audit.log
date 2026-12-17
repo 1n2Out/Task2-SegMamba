@@ -1,0 +1,8 @@
+/home/hzh/anaconda3/envs/hwh-segmanba/lib/python3.8/site-packages/torch/_utils.py:776: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.  To access UntypedStorage directly, use tensor.untyped_storage() instead of tensor.storage()
+  return self.fget.__get__(instance, owner)()
+Traceback (most recent call last):
+  File "/home/hzh/hwh/SegMamba/科研文档/experiments/A/brats2021/2026-12-17-BraTS2021深层残差子空间压缩先导/audit.py", line 354, in <module>
+    main(Path(sys.argv[1]))
+  File "/home/hzh/hwh/SegMamba/科研文档/experiments/A/brats2021/2026-12-17-BraTS2021深层残差子空间压缩先导/audit.py", line 302, in main
+    assert meta['factor_sha'][kind][name+'.'+sub]==hashlib.sha256(v.numpy().tobytes()).hexdigest()
+AssertionError

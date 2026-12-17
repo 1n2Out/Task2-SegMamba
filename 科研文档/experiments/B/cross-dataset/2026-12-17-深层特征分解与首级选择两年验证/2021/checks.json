@@ -1,0 +1,19 @@
+{
+  "regions": 96,
+  "max_err": 5.531463958749483e-17,
+  "n_disjoint": 11045,
+  "choice": "I",
+  "simple": "I",
+  "inputs": {
+    "components.csv": "a0da248d6d345fab348f747c56e44fbd46868dc003bbcc99a04ec0df5b05d41b",
+    "regions.csv": "eb29fd45decaef54e3716546561fb30d4e1b3539dea323854783074aeef92772",
+    "risk.json": "bcc19e4b98471223a24fea2c74351ae6edce1bf29a24908dfdd8fcf2c4b62fd4",
+    "selection.json": "cc542fb4c6fba0846610e1166d79d826f79bd74de901bb0e0f12f33c59193988",
+    "protocol.json": "6694327e07ad0eabf387b49e0fe97c3e73afa80bd2c7d2e8d8f932c9cd75b1c6"
+  },
+  "code": {
+    "/home/hzh/hwh/SegMamba/\u79d1\u7814\u6587\u6863/experiments/B/cross-dataset/2026-12-17-\u6df1\u5c42\u7279\u5f81\u5206\u89e3\u4e0e\u9996\u7ea7\u9009\u62e9\u4e24\u5e74\u9a8c\u8bc1/checks.py": "784cf534d9980eb1ab4a54c48231d3e4bc34fb55e797edceb0ffcae0fac046ad",
+    "/home/hzh/hwh/SegMamba/\u79d1\u7814\u6587\u6863/experiments/B/cross-dataset/2026-12-17-\u6df1\u5c42\u7279\u5f81\u5206\u89e3\u4e0e\u9996\u7ea7\u9009\u62e9\u4e24\u5e74\u9a8c\u8bc1/components.py": "8d0eca4d5e1912d2f4e4394a6724f7d340d6cdba40d88ffe2ac3249785aed101",
+    "/home/hzh/hwh/SegMamba/\u79d1\u7814\u6587\u6863/experiments/B/cross-dataset/2026-12-17-\u6309\u9884\u6d4b\u5dee\u5f02\u4e0a\u754c\u9009\u62e9\u9996\u7ea7\u626b\u63cf/hwh_dice_check.py": "d848363fadc8716147d07c04ead6542d5bafc605c304a46e32d027a33d336f6a"
+  }
+}

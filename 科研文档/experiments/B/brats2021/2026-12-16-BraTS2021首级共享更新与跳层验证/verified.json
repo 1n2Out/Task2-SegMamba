@@ -1,0 +1,115 @@
+{
+  "I_vs_P4_saving_pct": {
+    "median": 7.443777843820976,
+    "ci95": [
+      7.363387172413793,
+      7.501637815108997
+    ],
+    "positive": 187,
+    "zero": 0,
+    "negative": 0
+  },
+  "criteria": {
+    "P4-G": {
+      "passed": true,
+      "gates": {
+        "speed": true,
+        "total": true,
+        "p90": true,
+        "peak": true,
+        "macro_dice": true,
+        "macro_hd95": true,
+        "WT_dice": true,
+        "WT_hd95": true,
+        "TC_dice": true,
+        "TC_hd95": true,
+        "ET_dice": true,
+        "ET_hd95": true,
+        "empty": true,
+        "nonempty_zero": true,
+        "fp_cases": true
+      },
+      "old_hd95": true
+    },
+    "D4-G": {
+      "passed": true,
+      "gates": {
+        "speed": true,
+        "total": true,
+        "p90": true,
+        "peak": true,
+        "macro_dice": true,
+        "macro_hd95": true,
+        "WT_dice": true,
+        "WT_hd95": true,
+        "TC_dice": true,
+        "TC_hd95": true,
+        "ET_dice": true,
+        "ET_hd95": true,
+        "empty": true,
+        "nonempty_zero": true,
+        "fp_cases": true
+      },
+      "old_hd95": true
+    },
+    "I-G": {
+      "passed": true,
+      "gates": {
+        "speed": true,
+        "total": true,
+        "p90": true,
+        "peak": true,
+        "macro_dice": true,
+        "macro_hd95": true,
+        "WT_dice": true,
+        "WT_hd95": true,
+        "TC_dice": true,
+        "TC_hd95": true,
+        "ET_dice": true,
+        "ET_hd95": true,
+        "empty": true,
+        "nonempty_zero": true,
+        "fp_cases": true
+      },
+      "old_hd95": true
+    },
+    "P4-I": {
+      "dice_advantage": false,
+      "hd95_advantage": false,
+      "quality_advantage": false,
+      "fewer_changes": true,
+      "et_safe": true
+    },
+    "P4-D4": {
+      "dice_advantage": false,
+      "hd95_advantage": false,
+      "quality_advantage": false,
+      "fewer_changes": true,
+      "et_safe": true
+    }
+  },
+  "mask_audit": true,
+  "paired_csv": true,
+  "cohorts": [
+    187,
+    180
+  ],
+  "script": "d8dbc7f3a649db4f509f84d89a651437710d67f0667b89f9500a31ca9e2f77cd",
+  "artifacts": {
+    "audit.json": "eb37c612e3bb48b50b9db656daf26eef97a67d13f5a2df3ef3814bdb352519fd",
+    "summary.json": "657ce027033b0127983d29c3d4b12bef4e9217e26be03c04a79bc4be7ebc2b2f",
+    "protocol.json": "1e23e6ff654f08254b2f4a86eab96a531fa5dde34157679ae58ba617434c3fdb",
+    "complete.json": "cf2cd8bb3bc7342357564ca0831224a0b31de36d326126bb49cebd0c500284d3",
+    "probe.json": "9585195ed4d52eae55002495ce24f90c12af2aebb656a3e41b1db2ad71faafc9",
+    "et_coverage.json": "7f6853ced18507cd6ee8b3a7eb893d017cd92354cb50ed110cc809704a4cbeb0",
+    "diagnosis.json": "1b0e79baafe83887de8032c93b89dabc5fe7de56268876e68a18aeacf4797889",
+    "changes.csv": "9fd9812d307ac8bd293785086840da0526558b1381118577e65488206c5fc5ce",
+    "et_coverage.csv": "4df9ed16544221991df7cd90b86adb45a3b15c52057a34ee7866c5d0fb079be3",
+    "history.csv": "3f98f808f8f576d2a3c9f037e63eeae71da6e1bf61ff84847df448557878ddee",
+    "paired.csv": "88e4e4621f2d8f6a64863db8cf84df82da04173e9919b7a01d9a59061953b364",
+    "probe.csv": "5d062b12e066f4fd3cf8b7f50590ce3a48091da184b0a82630c340b3312ab482",
+    "spatial.csv": "e6155e52676798a9e2e5116088ddbe7692067cc87bf8f85e72b1a4825846e4b1",
+    "surfaces.csv": "fdf6849cb47202347cfe72eccc624f0d26b97bfe1517b92d5c12ef69ded3fb2f",
+    "timing.csv": "986af3da22b142b83b3855536cd2335fbfd5cd9af7e71ce1e9ac6387bb080d12"
+  }
+}

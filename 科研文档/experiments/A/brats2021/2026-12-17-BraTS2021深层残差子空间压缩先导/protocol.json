@@ -1,0 +1,342 @@
+{
+  "start": "2026-12-17T03:25:44.313025+00:00",
+  "methods": [
+    "O",
+    "E",
+    "W",
+    "V",
+    "C",
+    "CI"
+  ],
+  "manifest": "a27e07f4fb5a1290ee0c4542c21993249afc73d399cb43d67e83fdb648ac1def",
+  "split": "val",
+  "cases": [
+    "BraTS2021_00006",
+    "BraTS2021_00100",
+    "BraTS2021_00273",
+    "BraTS2021_00386",
+    "BraTS2021_00512",
+    "BraTS2021_00625",
+    "BraTS2021_00753",
+    "BraTS2021_01038",
+    "BraTS2021_01113",
+    "BraTS2021_01158",
+    "BraTS2021_01221",
+    "BraTS2021_01284",
+    "BraTS2021_01385",
+    "BraTS2021_01435",
+    "BraTS2021_01436",
+    "BraTS2021_01440",
+    "BraTS2021_01448",
+    "BraTS2021_01491",
+    "BraTS2021_01511",
+    "BraTS2021_01545",
+    "BraTS2021_01551",
+    "BraTS2021_01664"
+  ],
+  "calibration": [
+    "BraTS2021_00000",
+    "BraTS2021_00230",
+    "BraTS2021_00440",
+    "BraTS2021_00657",
+    "BraTS2021_01036",
+    "BraTS2021_01191",
+    "BraTS2021_01359",
+    "BraTS2021_01518"
+  ],
+  "repeated": [
+    "BraTS2021_00006",
+    "BraTS2021_01038",
+    "BraTS2021_01436",
+    "BraTS2021_01664"
+  ],
+  "original": {
+    "epoch": 100,
+    "sha256": "56c3866c00d97f768d815fabbb9c87e82c5ab6088545dde0790ee865910a3882",
+    "path": "results/brats2021/segmamba-baseline/best.pth",
+    "config": {
+      "data_root": "/home/hzh/hwh/datasets/BraTS2021",
+      "cache_dir": "/home/hzh/hwh/datasets/cache/BraTS2021",
+      "manifest_sha256": "a27e07f4fb5a1290ee0c4542c21993249afc73d399cb43d67e83fdb648ac1def",
+      "epochs": 100,
+      "steps_per_epoch": 250,
+      "val_interval": 10,
+      "patch_size": [
+        128,
+        128,
+        128
+      ],
+      "batch_size": 1,
+      "allocator_gib": 18,
+      "learning_rate": 0.01,
+      "weight_decay": 3e-05,
+      "foreground_probability": 0.33,
+      "seed": 42,
+      "smoke": false,
+      "save_val_predictions": false,
+      "modules": {
+        "shallow_modality_fusion": false,
+        "region_dice": false,
+        "et_local_refinement": false,
+        "et_dense_refinement": false,
+        "lightweight_decoder2": false,
+        "encoder5_projection_bypass": false,
+        "complementary_scan": false,
+        "direction_gate": false
+      },
+      "early_stopping": {
+        "enabled": true,
+        "patience": 5,
+        "min_delta": 0.0001
+      }
+    },
+    "parameters": 67416196,
+    "state_bytes": 269664784,
+    "surgery": null,
+    "optimizer_updates": 0,
+    "parent_loaded_strictly": true
+  },
+  "files": {
+    "/home/hzh/hwh/SegMamba/科研文档/experiments/B/brats2021/2026-12-16-BraTS2021首级共享更新与跳层验证/infer_2021.py": "a4ee018b7be86e60d64833bbad0ee2f12d0b6f8bd58e603b9d637b9d8557e71c",
+    "/home/hzh/hwh/SegMamba/科研文档/experiments/B/brats2021/2026-12-16-BraTS2021首级共享更新与跳层验证/registration.txt": "31312f807fc3424b6fa0f318d611b159da43b644e2efd41dc7fe0ef06073347e",
+    "train_brats2020.py": "68573f45d3fb5d3b167672c6cf5330f31e5d7e1639724971a9a78b8152c02593",
+    "evaluate_brats2020.py": "4ffa308435dca7ddd34ef1e26772746950f1b495a14aeb18eb8810574c76b406",
+    "/home/hzh/hwh/common/brats2020/data.py": "9935eb5c1ddd427f385214d0fd6b676300c688b8f890bad8799dc5b98950fd8c",
+    "/home/hzh/hwh/common/brats2021/data.py": "f23cac8d09196be05a3f88b13fe3e336ee60ccdd4d741f4fbbeb54a4f40f1862",
+    "model_segmamba/experiment.py": "310bb20e65751c5170c1f671ad5a24f3199368b7639a8ee8e704acffec95dc19",
+    "model_segmamba/segmamba.py": "30bcbf03df1b44c630a0834715ee1b93011a075a5f1df81211f63eae1a2bbce7",
+    "model_segmamba/projection.py": "04279a0115259e9e0b4217a6928a56ad1fccca42be8aa18159b8bed625805f0d",
+    "monai/networks/blocks/dynunet_block.py": "920f0d3532f89c1aaccba801731992e5908fc6585633f881d01cb24d0e007cfb",
+    "monai/inferers/inferer.py": "456f073ff5f4d7b656b6b1b9f32dbfd011fdb85f3b1e1b8d97b29632a444414d",
+    "monai/inferers/utils.py": "765a17b5063fcc8fe1fbfa69a09d8ffb48a3f63daf095122ab95722f593e06cd",
+    "/home/hzh/hwh/SegMamba/科研文档/experiments/B/brats2020/2026-12-16-BraTS2020首级四分之一序列验证/quarter.py": "a003828066442843f83649688c9e5b4bdf6d885efd2e433b7d1783972c5cc53e",
+    "/home/hzh/hwh/SegMamba/科研文档/experiments/B/brats2020/2026-12-16-BraTS2020跨窗共享冻结验证/run.py": "ec1f55b79259d989f5f2ff3d3ac9e664546f7a48997f1c205ff7917a14c7706a",
+    "/home/hzh/hwh/SegMamba/科研文档/experiments/B/brats2020/2026-12-16-BraTS2020固定八窗与补窗诊断/pilot.py": "8732fb9ac0575ff4adafba6313157498a2824b0dcaccee64b28ab16201abe7f4",
+    "/home/hzh/hwh/SegMamba/科研文档/experiments/B/brats2020/2026-12-15-BraTS2020真实自适应推理验证/benchmark.py": "c73f51c78598e12dc65e495ae5c8c941803d397c2ad6d4ff4a759a367f8e9108",
+    "/home/hzh/hwh/SegMamba/科研文档/experiments/B/brats2020/2026-12-15-BraTS2020预测熵跨年复核/infer_transfer.py": "ad5b9c54a8b6bd4243b47748c982516844d75f553f9d14b0c3d2cd06366edcbe",
+    "/home/hzh/hwh/SegMamba/科研文档/experiments/B/brats2021/2026-12-15-BraTS2021固定预算滑窗验证/infer.py": "4f8dc07aafc11ce5c89f7c0c40b60f81962f0f663160d0b9bafeb5288bee2063",
+    "/home/hzh/anaconda3/envs/hwh-segmanba/lib/python3.8/site-packages/mamba_ssm/modules/mamba_simple.py": "af8de8b2537adebd8b54e5090ce3da190ee53f46d043e88fb15a65a58beff556",
+    "/home/hzh/hwh/SegMamba/科研文档/experiments/A/brats2021/2026-12-17-BraTS2021深层残差子空间压缩先导/run_pilot.py": "8eb66b8ab9ae6377b77ec83cb43eafe989b44e8f118de81d0af2fe9fa6b00d9d",
+    "/home/hzh/hwh/SegMamba/科研文档/experiments/A/brats2021/2026-12-17-BraTS2021深层残差子空间压缩先导/registration.txt": "a60e82357ee2945a3956c19bfbdbe385a5fb00b8bbba80d6a801338b2e593d18",
+    "/home/hzh/hwh/SegMamba/科研文档/experiments/A/brats2021/2026-12-17-BraTS2021深层残差子空间压缩先导/guard.py": "be128e0a081bc67f1378428f4cde713f6bf1f6376306b1ce43d96545f0e81865",
+    "/home/hzh/hwh/SegMamba/科研文档/experiments/A/brats2021/2026-12-17-BraTS2021深层残差子空间压缩先导/idle.py": "e2d0474fd3f424eaa3706bd5905b817f1eda0162640cc9f09db417387d4f406a",
+    "/home/hzh/hwh/SegMamba/科研文档/experiments/A/brats2021/2026-12-17-BraTS2021深层残差子空间压缩先导/design.py": "9ec9a4cf60763aa537e04c83b54128bba671229527b4d8299ac22086223dbd12",
+    "/home/hzh/hwh/SegMamba/科研文档/experiments/A/brats2021/2026-12-17-BraTS2021深层残差子空间压缩先导/subspace.py": "9e702203b5fc1c1236f40bb65d37a33ac76b2da525f57ea0b0db1b66544cb389",
+    "/home/hzh/hwh/SegMamba/科研文档/experiments/B/brats2021/2026-12-16-BraTS2021首级共享更新与跳层验证/groups.json": "3ebf99a549439f7dc85aab33d3e167bcde9093cafda6eddb0688fed51a8c3c51",
+    "/home/hzh/hwh/datasets/cache/BraTS2021/BraTS2021_00000/image.npy": "56af7d58dba1140b71f34a7802b3ab2e772f40a02a51311ff70db6ccdfd58236",
+    "/home/hzh/hwh/datasets/cache/BraTS2021/BraTS2021_00230/image.npy": "5fe7ea625e259b90b8b1877e287ccd690a0a056cbe3f50a68ce00df53512ce58",
+    "/home/hzh/hwh/datasets/cache/BraTS2021/BraTS2021_00440/image.npy": "fcf5fa7bfdb8a3a37b4a0e720d88a9cba13bd591071c0ac27fc004ac1a669233",
+    "/home/hzh/hwh/datasets/cache/BraTS2021/BraTS2021_00657/image.npy": "c498c8182057b9267f2ef43492785a3ae11b100b8f837d3de24c0c0b3e1d78b9",
+    "/home/hzh/hwh/datasets/cache/BraTS2021/BraTS2021_01036/image.npy": "ec137d9edae8b72514191a98e5b5c59dc026842a8ecc369bee7599b74a666504",
+    "/home/hzh/hwh/datasets/cache/BraTS2021/BraTS2021_01191/image.npy": "752a22a52868a820c6268921117e48c8b9b2b4b29cfaf999b0a70ffd2056ec73",
+    "/home/hzh/hwh/datasets/cache/BraTS2021/BraTS2021_01359/image.npy": "4b2642798f52aba9087e3c6cf3cb7be72d9e1fa820510891eb58eae970350025",
+    "/home/hzh/hwh/datasets/cache/BraTS2021/BraTS2021_01518/image.npy": "785095078f1b9881ed29b684fae6b28b1d6f1284935bfa978ead7ec3a31da983"
+  },
+  "grid": [
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      64
+    ],
+    [
+      0,
+      0,
+      112
+    ],
+    [
+      0,
+      64,
+      0
+    ],
+    [
+      0,
+      64,
+      64
+    ],
+    [
+      0,
+      64,
+      112
+    ],
+    [
+      0,
+      112,
+      0
+    ],
+    [
+      0,
+      112,
+      64
+    ],
+    [
+      0,
+      112,
+      112
+    ],
+    [
+      27,
+      0,
+      0
+    ],
+    [
+      27,
+      0,
+      64
+    ],
+    [
+      27,
+      0,
+      112
+    ],
+    [
+      27,
+      64,
+      0
+    ],
+    [
+      27,
+      64,
+      64
+    ],
+    [
+      27,
+      64,
+      112
+    ],
+    [
+      27,
+      112,
+      0
+    ],
+    [
+      27,
+      112,
+      64
+    ],
+    [
+      27,
+      112,
+      112
+    ]
+  ],
+  "gpu": "NVIDIA RTX 6000 Ada Generation",
+  "uuid": "GPU-ce18f1ea-1f14-c109-4d09-88c6bea8701e",
+  "initial": "",
+  "pid": 112621,
+  "threads": 4,
+  "registration": "a60e82357ee2945a3956c19bfbdbe385a5fb00b8bbba80d6a801338b2e593d18",
+  "torch": "2.0.1+cu118",
+  "cuda": "11.8",
+  "cudnn": 8907,
+  "python": "3.8.20 (default, Oct  3 2024, 15:24:27) \n[GCC 11.2.0]",
+  "monai": "0+unknown",
+  "driver": "595.71.05",
+  "head": "775c28f7391528b19cc61998161993edcdfcc11d",
+  "collect_s": 20.811063822940923,
+  "fit": {
+    "W": [
+      {
+        "rank": 96,
+        "objective_retained": 0.18603112793232646,
+        "variance_error": 0.27422455297938486,
+        "standardized_error": 0.3706758617058428,
+        "weight_error": 0.8139688720676725
+      },
+      {
+        "rank": 112,
+        "objective_retained": 0.19550060078963136,
+        "variance_error": 0.2664439672225524,
+        "standardized_error": 0.37269043544383035,
+        "weight_error": 0.8044993992103674
+      }
+    ],
+    "V": [
+      {
+        "rank": 96,
+        "objective_retained": 0.9576639871090566,
+        "variance_error": 0.04233601289094341,
+        "standardized_error": 0.05788051870383496,
+        "weight_error": 0.8578625137548391
+      },
+      {
+        "rank": 112,
+        "objective_retained": 0.9702334647315413,
+        "variance_error": 0.029766535268458436,
+        "standardized_error": 0.04466728536053066,
+        "weight_error": 0.8407535381185713
+      }
+    ],
+    "C": [
+      {
+        "rank": 96,
+        "objective_retained": 0.9444074635258021,
+        "variance_error": 0.04397354568246019,
+        "standardized_error": 0.05559253647419796,
+        "weight_error": 0.8824390641481659
+      },
+      {
+        "rank": 112,
+        "objective_retained": 0.9593955637313448,
+        "variance_error": 0.032213977501825065,
+        "standardized_error": 0.04060443626865523,
+        "weight_error": 0.886252548066394
+      }
+    ]
+  },
+  "factor_s": 4.363318961928599,
+  "variants": {
+    "O": {
+      "parameters": 67416196,
+      "state_bytes": 269664784
+    },
+    "E": {
+      "parameters": 43528324,
+      "state_bytes": 174113296
+    },
+    "W": {
+      "parameters": 47005828,
+      "state_bytes": 188023312
+    },
+    "V": {
+      "parameters": 47005828,
+      "state_bytes": 188023312
+    },
+    "C": {
+      "parameters": 47005828,
+      "state_bytes": 188023312
+    },
+    "CI": {
+      "parameters": 47005828,
+      "state_bytes": 188023312
+    }
+  },
+  "moments_sha": "8bcb9ee39c6c364c6bb3dad0d4b4514371d749b290cced553b7acae565662f21",
+  "factor_sha": {
+    "W": {
+      "conv1.0.weight": "c5ac9256452d4a976ba1ee5f0a03b7a3ac926cd1fbc542004d22ba477e110b62",
+      "conv1.1.weight": "f19ea77216b24729ab652fd26aa7300410d3e6563bde6611af3e725a75f156f8",
+      "conv2.0.weight": "4fc363ba96f9fd90f56608699528c8442ee35caff1d258f0a9fae2608a53df04",
+      "conv2.1.weight": "d2326263142f922b15c46767b7f103dc516d144e3774efef96b3f8e67f779566",
+      "conv3.conv.weight": "13cd2cb8fa70e64acb85d5430e378ac77cf569f898b50a68df588beba3bf842c"
+    },
+    "V": {
+      "conv1.0.weight": "46e91f27b7a0e575645aab66a2b663fb2b0eea3da626febdc9a00fbfc06198ef",
+      "conv1.1.weight": "ac929ff8c3d6e502c91558d72baf7ac6a7b946ea58e618b4e14a0cee9a454954",
+      "conv2.0.weight": "db58db90975b5069e633dc57b7ccf7aaaaf54a5e0d03454c6c0e740ebe38e936",
+      "conv2.1.weight": "9e8e981a1ba3e95e15371ec17ca814c7b7f1ca56e78dc73d5504e356bf1f1712",
+      "conv3.conv.weight": "13cd2cb8fa70e64acb85d5430e378ac77cf569f898b50a68df588beba3bf842c"
+    },
+    "C": {
+      "conv1.0.weight": "832bebd21952741fb54468fc8e61f517639beb9f5c3eab556103941500fc58df",
+      "conv1.1.weight": "4b80ed0abf5b160417659cdca05f07b4d89ab55fab9d61906c04cabe99d3c6e4",
+      "conv2.0.weight": "49d2156f2446e75e5cbfb0db7a4cb67430c6f991af4132ff0eeb406bd8ac9f4e",
+      "conv2.1.weight": "2634780c9396730a5c918ef04446914e141e26eaead76644de012704d133b7d6",
+      "conv3.conv.weight": "13cd2cb8fa70e64acb85d5430e378ac77cf569f898b50a68df588beba3bf842c"
+    }
+  }
+}

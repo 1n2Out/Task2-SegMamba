@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "科研文档/experiments/B/brats2020/2026-12-17-BraTS2020原版及旁路直接跳层对照/dependency.py", line 88, in <module>
+    main(Path(sys.argv[1]))
+  File "科研文档/experiments/B/brats2020/2026-12-17-BraTS2020原版及旁路直接跳层对照/dependency.py", line 63, in main
+    assert sorted(int(r['window']) for r in z)==list(range(18))
+AssertionError

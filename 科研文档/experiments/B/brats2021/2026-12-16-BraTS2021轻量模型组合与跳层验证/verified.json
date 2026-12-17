@@ -1,0 +1,120 @@
+{
+  "criteria": {
+    "AB-A": {
+      "passed": true,
+      "gates": {
+        "speed": true,
+        "total": true,
+        "p90": true,
+        "peak": true,
+        "macro_dice": true,
+        "macro_hd95": true,
+        "WT_dice": true,
+        "WT_hd95": true,
+        "TC_dice": true,
+        "TC_hd95": true,
+        "ET_dice": true,
+        "ET_hd95": true,
+        "empty": true,
+        "nonempty_zero": true,
+        "fp_cases": true
+      },
+      "old_hd95": false
+    },
+    "AI-A": {
+      "passed": true,
+      "gates": {
+        "speed": true,
+        "total": true,
+        "p90": true,
+        "peak": true,
+        "macro_dice": true,
+        "macro_hd95": true,
+        "WT_dice": true,
+        "WT_hd95": true,
+        "TC_dice": true,
+        "TC_hd95": true,
+        "ET_dice": true,
+        "ET_hd95": true,
+        "empty": true,
+        "nonempty_zero": true,
+        "fp_cases": true
+      },
+      "old_hd95": false
+    },
+    "AB-O": {
+      "passed": false,
+      "gates": {
+        "speed": true,
+        "total": true,
+        "p90": true,
+        "peak": true,
+        "parameters": true,
+        "macro_dice": false,
+        "macro_hd95": false,
+        "WT_dice": true,
+        "WT_hd95": true,
+        "TC_dice": true,
+        "TC_hd95": false,
+        "ET_dice": false,
+        "ET_hd95": false,
+        "empty": true,
+        "nonempty_zero": true,
+        "fp_cases": false
+      },
+      "old_hd95": false
+    },
+    "AI-O": {
+      "passed": false,
+      "gates": {
+        "speed": true,
+        "total": true,
+        "p90": true,
+        "peak": true,
+        "parameters": true,
+        "macro_dice": false,
+        "macro_hd95": false,
+        "WT_dice": true,
+        "WT_hd95": true,
+        "TC_dice": true,
+        "TC_hd95": false,
+        "ET_dice": false,
+        "ET_hd95": false,
+        "empty": true,
+        "nonempty_zero": true,
+        "fp_cases": false
+      },
+      "old_hd95": false
+    },
+    "AB-AI": {
+      "dice_advantage": false,
+      "hd95_advantage": false,
+      "quality_advantage": false,
+      "fewer_changes": true,
+      "et_safe": true
+    }
+  },
+  "decision": {
+    "necessary": false,
+    "prefer_AI": true
+  },
+  "mask_audit": true,
+  "paired_csv": true,
+  "cohorts": [
+    187,
+    180
+  ],
+  "script": "207489eab05319623a903a00449264aa0d115c815dc38ccafa32c821d595bb57",
+  "artifacts": {
+    "audit.json": "13a34fe4da4995cd28e8c1ed80ec35c1370b32d70098d38434765e7e80208b9c",
+    "summary.json": "4291b687ff55df1a9deb7d0a93457caa68838f21686b16fe0392f7c84b206f72",
+    "protocol.json": "b202a6805bb13e325ad66d7a7a600bf8a7ec1203f8fbdbb288abb8d3ea67432e",
+    "complete.json": "b34e3e300c1d0a46226034b06e9fbff1c12b453363c7b5c19fd1ab571cbdd2bd",
+    "timing.csv": "aee9d9166897c520851d90cd3c0bcf2f3015dab20e1a5f6408600f592283acfd",
+    "paired.csv": "920479f1d9c97aebf558d723fcbd26384f04f967c2d7223f956087143f901c6f",
+    "et_coverage.csv": "167dccbe054033a5512d6f7b8b06e15880443cd47c4a838765b8a0c16e4a9cf7",
+    "history.csv": "bb4cb9028f4f5aa4b790373c6f97d5bd065823c70038c4ce511b8c18fe347a33",
+    "surfaces.csv": "b37b4ba6a7d1a1af5d1295ced60d020b506c9580ea70584e8a7dc95d27c412eb",
+    "changes.csv": "738263b3b201997b70cb34ddac0a719f3ee03ce4724dd6283e71dcb880473636"
+  }
+}

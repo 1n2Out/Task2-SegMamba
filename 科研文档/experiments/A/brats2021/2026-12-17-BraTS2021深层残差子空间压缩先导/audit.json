@@ -1,0 +1,153 @@
+{
+  "script": "4c9744ace051305439dd328336c8548cc41266b444db969756a22790bed42cff",
+  "sha256": {
+    "components.csv": "ba1aa0c111b64929b594b5d3fb8260d169f8f2f7a7bdae8ea01f6c0d6b926bfc",
+    "regions.csv": "30ce056c5a342b7ad9ce548f1e1201ebcc43892d1b62cc73e72011272c26d025",
+    "changes.csv": "bff529bbbee56110e9abf9441f7e269e7cb92d70be22771bd7c1f374c9311fe0",
+    "risk.json": "45544f2cba0544f0709694a1f2ba3c586fe2e77dc15b01aec15f04df86221228",
+    "timing.csv": "2b032528f2ac6e82b0e4bd62d3d754c4d7d6dff1b454411df712324e3668f9cf",
+    "moments.npz": "8bcb9ee39c6c364c6bb3dad0d4b4514371d749b290cced553b7acae565662f21",
+    "protocol.json": "6b2ac67eb1de6ac18bcb96a810a8af2da589d5167d35efe06f5b7aba8dbcfadc",
+    "complete.json": "aa61829e16673bfb36eeb677a195fb4aab18184726f33ab8f0a06aba188e41fe",
+    "deltas.csv": "ea984d38753dc8b85d2851ffac9328ecec94f53ccef4a53b16bb790c65fdfbe2",
+    "summary.json": "19d4f189bb62f62757f82ace443c3aa7b2f95e101c76182bbf90a3d59e7ae38d",
+    "paired.csv": "d69c0e15ef11d5bacad70da8c43336f18d7a1663de73b57329701df3478dfba4",
+    "\u5206\u9879\u7ed3\u679c.md": "e0b721d6e9e9948783a85c4788d6b98a1f02466aeeacf1afa07063c1ae37f0ad",
+    "surfaces.csv": "0b62efed5af0391f6ff23e060641c047e101a7c34890777361334be29e29a866"
+  },
+  "n_masks": 132,
+  "n_regions": 396,
+  "max_hd95_error": 0,
+  "components": 2029,
+  "criteria": {
+    "E-O": {
+      "passed": false,
+      "gates": {
+        "empty": true,
+        "nonempty_zero": true,
+        "fp_cases": false,
+        "macro_dice": false,
+        "macro_hd95": false,
+        "WT_dice": true,
+        "WT_hd95": true,
+        "TC_dice": false,
+        "TC_hd95": false,
+        "ET_dice": false,
+        "ET_hd95": false,
+        "peak": true,
+        "parameters": true
+      },
+      "old_hd95": false
+    },
+    "W-O": {
+      "passed": false,
+      "gates": {
+        "empty": true,
+        "nonempty_zero": true,
+        "fp_cases": true,
+        "macro_dice": true,
+        "macro_hd95": false,
+        "WT_dice": true,
+        "WT_hd95": true,
+        "TC_dice": true,
+        "TC_hd95": true,
+        "ET_dice": true,
+        "ET_hd95": true,
+        "peak": true,
+        "parameters": true
+      },
+      "old_hd95": false
+    },
+    "V-O": {
+      "passed": true,
+      "gates": {
+        "empty": true,
+        "nonempty_zero": true,
+        "fp_cases": true,
+        "macro_dice": true,
+        "macro_hd95": true,
+        "WT_dice": true,
+        "WT_hd95": true,
+        "TC_dice": true,
+        "TC_hd95": true,
+        "ET_dice": true,
+        "ET_hd95": true,
+        "peak": true,
+        "parameters": true
+      },
+      "old_hd95": false
+    },
+    "C-O": {
+      "passed": true,
+      "gates": {
+        "empty": true,
+        "nonempty_zero": true,
+        "fp_cases": true,
+        "macro_dice": true,
+        "macro_hd95": true,
+        "WT_dice": true,
+        "WT_hd95": true,
+        "TC_dice": true,
+        "TC_hd95": true,
+        "ET_dice": true,
+        "ET_hd95": true,
+        "peak": true,
+        "parameters": true
+      },
+      "old_hd95": true
+    },
+    "CI-O": {
+      "passed": true,
+      "gates": {
+        "empty": true,
+        "nonempty_zero": true,
+        "fp_cases": true,
+        "macro_dice": true,
+        "macro_hd95": true,
+        "WT_dice": true,
+        "WT_hd95": true,
+        "TC_dice": true,
+        "TC_hd95": true,
+        "ET_dice": true,
+        "ET_hd95": true,
+        "peak": true,
+        "parameters": true,
+        "speed": true,
+        "p90": true,
+        "total": true
+      },
+      "old_hd95": true
+    },
+    "CI-C": {
+      "passed": true,
+      "gates": {
+        "empty": true,
+        "nonempty_zero": true,
+        "fp_cases": true,
+        "macro_dice": true,
+        "macro_hd95": true,
+        "WT_dice": true,
+        "WT_hd95": true,
+        "TC_dice": true,
+        "TC_hd95": true,
+        "ET_dice": true,
+        "ET_hd95": true,
+        "peak": true,
+        "speed": true,
+        "p90": true,
+        "total": true
+      },
+      "old_hd95": false
+    }
+  },
+  "n_samples": 358,
+  "pmon_sha256": "88f217b2b3510303738180d8b4b7169e1ab319e7a93b88744331131b1c6a8b3d",
+  "factor_error": {
+    "W1": -2.602151827346688e-11,
+    "W2": 4.5398018677644814e-11,
+    "V1": 6.871521129880875e-10,
+    "V2": -1.5984966683646462e-09,
+    "C1": -1.3484722227730117e-09,
+    "C2": 2.77966427653098e-10
+  }
+}

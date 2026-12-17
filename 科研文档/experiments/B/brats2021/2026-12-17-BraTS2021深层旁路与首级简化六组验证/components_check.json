@@ -1,0 +1,9 @@
+{
+  "n": 16862,
+  "code": "324b6e3b62ceccf6ce475e02d393d7f5ac8cec0f4c1538bd886fece2b5143ed2",
+  "inputs": {
+    "regions.csv": "5702ccf10bac010b118693b7a38b08f73fb05a23f79e3d1f95ddc87f43164643",
+    "components.csv": "dccd994829b6c96d4870b112df0cf4d22cd52d7bf7c2ab43fc7c787942f824ae",
+    "risk.json": "0a10bf7782b83dee148a17f2318c1afd34961a816fcbd5c4a81a8ed8fb19a62c"
+  }
+}
