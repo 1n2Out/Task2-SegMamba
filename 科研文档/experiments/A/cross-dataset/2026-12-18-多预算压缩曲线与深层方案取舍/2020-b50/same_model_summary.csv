@@ -1,0 +1,2 @@
+year,budget,method,n,different_masks,different_voxels,max_case_voxels,et_event_changes,WT_switch,TC_switch,ET_switch,macro_dice,macro_hd95_mm,WT_dice,WT_hd95_mm,TC_dice,TC_hd95_mm,ET_dice,ET_hd95_mm,quality_gate_changed
+2020,50,O,55,0,0,0,0,0,0,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,

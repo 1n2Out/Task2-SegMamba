@@ -1,0 +1,13 @@
+method,region,n,negative,positive_empty,positive_zero_nonempty,negative_fp_count,negative_fp_voxels,remote_cases,remote_components,remote_voxels,disjoint_components
+O,WT,55,0,0,0,0,0,13,93,4358,291
+O,TC,55,0,0,0,0,0,10,50,14132,346
+O,ET,55,5,0,0,3,8828,12,57,11184,356
+V-Auto,WT,55,0,0,0,0,0,13,95,4289,288
+V-Auto,TC,55,0,0,0,0,0,10,48,14124,343
+V-Auto,ET,55,5,0,0,3,8790,12,53,11139,345
+W,WT,55,0,0,0,0,0,14,107,4820,313
+W,TC,55,0,0,0,0,0,11,52,14490,354
+W,ET,55,5,0,0,3,8446,12,51,11249,347
+P-L1,WT,55,0,0,0,0,0,23,151,9540,374
+P-L1,TC,55,0,0,0,0,0,11,61,1038,400
+P-L1,ET,55,5,0,0,3,11221,11,77,1448,379

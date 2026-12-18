@@ -1,0 +1,34 @@
+{
+  "year": 2020,
+  "run": "2026-12-18-p01c-budget30",
+  "monitor": {
+    "device": "1",
+    "samples": 1062,
+    "own_samples": 1025,
+    "others": 0,
+    "max_interval_s": 1.1799999999998363,
+    "duration_s": 1119.536,
+    "monitor_sha256": "c4c1fe0d46f351c4768f517a3d96e5426dab9c537bae8ab1ecbe3faf80b65f18"
+  },
+  "records": 378,
+  "timings": 378,
+  "repeat_different_masks": 0,
+  "intervals": 288,
+  "raw_labels": 55,
+  "masks": 330,
+  "regions": 990,
+  "components": 5931,
+  "max_hd95_error": 0.0,
+  "prior_masks": 165,
+  "prior_differences": 165,
+  "prior_voxel_differences": 1275,
+  "decisions": {
+    "E": true,
+    "W": true,
+    "P-L1": false,
+    "V-Fixed": true,
+    "V-Auto": true
+  },
+  "verifier": "5cd8589e0a1b7e25290c063430e8c0fe98374b897dc6083a976ad3d475dbabe0",
+  "summary": "9e95458c2b53165fc8443d90095207c05e1e9ba49c5ef94701d0ba4c9674fc0c"
+}

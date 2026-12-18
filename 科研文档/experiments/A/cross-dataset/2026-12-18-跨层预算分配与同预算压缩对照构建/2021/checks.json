@@ -1,0 +1,951 @@
+{
+  "year": 2021,
+  "seconds": 29.87275436904747,
+  "check_code": "553973d3d1040a3f70d3fccfc8e40e95c7a751a05986a609453fad88c7558e15",
+  "lock": "4713ae57d9039f4e2c63bf65d8c0098273eae0d72c78821833ed014caeb8970b",
+  "original_unchanged": true,
+  "legacy_factors_match": true,
+  "forward_scope": "four real residual blocks, synthetic CPU float32 inputs, no Mamba execution",
+  "inputs": {
+    "decoder4.conv_block": [
+      1,
+      384,
+      32,
+      32,
+      32
+    ],
+    "decoder5.conv_block": [
+      1,
+      768,
+      16,
+      16,
+      16
+    ],
+    "encoder4.layer": [
+      1,
+      192,
+      16,
+      16,
+      16
+    ],
+    "encoder5.layer": [
+      1,
+      384,
+      8,
+      8,
+      8
+    ]
+  },
+  "models": {
+    "V-Fixed": {
+      "actual_parameters": 47005828,
+      "fp32_parameter_bytes": 188023312,
+      "unchanged_tensors": 289,
+      "output_shapes": {
+        "decoder4.conv_block": [
+          1,
+          192,
+          32,
+          32,
+          32
+        ],
+        "decoder5.conv_block": [
+          1,
+          384,
+          16,
+          16,
+          16
+        ],
+        "encoder4.layer": [
+          1,
+          384,
+          16,
+          16,
+          16
+        ],
+        "encoder5.layer": [
+          1,
+          768,
+          8,
+          8,
+          8
+        ]
+      },
+      "finite": true,
+      "diagnostics": {
+        "encoder5.layer.conv1.conv": {
+          "rank": 96,
+          "objective_retained": 0.9576639871090566,
+          "variance_error": 0.04233601289094341,
+          "standardized_error": 0.05788051870383496,
+          "weight_error": 0.8578625137548391
+        },
+        "encoder5.layer.conv2.conv": {
+          "rank": 112,
+          "objective_retained": 0.9702334647315413,
+          "variance_error": 0.029766535268458436,
+          "standardized_error": 0.04466728536053066,
+          "weight_error": 0.8407535381185713
+        }
+      }
+    },
+    "V-Auto-20": {
+      "actual_parameters": 53928388,
+      "fp32_parameter_bytes": 215713552,
+      "unchanged_tensors": 285,
+      "output_shapes": {
+        "decoder4.conv_block": [
+          1,
+          192,
+          32,
+          32,
+          32
+        ],
+        "decoder5.conv_block": [
+          1,
+          384,
+          16,
+          16,
+          16
+        ],
+        "encoder4.layer": [
+          1,
+          384,
+          16,
+          16,
+          16
+        ],
+        "encoder5.layer": [
+          1,
+          768,
+          8,
+          8,
+          8
+        ]
+      },
+      "finite": true,
+      "diagnostics": {
+        "decoder4.conv_block.conv1.conv": {
+          "rank": 81,
+          "objective_retained": 0.9989932992592833,
+          "variance_error": 0.0010067007407168107,
+          "standardized_error": 0.0030276884064561966,
+          "weight_error": 0.43242153208353007
+        },
+        "decoder4.conv_block.conv2.conv": {
+          "rank": 127,
+          "objective_retained": 0.9995820783183932,
+          "variance_error": 0.0004179216816069437,
+          "standardized_error": 0.0013024606849135112,
+          "weight_error": 0.28441033534550864
+        },
+        "decoder5.conv_block.conv1.conv": {
+          "rank": 266,
+          "objective_retained": 0.9965344948282026,
+          "variance_error": 0.0034655051717972034,
+          "standardized_error": 0.004702176862855506,
+          "weight_error": 0.2830200318629146
+        },
+        "decoder5.conv_block.conv2.conv": {
+          "rank": 281,
+          "objective_retained": 0.9983979259456501,
+          "variance_error": 0.0016020740543499364,
+          "standardized_error": 0.002639461648035132,
+          "weight_error": 0.24014841692333724
+        },
+        "encoder4.layer.conv2.conv": {
+          "rank": 263,
+          "objective_retained": 0.9982106322746562,
+          "variance_error": 0.0017893677253437957,
+          "standardized_error": 0.0023935196792903356,
+          "weight_error": 0.28030223894888867
+        },
+        "encoder5.layer.conv2.conv": {
+          "rank": 388,
+          "objective_retained": 0.9902750227236173,
+          "variance_error": 0.009724977276382442,
+          "standardized_error": 0.014577853719072636,
+          "weight_error": 0.46786396235028843
+        }
+      }
+    },
+    "W-20": {
+      "actual_parameters": 53928388,
+      "fp32_parameter_bytes": 215713552,
+      "unchanged_tensors": 285,
+      "output_shapes": {
+        "decoder4.conv_block": [
+          1,
+          192,
+          32,
+          32,
+          32
+        ],
+        "decoder5.conv_block": [
+          1,
+          384,
+          16,
+          16,
+          16
+        ],
+        "encoder4.layer": [
+          1,
+          384,
+          16,
+          16,
+          16
+        ],
+        "encoder5.layer": [
+          1,
+          768,
+          8,
+          8,
+          8
+        ]
+      },
+      "finite": true,
+      "diagnostics": {
+        "decoder4.conv_block.conv1.conv": {
+          "rank": 81,
+          "objective_retained": 0.5963609413944339,
+          "variance_error": 0.0060237257277596734,
+          "standardized_error": 0.020401048258257004,
+          "weight_error": 0.4036390586055639
+        },
+        "decoder4.conv_block.conv2.conv": {
+          "rank": 127,
+          "objective_retained": 0.7601712739212845,
+          "variance_error": 0.009133299546049545,
+          "standardized_error": 0.0298376355104732,
+          "weight_error": 0.2398287260787149
+        },
+        "decoder5.conv_block.conv1.conv": {
+          "rank": 266,
+          "objective_retained": 0.7507393435349324,
+          "variance_error": 0.028381741730163744,
+          "standardized_error": 0.03830591557788981,
+          "weight_error": 0.24926065646506612
+        },
+        "decoder5.conv_block.conv2.conv": {
+          "rank": 281,
+          "objective_retained": 0.7992751929087049,
+          "variance_error": 0.019994662092970482,
+          "standardized_error": 0.03539466875274819,
+          "weight_error": 0.2007248070912941
+        },
+        "encoder4.layer.conv2.conv": {
+          "rank": 263,
+          "objective_retained": 0.7625065209684623,
+          "variance_error": 0.017000702603596745,
+          "standardized_error": 0.02255661284099304,
+          "weight_error": 0.23749347903153656
+        },
+        "encoder5.layer.conv2.conv": {
+          "rank": 388,
+          "objective_retained": 0.589152096047189,
+          "variance_error": 0.11493453121848277,
+          "standardized_error": 0.1691402508955784,
+          "weight_error": 0.41084790395280874
+        }
+      }
+    },
+    "P-L1-20": {
+      "actual_parameters": 53932612,
+      "fp32_parameter_bytes": 215730448,
+      "unchanged_tensors": 283,
+      "output_shapes": {
+        "decoder4.conv_block": [
+          1,
+          192,
+          32,
+          32,
+          32
+        ],
+        "decoder5.conv_block": [
+          1,
+          384,
+          16,
+          16,
+          16
+        ],
+        "encoder4.layer": [
+          1,
+          384,
+          16,
+          16,
+          16
+        ],
+        "encoder5.layer": [
+          1,
+          768,
+          8,
+          8,
+          8
+        ]
+      },
+      "finite": true,
+      "diagnostics": {}
+    },
+    "V-Auto-30": {
+      "actual_parameters": 47173828,
+      "fp32_parameter_bytes": 188695312,
+      "unchanged_tensors": 284,
+      "output_shapes": {
+        "decoder4.conv_block": [
+          1,
+          192,
+          32,
+          32,
+          32
+        ],
+        "decoder5.conv_block": [
+          1,
+          384,
+          16,
+          16,
+          16
+        ],
+        "encoder4.layer": [
+          1,
+          384,
+          16,
+          16,
+          16
+        ],
+        "encoder5.layer": [
+          1,
+          768,
+          8,
+          8,
+          8
+        ]
+      },
+      "finite": true,
+      "diagnostics": {
+        "decoder4.conv_block.conv1.conv": {
+          "rank": 67,
+          "objective_retained": 0.9986769864318636,
+          "variance_error": 0.0013230135681362712,
+          "standardized_error": 0.0040626971357634765,
+          "weight_error": 0.48895453254136995
+        },
+        "decoder4.conv_block.conv2.conv": {
+          "rank": 108,
+          "objective_retained": 0.9993626001277204,
+          "variance_error": 0.0006373998722796834,
+          "standardized_error": 0.0019809910194574635,
+          "weight_error": 0.3715308423333489
+        },
+        "decoder5.conv_block.conv1.conv": {
+          "rank": 213,
+          "objective_retained": 0.9941056991207543,
+          "variance_error": 0.005894300879245472,
+          "standardized_error": 0.00799402935795285,
+          "weight_error": 0.41527191946360187
+        },
+        "decoder5.conv_block.conv2.conv": {
+          "rank": 225,
+          "objective_retained": 0.9970926499011531,
+          "variance_error": 0.0029073500988470004,
+          "standardized_error": 0.004810107661505963,
+          "weight_error": 0.3809889718569691
+        },
+        "encoder4.layer.conv2.conv": {
+          "rank": 210,
+          "objective_retained": 0.9969701696463404,
+          "variance_error": 0.0030298303536595112,
+          "standardized_error": 0.004069494602616991,
+          "weight_error": 0.4123950834171074
+        },
+        "encoder5.layer.conv1.conv": {
+          "rank": 524,
+          "objective_retained": 0.9952590001403514,
+          "variance_error": 0.004740999859648742,
+          "standardized_error": 0.006454227948458469,
+          "weight_error": 0.2775163850306088
+        },
+        "encoder5.layer.conv2.conv": {
+          "rank": 291,
+          "objective_retained": 0.9857637419899108,
+          "variance_error": 0.01423625801008905,
+          "standardized_error": 0.021367298680997886,
+          "weight_error": 0.5974026179745268
+        }
+      }
+    },
+    "W-30": {
+      "actual_parameters": 47173828,
+      "fp32_parameter_bytes": 188695312,
+      "unchanged_tensors": 284,
+      "output_shapes": {
+        "decoder4.conv_block": [
+          1,
+          192,
+          32,
+          32,
+          32
+        ],
+        "decoder5.conv_block": [
+          1,
+          384,
+          16,
+          16,
+          16
+        ],
+        "encoder4.layer": [
+          1,
+          384,
+          16,
+          16,
+          16
+        ],
+        "encoder5.layer": [
+          1,
+          768,
+          8,
+          8,
+          8
+        ]
+      },
+      "finite": true,
+      "diagnostics": {
+        "decoder4.conv_block.conv1.conv": {
+          "rank": 67,
+          "objective_retained": 0.5368837459877394,
+          "variance_error": 0.007229430752689361,
+          "standardized_error": 0.024144137485296598,
+          "weight_error": 0.4631162540122585
+        },
+        "decoder4.conv_block.conv2.conv": {
+          "rank": 108,
+          "objective_retained": 0.6781826442716667,
+          "variance_error": 0.01229603763251834,
+          "standardized_error": 0.03628626617593694,
+          "weight_error": 0.3218173557283326
+        },
+        "decoder5.conv_block.conv1.conv": {
+          "rank": 213,
+          "objective_retained": 0.6254040201729995,
+          "variance_error": 0.04351882127508194,
+          "standardized_error": 0.05900395315765012,
+          "weight_error": 0.37459597982699866
+        },
+        "decoder5.conv_block.conv2.conv": {
+          "rank": 225,
+          "objective_retained": 0.6717619641332295,
+          "variance_error": 0.0339008657786555,
+          "standardized_error": 0.05792908768413471,
+          "weight_error": 0.32823803586676914
+        },
+        "encoder4.layer.conv2.conv": {
+          "rank": 210,
+          "objective_retained": 0.6397499429194137,
+          "variance_error": 0.028323933902475583,
+          "standardized_error": 0.037999690151891044,
+          "weight_error": 0.3602500570805848
+        },
+        "encoder5.layer.conv1.conv": {
+          "rank": 524,
+          "objective_retained": 0.7799832028209644,
+          "variance_error": 0.05907395511163693,
+          "standardized_error": 0.08069708688793242,
+          "weight_error": 0.22001679717903408
+        },
+        "encoder5.layer.conv2.conv": {
+          "rank": 291,
+          "objective_retained": 0.460684736292925,
+          "variance_error": 0.15554216668209386,
+          "standardized_error": 0.2273492200731664,
+          "weight_error": 0.5393152637070728
+        }
+      }
+    },
+    "P-L1-30": {
+      "actual_parameters": 47167492,
+      "fp32_parameter_bytes": 188669968,
+      "unchanged_tensors": 283,
+      "output_shapes": {
+        "decoder4.conv_block": [
+          1,
+          192,
+          32,
+          32,
+          32
+        ],
+        "decoder5.conv_block": [
+          1,
+          384,
+          16,
+          16,
+          16
+        ],
+        "encoder4.layer": [
+          1,
+          384,
+          16,
+          16,
+          16
+        ],
+        "encoder5.layer": [
+          1,
+          768,
+          8,
+          8,
+          8
+        ]
+      },
+      "finite": true,
+      "diagnostics": {}
+    },
+    "V-Auto-40": {
+      "actual_parameters": 40444612,
+      "fp32_parameter_bytes": 161778448,
+      "unchanged_tensors": 283,
+      "output_shapes": {
+        "decoder4.conv_block": [
+          1,
+          192,
+          32,
+          32,
+          32
+        ],
+        "decoder5.conv_block": [
+          1,
+          384,
+          16,
+          16,
+          16
+        ],
+        "encoder4.layer": [
+          1,
+          384,
+          16,
+          16,
+          16
+        ],
+        "encoder5.layer": [
+          1,
+          768,
+          8,
+          8,
+          8
+        ]
+      },
+      "finite": true,
+      "diagnostics": {
+        "decoder4.conv_block.conv1.conv": {
+          "rank": 53,
+          "objective_retained": 0.9982172573371,
+          "variance_error": 0.0017827426629000384,
+          "standardized_error": 0.005600689357584126,
+          "weight_error": 0.5464945768660365
+        },
+        "decoder4.conv_block.conv2.conv": {
+          "rank": 82,
+          "objective_retained": 0.9989256021958763,
+          "variance_error": 0.0010743978041234143,
+          "standardized_error": 0.0033448208465474173,
+          "weight_error": 0.4933629546929122
+        },
+        "decoder5.conv_block.conv1.conv": {
+          "rank": 153,
+          "objective_retained": 0.9901479238153328,
+          "variance_error": 0.009852076184667134,
+          "standardized_error": 0.013380444220886651,
+          "weight_error": 0.5667850529767429
+        },
+        "decoder5.conv_block.conv2.conv": {
+          "rank": 159,
+          "objective_retained": 0.99488070326438,
+          "variance_error": 0.005119296735620107,
+          "standardized_error": 0.008387840644680268,
+          "weight_error": 0.5523104387149054
+        },
+        "encoder4.layer.conv1.conv": {
+          "rank": 312,
+          "objective_retained": 0.9989810710937386,
+          "variance_error": 0.0010189289062614798,
+          "standardized_error": 0.0012105803752788962,
+          "weight_error": 0.1565102565275628
+        },
+        "encoder4.layer.conv2.conv": {
+          "rank": 152,
+          "objective_retained": 0.9950245381129831,
+          "variance_error": 0.004975461887016838,
+          "standardized_error": 0.006695871222191434,
+          "weight_error": 0.5608325653189384
+        },
+        "encoder5.layer.conv1.conv": {
+          "rank": 393,
+          "objective_retained": 0.9906639085617359,
+          "variance_error": 0.009336091438264154,
+          "standardized_error": 0.012700817146985396,
+          "weight_error": 0.446799177089664
+        },
+        "encoder5.layer.conv2.conv": {
+          "rank": 192,
+          "objective_retained": 0.9791165544768614,
+          "variance_error": 0.020883445523138276,
+          "standardized_error": 0.03126689928188763,
+          "weight_error": 0.7316453235504169
+        }
+      }
+    },
+    "W-40": {
+      "actual_parameters": 40444612,
+      "fp32_parameter_bytes": 161778448,
+      "unchanged_tensors": 283,
+      "output_shapes": {
+        "decoder4.conv_block": [
+          1,
+          192,
+          32,
+          32,
+          32
+        ],
+        "decoder5.conv_block": [
+          1,
+          384,
+          16,
+          16,
+          16
+        ],
+        "encoder4.layer": [
+          1,
+          384,
+          16,
+          16,
+          16
+        ],
+        "encoder5.layer": [
+          1,
+          768,
+          8,
+          8,
+          8
+        ]
+      },
+      "finite": true,
+      "diagnostics": {
+        "decoder4.conv_block.conv1.conv": {
+          "rank": 53,
+          "objective_retained": 0.47519169781450293,
+          "variance_error": 0.008289683444490494,
+          "standardized_error": 0.02833140106028062,
+          "weight_error": 0.5248083021854948
+        },
+        "decoder4.conv_block.conv2.conv": {
+          "rank": 82,
+          "objective_retained": 0.5571114661913208,
+          "variance_error": 0.016700512968487735,
+          "standardized_error": 0.04906947578462415,
+          "weight_error": 0.4428885338086783
+        },
+        "decoder5.conv_block.conv1.conv": {
+          "rank": 153,
+          "objective_retained": 0.47403916096096665,
+          "variance_error": 0.06575633974092168,
+          "standardized_error": 0.08923577438685851,
+          "weight_error": 0.5259608390390313
+        },
+        "decoder5.conv_block.conv2.conv": {
+          "rank": 159,
+          "objective_retained": 0.5056196644544545,
+          "variance_error": 0.054331205090333366,
+          "standardized_error": 0.08978452328564034,
+          "weight_error": 0.494380335545544
+        },
+        "encoder4.layer.conv1.conv": {
+          "rank": 312,
+          "objective_retained": 0.8826014322674889,
+          "variance_error": 0.02274685678954789,
+          "standardized_error": 0.026996261535041175,
+          "weight_error": 0.11739856773251078
+        },
+        "encoder4.layer.conv2.conv": {
+          "rank": 152,
+          "objective_retained": 0.492661564100996,
+          "variance_error": 0.04234006590638604,
+          "standardized_error": 0.0572164718783706,
+          "weight_error": 0.5073384358990025
+        },
+        "encoder5.layer.conv1.conv": {
+          "rank": 393,
+          "objective_retained": 0.6279447786340228,
+          "variance_error": 0.10658507392110873,
+          "standardized_error": 0.14505411751433048,
+          "weight_error": 0.3720552213659753
+        },
+        "encoder5.layer.conv2.conv": {
+          "rank": 192,
+          "objective_retained": 0.31893267336375447,
+          "variance_error": 0.21446973160723798,
+          "standardized_error": 0.306500666513253,
+          "weight_error": 0.6810673266362438
+        }
+      }
+    },
+    "P-L1-40": {
+      "actual_parameters": 40449028,
+      "fp32_parameter_bytes": 161796112,
+      "unchanged_tensors": 283,
+      "output_shapes": {
+        "decoder4.conv_block": [
+          1,
+          192,
+          32,
+          32,
+          32
+        ],
+        "decoder5.conv_block": [
+          1,
+          384,
+          16,
+          16,
+          16
+        ],
+        "encoder4.layer": [
+          1,
+          384,
+          16,
+          16,
+          16
+        ],
+        "encoder5.layer": [
+          1,
+          768,
+          8,
+          8,
+          8
+        ]
+      },
+      "finite": true,
+      "diagnostics": {}
+    },
+    "V-Auto-50": {
+      "actual_parameters": 33707332,
+      "fp32_parameter_bytes": 134829328,
+      "unchanged_tensors": 283,
+      "output_shapes": {
+        "decoder4.conv_block": [
+          1,
+          192,
+          32,
+          32,
+          32
+        ],
+        "decoder5.conv_block": [
+          1,
+          384,
+          16,
+          16,
+          16
+        ],
+        "encoder4.layer": [
+          1,
+          384,
+          16,
+          16,
+          16
+        ],
+        "encoder5.layer": [
+          1,
+          768,
+          8,
+          8,
+          8
+        ]
+      },
+      "finite": true,
+      "diagnostics": {
+        "decoder4.conv_block.conv1.conv": {
+          "rank": 37,
+          "objective_retained": 0.9973016361413921,
+          "variance_error": 0.0026983638586079444,
+          "standardized_error": 0.009225828922706078,
+          "weight_error": 0.613378366146949
+        },
+        "decoder4.conv_block.conv2.conv": {
+          "rank": 58,
+          "objective_retained": 0.9982446458197559,
+          "variance_error": 0.0017553541802440772,
+          "standardized_error": 0.005430546492695155,
+          "weight_error": 0.6075834145177248
+        },
+        "decoder5.conv_block.conv1.conv": {
+          "rank": 96,
+          "objective_retained": 0.9838691305108377,
+          "variance_error": 0.016130869489162054,
+          "standardized_error": 0.022030972198511783,
+          "weight_error": 0.7121967189483477
+        },
+        "decoder5.conv_block.conv2.conv": {
+          "rank": 99,
+          "objective_retained": 0.991471352442151,
+          "variance_error": 0.008528647557849024,
+          "standardized_error": 0.013981322240715926,
+          "weight_error": 0.7111720305570978
+        },
+        "encoder4.layer.conv1.conv": {
+          "rank": 214,
+          "objective_retained": 0.996256837213247,
+          "variance_error": 0.0037431627867531648,
+          "standardized_error": 0.004459058835441095,
+          "weight_error": 0.39860612929534983
+        },
+        "encoder4.layer.conv2.conv": {
+          "rank": 94,
+          "objective_retained": 0.9917506672198583,
+          "variance_error": 0.008249332780141701,
+          "standardized_error": 0.011057863176435586,
+          "weight_error": 0.7118918990534375
+        },
+        "encoder5.layer.conv1.conv": {
+          "rank": 248,
+          "objective_retained": 0.9820962383603231,
+          "variance_error": 0.01790376163967682,
+          "standardized_error": 0.024362557001341628,
+          "weight_error": 0.645061684655248
+        },
+        "encoder5.layer.conv2.conv": {
+          "rank": 108,
+          "objective_retained": 0.9696168017132407,
+          "variance_error": 0.03038319828675912,
+          "standardized_error": 0.045609671570114335,
+          "weight_error": 0.8462145118195606
+        }
+      }
+    },
+    "W-50": {
+      "actual_parameters": 33707332,
+      "fp32_parameter_bytes": 134829328,
+      "unchanged_tensors": 283,
+      "output_shapes": {
+        "decoder4.conv_block": [
+          1,
+          192,
+          32,
+          32,
+          32
+        ],
+        "decoder5.conv_block": [
+          1,
+          384,
+          16,
+          16,
+          16
+        ],
+        "encoder4.layer": [
+          1,
+          384,
+          16,
+          16,
+          16
+        ],
+        "encoder5.layer": [
+          1,
+          768,
+          8,
+          8,
+          8
+        ]
+      },
+      "finite": true,
+      "diagnostics": {
+        "decoder4.conv_block.conv1.conv": {
+          "rank": 37,
+          "objective_retained": 0.4015200407624224,
+          "variance_error": 0.010330315021678072,
+          "standardized_error": 0.03765764358503896,
+          "weight_error": 0.598479959237575
+        },
+        "decoder4.conv_block.conv2.conv": {
+          "rank": 58,
+          "objective_retained": 0.4360574727693465,
+          "variance_error": 0.021793327317020807,
+          "standardized_error": 0.06423597807752132,
+          "weight_error": 0.5639425272306526
+        },
+        "decoder5.conv_block.conv1.conv": {
+          "rank": 96,
+          "objective_retained": 0.32024927886034615,
+          "variance_error": 0.09194326903115,
+          "standardized_error": 0.12372548194218473,
+          "weight_error": 0.679750721139652
+        },
+        "decoder5.conv_block.conv2.conv": {
+          "rank": 99,
+          "objective_retained": 0.338745004754281,
+          "variance_error": 0.07775981110660724,
+          "standardized_error": 0.12897404416634375,
+          "weight_error": 0.6612549952457177
+        },
+        "encoder4.layer.conv1.conv": {
+          "rank": 214,
+          "objective_retained": 0.6759926570962087,
+          "variance_error": 0.0676320999200727,
+          "standardized_error": 0.08206748219435593,
+          "weight_error": 0.3240073429037905
+        },
+        "encoder4.layer.conv2.conv": {
+          "rank": 94,
+          "objective_retained": 0.33140461488787776,
+          "variance_error": 0.06060056332303844,
+          "standardized_error": 0.08217123408775122,
+          "weight_error": 0.6685953851121209
+        },
+        "encoder5.layer.conv1.conv": {
+          "rank": 248,
+          "objective_retained": 0.4307764437734369,
+          "variance_error": 0.17582147313496715,
+          "standardized_error": 0.23760004141874969,
+          "weight_error": 0.5692235562265614
+        },
+        "encoder5.layer.conv2.conv": {
+          "rank": 108,
+          "objective_retained": 0.18909983000667702,
+          "variance_error": 0.27141046618470765,
+          "standardized_error": 0.3790072207747084,
+          "weight_error": 0.8109001699933217
+        }
+      }
+    },
+    "P-L1-50": {
+      "actual_parameters": 33699460,
+      "fp32_parameter_bytes": 134797840,
+      "unchanged_tensors": 283,
+      "output_shapes": {
+        "decoder4.conv_block": [
+          1,
+          192,
+          32,
+          32,
+          32
+        ],
+        "decoder5.conv_block": [
+          1,
+          384,
+          16,
+          16,
+          16
+        ],
+        "encoder4.layer": [
+          1,
+          384,
+          16,
+          16,
+          16
+        ],
+        "encoder5.layer": [
+          1,
+          768,
+          8,
+          8,
+          8
+        ]
+      },
+      "finite": true,
+      "diagnostics": {}
+    }
+  }
+}

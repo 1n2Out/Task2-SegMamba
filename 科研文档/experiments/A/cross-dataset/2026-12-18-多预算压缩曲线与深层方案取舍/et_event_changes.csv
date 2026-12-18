@@ -1,0 +1,4 @@
+year,budget,mode,method,n,case,event,change,target,original_voxels,candidate_voxels,original_hits,candidate_hits
+2021,30,formal,E,187,BraTS2021_01435,fp_cases,1,0,0,2,0,0
+2021,30,formal,E,187,BraTS2021_01551,fp_cases,1,0,0,1,0,0
+2021,50,formal,P-L1,187,BraTS2021_01435,fp_cases,1,0,0,3,0,0

@@ -1,0 +1,9 @@
+{
+  "reason": "User requested stopping at the current milestone. No additional budgets started.",
+  "finished": "2026-12-18T08:15:44.305287+00:00",
+  "completed": 20,
+  "total": 55,
+  "monitor_duration_s": 983.297,
+  "cancelled_next": "2020-50",
+  "eligible_for_primary_analysis": false
+}

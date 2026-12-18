@@ -1,0 +1,167 @@
+layer,kind,parameters,share_pct,output,candidate,reason,cin,cout
+vit.downsample_layers.0.0,Conv3d,65904,0.09775692476033504,1x48x64x64x64,0,not 3x3x3 Conv3d,4,48
+vit.downsample_layers.1.1,Conv3d,36960,0.05482362131497304,1x96x32x32x32,0,not 3x3x3 Conv3d,48,96
+vit.downsample_layers.2.1,Conv3d,147648,0.21900968722708708,1x192x16x16x16,0,not 3x3x3 Conv3d,96,192
+vit.downsample_layers.3.1,Conv3d,590208,0.8754691528427383,1x384x8x8x8,0,not 3x3x3 Conv3d,192,384
+vit.stages.0.0.norm,LayerNorm,96,0.00014239901640252737,1x262144x48,0,not 3x3x3 Conv3d,,
+vit.stages.0.0.mamba,Mamba,4896,0.007262349836528896,1x262144x48,0,not 3x3x3 Conv3d,,
+vit.stages.0.0.mamba.in_proj,Linear,9216,0.013670305574642628,stage grid 64^3,0,not 3x3x3 Conv3d,,
+vit.stages.0.0.mamba.conv1d,Conv1d,480,0.0007119950820126368,stage grid 64^3,0,not 3x3x3 Conv3d,96,96
+vit.stages.0.0.mamba.x_proj,Linear,3360,0.004983965574088458,stage grid 64^3,0,not 3x3x3 Conv3d,,
+vit.stages.0.0.mamba.dt_proj,Linear,384,0.0005695960656101095,stage grid 64^3,0,not 3x3x3 Conv3d,,
+vit.stages.0.0.mamba.conv1d_b,Conv1d,480,0.0007119950820126368,stage grid 64^3,0,not 3x3x3 Conv3d,96,96
+vit.stages.0.0.mamba.x_proj_b,Linear,3360,0.004983965574088458,stage grid 64^3,0,not 3x3x3 Conv3d,,
+vit.stages.0.0.mamba.dt_proj_b,Linear,384,0.0005695960656101095,stage grid 64^3,0,not 3x3x3 Conv3d,,
+vit.stages.0.0.mamba.conv1d_s,Conv1d,480,0.0007119950820126368,stage grid 64^3,0,not 3x3x3 Conv3d,96,96
+vit.stages.0.0.mamba.x_proj_s,Linear,3360,0.004983965574088458,stage grid 64^3,0,not 3x3x3 Conv3d,,
+vit.stages.0.0.mamba.dt_proj_s,Linear,384,0.0005695960656101095,stage grid 64^3,0,not 3x3x3 Conv3d,,
+vit.stages.0.0.mamba.out_proj,Linear,4608,0.006835152787321314,stage grid 64^3,0,not 3x3x3 Conv3d,,
+vit.stages.0.1.norm,LayerNorm,96,0.00014239901640252737,1x262144x48,0,not 3x3x3 Conv3d,,
+vit.stages.0.1.mamba,Mamba,4896,0.007262349836528896,1x262144x48,0,not 3x3x3 Conv3d,,
+vit.stages.0.1.mamba.in_proj,Linear,9216,0.013670305574642628,stage grid 64^3,0,not 3x3x3 Conv3d,,
+vit.stages.0.1.mamba.conv1d,Conv1d,480,0.0007119950820126368,stage grid 64^3,0,not 3x3x3 Conv3d,96,96
+vit.stages.0.1.mamba.x_proj,Linear,3360,0.004983965574088458,stage grid 64^3,0,not 3x3x3 Conv3d,,
+vit.stages.0.1.mamba.dt_proj,Linear,384,0.0005695960656101095,stage grid 64^3,0,not 3x3x3 Conv3d,,
+vit.stages.0.1.mamba.conv1d_b,Conv1d,480,0.0007119950820126368,stage grid 64^3,0,not 3x3x3 Conv3d,96,96
+vit.stages.0.1.mamba.x_proj_b,Linear,3360,0.004983965574088458,stage grid 64^3,0,not 3x3x3 Conv3d,,
+vit.stages.0.1.mamba.dt_proj_b,Linear,384,0.0005695960656101095,stage grid 64^3,0,not 3x3x3 Conv3d,,
+vit.stages.0.1.mamba.conv1d_s,Conv1d,480,0.0007119950820126368,stage grid 64^3,0,not 3x3x3 Conv3d,96,96
+vit.stages.0.1.mamba.x_proj_s,Linear,3360,0.004983965574088458,stage grid 64^3,0,not 3x3x3 Conv3d,,
+vit.stages.0.1.mamba.dt_proj_s,Linear,384,0.0005695960656101095,stage grid 64^3,0,not 3x3x3 Conv3d,,
+vit.stages.0.1.mamba.out_proj,Linear,4608,0.006835152787321314,stage grid 64^3,0,not 3x3x3 Conv3d,,
+vit.stages.1.0.norm,LayerNorm,192,0.00028479803280505474,1x32768x96,0,not 3x3x3 Conv3d,,
+vit.stages.1.0.mamba,Mamba,9792,0.014524699673057792,1x32768x96,0,not 3x3x3 Conv3d,,
+vit.stages.1.0.mamba.in_proj,Linear,36864,0.05468122229857051,stage grid 32^3,0,not 3x3x3 Conv3d,,
+vit.stages.1.0.mamba.conv1d,Conv1d,960,0.0014239901640252736,stage grid 32^3,0,not 3x3x3 Conv3d,192,192
+vit.stages.1.0.mamba.x_proj,Linear,7296,0.01082232524659208,stage grid 32^3,0,not 3x3x3 Conv3d,,
+vit.stages.1.0.mamba.dt_proj,Linear,1344,0.001993586229635383,stage grid 32^3,0,not 3x3x3 Conv3d,,
+vit.stages.1.0.mamba.conv1d_b,Conv1d,960,0.0014239901640252736,stage grid 32^3,0,not 3x3x3 Conv3d,192,192
+vit.stages.1.0.mamba.x_proj_b,Linear,7296,0.01082232524659208,stage grid 32^3,0,not 3x3x3 Conv3d,,
+vit.stages.1.0.mamba.dt_proj_b,Linear,1344,0.001993586229635383,stage grid 32^3,0,not 3x3x3 Conv3d,,
+vit.stages.1.0.mamba.conv1d_s,Conv1d,960,0.0014239901640252736,stage grid 32^3,0,not 3x3x3 Conv3d,192,192
+vit.stages.1.0.mamba.x_proj_s,Linear,7296,0.01082232524659208,stage grid 32^3,0,not 3x3x3 Conv3d,,
+vit.stages.1.0.mamba.dt_proj_s,Linear,1344,0.001993586229635383,stage grid 32^3,0,not 3x3x3 Conv3d,,
+vit.stages.1.0.mamba.out_proj,Linear,18432,0.027340611149285255,stage grid 32^3,0,not 3x3x3 Conv3d,,
+vit.stages.1.1.norm,LayerNorm,192,0.00028479803280505474,1x32768x96,0,not 3x3x3 Conv3d,,
+vit.stages.1.1.mamba,Mamba,9792,0.014524699673057792,1x32768x96,0,not 3x3x3 Conv3d,,
+vit.stages.1.1.mamba.in_proj,Linear,36864,0.05468122229857051,stage grid 32^3,0,not 3x3x3 Conv3d,,
+vit.stages.1.1.mamba.conv1d,Conv1d,960,0.0014239901640252736,stage grid 32^3,0,not 3x3x3 Conv3d,192,192
+vit.stages.1.1.mamba.x_proj,Linear,7296,0.01082232524659208,stage grid 32^3,0,not 3x3x3 Conv3d,,
+vit.stages.1.1.mamba.dt_proj,Linear,1344,0.001993586229635383,stage grid 32^3,0,not 3x3x3 Conv3d,,
+vit.stages.1.1.mamba.conv1d_b,Conv1d,960,0.0014239901640252736,stage grid 32^3,0,not 3x3x3 Conv3d,192,192
+vit.stages.1.1.mamba.x_proj_b,Linear,7296,0.01082232524659208,stage grid 32^3,0,not 3x3x3 Conv3d,,
+vit.stages.1.1.mamba.dt_proj_b,Linear,1344,0.001993586229635383,stage grid 32^3,0,not 3x3x3 Conv3d,,
+vit.stages.1.1.mamba.conv1d_s,Conv1d,960,0.0014239901640252736,stage grid 32^3,0,not 3x3x3 Conv3d,192,192
+vit.stages.1.1.mamba.x_proj_s,Linear,7296,0.01082232524659208,stage grid 32^3,0,not 3x3x3 Conv3d,,
+vit.stages.1.1.mamba.dt_proj_s,Linear,1344,0.001993586229635383,stage grid 32^3,0,not 3x3x3 Conv3d,,
+vit.stages.1.1.mamba.out_proj,Linear,18432,0.027340611149285255,stage grid 32^3,0,not 3x3x3 Conv3d,,
+vit.stages.2.0.norm,LayerNorm,384,0.0005695960656101095,1x4096x192,0,not 3x3x3 Conv3d,,
+vit.stages.2.0.mamba,Mamba,19584,0.029049399346115584,1x4096x192,0,not 3x3x3 Conv3d,,
+vit.stages.2.0.mamba.in_proj,Linear,147456,0.21872488919428204,stage grid 16^3,0,not 3x3x3 Conv3d,,
+vit.stages.2.0.mamba.conv1d,Conv1d,1920,0.002847980328050547,stage grid 16^3,0,not 3x3x3 Conv3d,384,384
+vit.stages.2.0.mamba.x_proj,Linear,16896,0.025062226886844816,stage grid 16^3,0,not 3x3x3 Conv3d,,
+vit.stages.2.0.mamba.dt_proj,Linear,4992,0.0074047488529314235,stage grid 16^3,0,not 3x3x3 Conv3d,,
+vit.stages.2.0.mamba.conv1d_b,Conv1d,1920,0.002847980328050547,stage grid 16^3,0,not 3x3x3 Conv3d,384,384
+vit.stages.2.0.mamba.x_proj_b,Linear,16896,0.025062226886844816,stage grid 16^3,0,not 3x3x3 Conv3d,,
+vit.stages.2.0.mamba.dt_proj_b,Linear,4992,0.0074047488529314235,stage grid 16^3,0,not 3x3x3 Conv3d,,
+vit.stages.2.0.mamba.conv1d_s,Conv1d,1920,0.002847980328050547,stage grid 16^3,0,not 3x3x3 Conv3d,384,384
+vit.stages.2.0.mamba.x_proj_s,Linear,16896,0.025062226886844816,stage grid 16^3,0,not 3x3x3 Conv3d,,
+vit.stages.2.0.mamba.dt_proj_s,Linear,4992,0.0074047488529314235,stage grid 16^3,0,not 3x3x3 Conv3d,,
+vit.stages.2.0.mamba.out_proj,Linear,73728,0.10936244459714102,stage grid 16^3,0,not 3x3x3 Conv3d,,
+vit.stages.2.1.norm,LayerNorm,384,0.0005695960656101095,1x4096x192,0,not 3x3x3 Conv3d,,
+vit.stages.2.1.mamba,Mamba,19584,0.029049399346115584,1x4096x192,0,not 3x3x3 Conv3d,,
+vit.stages.2.1.mamba.in_proj,Linear,147456,0.21872488919428204,stage grid 16^3,0,not 3x3x3 Conv3d,,
+vit.stages.2.1.mamba.conv1d,Conv1d,1920,0.002847980328050547,stage grid 16^3,0,not 3x3x3 Conv3d,384,384
+vit.stages.2.1.mamba.x_proj,Linear,16896,0.025062226886844816,stage grid 16^3,0,not 3x3x3 Conv3d,,
+vit.stages.2.1.mamba.dt_proj,Linear,4992,0.0074047488529314235,stage grid 16^3,0,not 3x3x3 Conv3d,,
+vit.stages.2.1.mamba.conv1d_b,Conv1d,1920,0.002847980328050547,stage grid 16^3,0,not 3x3x3 Conv3d,384,384
+vit.stages.2.1.mamba.x_proj_b,Linear,16896,0.025062226886844816,stage grid 16^3,0,not 3x3x3 Conv3d,,
+vit.stages.2.1.mamba.dt_proj_b,Linear,4992,0.0074047488529314235,stage grid 16^3,0,not 3x3x3 Conv3d,,
+vit.stages.2.1.mamba.conv1d_s,Conv1d,1920,0.002847980328050547,stage grid 16^3,0,not 3x3x3 Conv3d,384,384
+vit.stages.2.1.mamba.x_proj_s,Linear,16896,0.025062226886844816,stage grid 16^3,0,not 3x3x3 Conv3d,,
+vit.stages.2.1.mamba.dt_proj_s,Linear,4992,0.0074047488529314235,stage grid 16^3,0,not 3x3x3 Conv3d,,
+vit.stages.2.1.mamba.out_proj,Linear,73728,0.10936244459714102,stage grid 16^3,0,not 3x3x3 Conv3d,,
+vit.stages.3.0.norm,LayerNorm,768,0.001139192131220219,1x512x384,0,not 3x3x3 Conv3d,,
+vit.stages.3.0.mamba,Mamba,39168,0.05809879869223117,1x512x384,0,not 3x3x3 Conv3d,,
+vit.stages.3.0.mamba.in_proj,Linear,589824,0.8748995567771282,stage grid 8^3,0,not 3x3x3 Conv3d,,
+vit.stages.3.0.mamba.conv1d,Conv1d,3840,0.005695960656101094,stage grid 8^3,0,not 3x3x3 Conv3d,768,768
+vit.stages.3.0.mamba.x_proj,Linear,43008,0.06379475934833226,stage grid 8^3,0,not 3x3x3 Conv3d,,
+vit.stages.3.0.mamba.dt_proj,Linear,19200,0.028479803280505474,stage grid 8^3,0,not 3x3x3 Conv3d,,
+vit.stages.3.0.mamba.conv1d_b,Conv1d,3840,0.005695960656101094,stage grid 8^3,0,not 3x3x3 Conv3d,768,768
+vit.stages.3.0.mamba.x_proj_b,Linear,43008,0.06379475934833226,stage grid 8^3,0,not 3x3x3 Conv3d,,
+vit.stages.3.0.mamba.dt_proj_b,Linear,19200,0.028479803280505474,stage grid 8^3,0,not 3x3x3 Conv3d,,
+vit.stages.3.0.mamba.conv1d_s,Conv1d,3840,0.005695960656101094,stage grid 8^3,0,not 3x3x3 Conv3d,768,768
+vit.stages.3.0.mamba.x_proj_s,Linear,43008,0.06379475934833226,stage grid 8^3,0,not 3x3x3 Conv3d,,
+vit.stages.3.0.mamba.dt_proj_s,Linear,19200,0.028479803280505474,stage grid 8^3,0,not 3x3x3 Conv3d,,
+vit.stages.3.0.mamba.out_proj,Linear,294912,0.4374497783885641,stage grid 8^3,0,not 3x3x3 Conv3d,,
+vit.stages.3.1.norm,LayerNorm,768,0.001139192131220219,1x512x384,0,not 3x3x3 Conv3d,,
+vit.stages.3.1.mamba,Mamba,39168,0.05809879869223117,1x512x384,0,not 3x3x3 Conv3d,,
+vit.stages.3.1.mamba.in_proj,Linear,589824,0.8748995567771282,stage grid 8^3,0,not 3x3x3 Conv3d,,
+vit.stages.3.1.mamba.conv1d,Conv1d,3840,0.005695960656101094,stage grid 8^3,0,not 3x3x3 Conv3d,768,768
+vit.stages.3.1.mamba.x_proj,Linear,43008,0.06379475934833226,stage grid 8^3,0,not 3x3x3 Conv3d,,
+vit.stages.3.1.mamba.dt_proj,Linear,19200,0.028479803280505474,stage grid 8^3,0,not 3x3x3 Conv3d,,
+vit.stages.3.1.mamba.conv1d_b,Conv1d,3840,0.005695960656101094,stage grid 8^3,0,not 3x3x3 Conv3d,768,768
+vit.stages.3.1.mamba.x_proj_b,Linear,43008,0.06379475934833226,stage grid 8^3,0,not 3x3x3 Conv3d,,
+vit.stages.3.1.mamba.dt_proj_b,Linear,19200,0.028479803280505474,stage grid 8^3,0,not 3x3x3 Conv3d,,
+vit.stages.3.1.mamba.conv1d_s,Conv1d,3840,0.005695960656101094,stage grid 8^3,0,not 3x3x3 Conv3d,768,768
+vit.stages.3.1.mamba.x_proj_s,Linear,43008,0.06379475934833226,stage grid 8^3,0,not 3x3x3 Conv3d,,
+vit.stages.3.1.mamba.dt_proj_s,Linear,19200,0.028479803280505474,stage grid 8^3,0,not 3x3x3 Conv3d,,
+vit.stages.3.1.mamba.out_proj,Linear,294912,0.4374497783885641,stage grid 8^3,0,not 3x3x3 Conv3d,,
+vit.gscs.0.proj,Conv3d,62256,0.092345762137039,1x48x64x64x64,0,outside deep blocks,48,48
+vit.gscs.0.proj2,Conv3d,62256,0.092345762137039,1x48x64x64x64,0,outside deep blocks,48,48
+vit.gscs.0.proj3,Conv3d,2352,0.0034887759018619206,1x48x64x64x64,0,not 3x3x3 Conv3d,48,48
+vit.gscs.0.proj4,Conv3d,2352,0.0034887759018619206,1x48x64x64x64,0,not 3x3x3 Conv3d,48,48
+vit.gscs.1.proj,Conv3d,248928,0.36924064953175345,1x96x32x32x32,0,outside deep blocks,96,96
+vit.gscs.1.proj2,Conv3d,248928,0.36924064953175345,1x96x32x32x32,0,outside deep blocks,96,96
+vit.gscs.1.proj3,Conv3d,9312,0.013812704591045154,1x96x32x32x32,0,not 3x3x3 Conv3d,96,96
+vit.gscs.1.proj4,Conv3d,9312,0.013812704591045154,1x96x32x32x32,0,not 3x3x3 Conv3d,96,96
+vit.gscs.2.proj,Conv3d,995520,1.476677800094209,1x192x16x16x16,0,outside deep blocks,192,192
+vit.gscs.2.proj2,Conv3d,995520,1.476677800094209,1x192x16x16x16,0,outside deep blocks,192,192
+vit.gscs.2.proj3,Conv3d,37056,0.05496602033137556,1x192x16x16x16,0,not 3x3x3 Conv3d,192,192
+vit.gscs.2.proj4,Conv3d,37056,0.05496602033137556,1x192x16x16x16,0,not 3x3x3 Conv3d,192,192
+vit.gscs.3.proj,Conv3d,3981696,5.906141604311225,1x384x8x8x8,0,outside deep blocks,384,384
+vit.gscs.3.proj2,Conv3d,3981696,5.906141604311225,1x384x8x8x8,0,outside deep blocks,384,384
+vit.gscs.3.proj3,Conv3d,147840,0.21929448525989215,1x384x8x8x8,0,not 3x3x3 Conv3d,384,384
+vit.gscs.3.proj4,Conv3d,147840,0.21929448525989215,1x384x8x8x8,0,not 3x3x3 Conv3d,384,384
+vit.mlps.0.fc1,Conv3d,4704,0.006977551803723841,1x96x64x64x64,0,not 3x3x3 Conv3d,48,96
+vit.mlps.0.fc2,Conv3d,4656,0.006906352295522577,1x48x64x64x64,0,not 3x3x3 Conv3d,96,48
+vit.mlps.1.fc1,Conv3d,18624,0.027625409182090308,1x192x32x32x32,0,not 3x3x3 Conv3d,96,192
+vit.mlps.1.fc2,Conv3d,18528,0.02748301016568778,1x96x32x32x32,0,not 3x3x3 Conv3d,192,96
+vit.mlps.2.fc1,Conv3d,74112,0.10993204066275113,1x384x16x16x16,0,not 3x3x3 Conv3d,192,384
+vit.mlps.2.fc2,Conv3d,73920,0.10964724262994607,1x192x16x16x16,0,not 3x3x3 Conv3d,384,192
+vit.mlps.3.fc1,Conv3d,295680,0.4385889705197843,1x768x8x8x8,0,not 3x3x3 Conv3d,384,768
+vit.mlps.3.fc2,Conv3d,295296,0.43801937445417416,1x384x8x8x8,0,not 3x3x3 Conv3d,768,384
+encoder1.layer.conv1.conv,Conv3d,5184,0.007689546885736478,1x48x128x128x128,0,outside deep blocks,4,48
+encoder1.layer.conv2.conv,Conv3d,62208,0.09227456262883774,1x48x128x128x128,0,outside deep blocks,48,48
+encoder1.layer.conv3.conv,Conv3d,192,0.00028479803280505474,1x48x128x128x128,0,not 3x3x3 Conv3d,4,48
+encoder2.layer.conv1.conv,Conv3d,124416,0.18454912525767547,1x96x64x64x64,0,outside deep blocks,48,96
+encoder2.layer.conv2.conv,Conv3d,248832,0.36909825051535095,1x96x64x64x64,0,outside deep blocks,96,96
+encoder2.layer.conv3.conv,Conv3d,4608,0.006835152787321314,1x96x64x64x64,0,not 3x3x3 Conv3d,48,96
+encoder3.layer.conv1.conv,Conv3d,497664,0.7381965010307019,1x192x32x32x32,0,outside deep blocks,96,192
+encoder3.layer.conv2.conv,Conv3d,995328,1.4763930020614038,1x192x32x32x32,0,outside deep blocks,192,192
+encoder3.layer.conv3.conv,Conv3d,18432,0.027340611149285255,1x192x32x32x32,0,not 3x3x3 Conv3d,96,192
+encoder4.layer.conv1.conv,Conv3d,1990656,2.9527860041228076,1x384x16x16x16,1,deep residual,192,384
+encoder4.layer.conv2.conv,Conv3d,3981312,5.905572008245615,1x384x16x16x16,1,deep residual,384,384
+encoder4.layer.conv3.conv,Conv3d,73728,0.10936244459714102,1x384x16x16x16,0,not 3x3x3 Conv3d,192,384
+encoder5.layer.conv1.conv,Conv3d,7962624,11.81114401649123,1x768x8x8x8,1,deep residual,384,768
+encoder5.layer.conv2.conv,Conv3d,15925248,23.62228803298246,1x768x8x8x8,1,deep residual,768,768
+encoder5.layer.conv3.conv,Conv3d,294912,0.4374497783885641,1x768x8x8x8,0,not 3x3x3 Conv3d,384,768
+decoder5.transp_conv.conv,ConvTranspose3d,2359296,3.4995982271085126,1x384x16x16x16,0,not 3x3x3 Conv3d,768,384
+decoder5.conv_block.conv1.conv,Conv3d,7962624,11.81114401649123,1x384x16x16x16,1,deep residual,768,384
+decoder5.conv_block.conv2.conv,Conv3d,3981312,5.905572008245615,1x384x16x16x16,1,deep residual,384,384
+decoder5.conv_block.conv3.conv,Conv3d,294912,0.4374497783885641,1x384x16x16x16,0,not 3x3x3 Conv3d,768,384
+decoder4.transp_conv.conv,ConvTranspose3d,589824,0.8748995567771282,1x192x32x32x32,0,not 3x3x3 Conv3d,384,192
+decoder4.conv_block.conv1.conv,Conv3d,1990656,2.9527860041228076,1x192x32x32x32,1,deep residual,384,192
+decoder4.conv_block.conv2.conv,Conv3d,995328,1.4763930020614038,1x192x32x32x32,1,deep residual,192,192
+decoder4.conv_block.conv3.conv,Conv3d,73728,0.10936244459714102,1x192x32x32x32,0,not 3x3x3 Conv3d,384,192
+decoder3.transp_conv.conv,ConvTranspose3d,147456,0.21872488919428204,1x96x64x64x64,0,not 3x3x3 Conv3d,192,96
+decoder3.conv_block.conv1.conv,Conv3d,497664,0.7381965010307019,1x96x64x64x64,0,outside deep blocks,192,96
+decoder3.conv_block.conv2.conv,Conv3d,248832,0.36909825051535095,1x96x64x64x64,0,outside deep blocks,96,96
+decoder3.conv_block.conv3.conv,Conv3d,18432,0.027340611149285255,1x96x64x64x64,0,not 3x3x3 Conv3d,192,96
+decoder2.transp_conv.conv,ConvTranspose3d,36864,0.05468122229857051,1x48x128x128x128,0,not 3x3x3 Conv3d,96,48
+decoder2.conv_block.conv1.conv,Conv3d,124416,0.18454912525767547,1x48x128x128x128,0,outside deep blocks,96,48
+decoder2.conv_block.conv2.conv,Conv3d,62208,0.09227456262883774,1x48x128x128x128,0,outside deep blocks,48,48
+decoder2.conv_block.conv3.conv,Conv3d,4608,0.006835152787321314,1x48x128x128x128,0,not 3x3x3 Conv3d,96,48
+decoder1.layer.conv1.conv,Conv3d,62208,0.09227456262883774,1x48x128x128x128,0,outside deep blocks,48,48
+decoder1.layer.conv2.conv,Conv3d,62208,0.09227456262883774,1x48x128x128x128,0,outside deep blocks,48,48
+out.conv.conv,Conv3d,196,0.00029073132515516003,1x4x128x128x128,0,not 3x3x3 Conv3d,48,4

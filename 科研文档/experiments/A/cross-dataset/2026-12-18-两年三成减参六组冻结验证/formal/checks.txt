@@ -1,0 +1,10 @@
+test_bootstrap (__main__.Regress) ... ok
+test_costs (__main__.Regress) ... ok
+test_decision_boundaries (__main__.Regress) ... ok
+test_order (__main__.Regress) ... ok
+test_prior_all_endpoints (__main__.Regress) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.494s
+
+OK

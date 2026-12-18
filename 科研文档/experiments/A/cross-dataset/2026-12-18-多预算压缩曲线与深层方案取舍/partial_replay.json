@@ -1,0 +1,38 @@
+{
+  "post_hoc": true,
+  "used_for_primary_analysis": false,
+  "script": "8b0e9a0e8a8bc0bbb813cc5436ce636f0d21eb7c934d904ccdf4b76081009cbd",
+  "counts": {
+    "O": {
+      "masks": 20,
+      "different": 20,
+      "voxels": 105
+    },
+    "V-Auto": {
+      "masks": 20,
+      "different": 20,
+      "voxels": 139
+    },
+    "W": {
+      "masks": 20,
+      "different": 20,
+      "voxels": 121
+    },
+    "P-L1": {
+      "masks": 20,
+      "different": 20,
+      "voxels": 133
+    }
+  },
+  "files": {
+    "interrupted-2020-b40": {
+      "outputs.sha256": "085212f68c01b5dc5cd839dd6ef2908ff293dbb33f45b5c9afb6ed4ab5b323e8",
+      "protocol.json": "69bcd9ccd92e3594cb7fbd377fe7964e9508c21975876f11caed4668149d4276"
+    },
+    "2020-b40": {
+      "outputs.sha256": "fb21283ffa66eddf53ec6ec31a5a29dc1d952828b7a5fe81e0f1d3f8bf8b144f",
+      "protocol.json": "6f0b635c49adf20a89be6d0379ae4243b213ccfe6bd91022730ffa1b998673cf"
+    }
+  },
+  "output": "e47ad162d8428cc54b60dc80754d010f1e267cf0c3897bef15c3cabbf789285c"
+}

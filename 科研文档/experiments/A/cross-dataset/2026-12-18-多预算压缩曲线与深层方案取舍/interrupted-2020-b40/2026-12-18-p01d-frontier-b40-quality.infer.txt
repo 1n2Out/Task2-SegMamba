@@ -1,0 +1,37 @@
+2026-12-18 15:59:19.509906: I tensorflow/core/platform/cpu_feature_guard.cc:182] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+2026-12-18 15:59:20.193336: W tensorflow/compiler/tf2tensorrt/utils/py_utils.cc:38] TF-TRT Warning: Could not find TensorRT
+/home/hzh/anaconda3/envs/hwh-segmanba/lib/python3.8/site-packages/torchvision/datapoints/__init__.py:12: UserWarning: The torchvision.datapoints and torchvision.transforms.v2 namespaces are still Beta. While we do not expect major breaking changes, some APIs may still change according to user feedback. Please submit any feedback you may have in this issue: https://github.com/pytorch/vision/issues/6753, and you can also check out https://github.com/pytorch/vision/issues/7319 to learn more about the APIs that we suspect might involve future changes. You can silence this warning by calling torchvision.disable_beta_transforms_warning().
+  warnings.warn(_BETA_TRANSFORMS_WARNING)
+/home/hzh/anaconda3/envs/hwh-segmanba/lib/python3.8/site-packages/torchvision/transforms/v2/__init__.py:54: UserWarning: The torchvision.datapoints and torchvision.transforms.v2 namespaces are still Beta. While we do not expect major breaking changes, some APIs may still change according to user feedback. Please submit any feedback you may have in this issue: https://github.com/pytorch/vision/issues/6753, and you can also check out https://github.com/pytorch/vision/issues/7319 to learn more about the APIs that we suspect might involve future changes. You can silence this warning by calling torchvision.disable_beta_transforms_warning().
+  warnings.warn(_BETA_TRANSFORMS_WARNING)
+/home/hzh/anaconda3/envs/hwh-segmanba/lib/python3.8/site-packages/torch/_utils.py:776: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.  To access UntypedStorage directly, use tensor.untyped_storage() instead of tensor.storage()
+  return self.fget.__get__(instance, owner)()
+2020 40 O 67416196 9dc78c8cdd195a7363f30750a28007780b971b654a73f19cec0739ee99ff03a7
+2020 40 V-Auto 40445188 cfbad66d8fdc4e619be044fe0222491878d5ca52efa60a82eae020453ec8872e
+2020 40 W 40445188 3028c273959a595eab6afca0b89c4a45c075c60e5e9149d29e433f530cfc98b8
+2020 40 P-L1 40449028 3c225150ff31c1ec63e87771496669bb95fa129724dee2eddcdd6cd89968e9c7
+warm O {'peak': 2223912960, 'reserved': 3219128320}
+warm V-Auto {'peak': 2114612224, 'reserved': 3221225472}
+warm W {'peak': 2114612224, 'reserved': 3221225472}
+warm P-L1 {'peak': 2115828224, 'reserved': 3221225472}
+2026-12-18T08:00:58.448678+00:00 1 BraTS20_Training_011 [] {}
+2026-12-18T08:01:44.249148+00:00 2 BraTS20_Training_026 [] {}
+2026-12-18T08:02:29.789442+00:00 3 BraTS20_Training_027 [] {}
+2026-12-18T08:03:15.175441+00:00 4 BraTS20_Training_035 [] {}
+2026-12-18T08:04:00.658192+00:00 5 BraTS20_Training_054 [] {}
+2026-12-18T08:04:45.943749+00:00 6 BraTS20_Training_056 [] {}
+2026-12-18T08:05:30.801956+00:00 7 BraTS20_Training_066 [] {}
+2026-12-18T08:06:15.781119+00:00 8 BraTS20_Training_067 [] {}
+2026-12-18T08:07:00.446218+00:00 9 BraTS20_Training_073 [] {}
+2026-12-18T08:07:45.297936+00:00 10 BraTS20_Training_075 [] {}
+2026-12-18T08:08:30.349305+00:00 11 BraTS20_Training_078 [] {}
+2026-12-18T08:09:15.509271+00:00 12 BraTS20_Training_081 [] {}
+2026-12-18T08:10:00.780996+00:00 13 BraTS20_Training_086 [] {}
+2026-12-18T08:10:45.898995+00:00 14 BraTS20_Training_090 [] {}
+2026-12-18T08:11:30.598728+00:00 15 BraTS20_Training_092 [] {}
+2026-12-18T08:12:15.957238+00:00 16 BraTS20_Training_100 [] {}
+2026-12-18T08:13:01.317392+00:00 17 BraTS20_Training_101 [] {}
+2026-12-18T08:13:46.731230+00:00 18 BraTS20_Training_104 [] {}
+2026-12-18T08:14:32.218578+00:00 19 BraTS20_Training_107 [] {}
+2026-12-18T08:15:17.787388+00:00 20 BraTS20_Training_121 [] {}

@@ -1,0 +1,70 @@
+{
+  "post_hoc": true,
+  "source": "5bb2c4077b3f958dbd92cf233726435b29f5bfe0778ae5cd71b0ecf01cbf07b3",
+  "inputs": {
+    "2020-30": {
+      "regions.csv": "9482a8b5a1325522217100553b6a22c296c10b60bf981e4b2fca113b5057e147",
+      "protocol.json": "0c7618555118e3ac6118f6ce59277fc54aec31bb7f1d91f1b120df1bb94b074a",
+      "summary.json": "9e95458c2b53165fc8443d90095207c05e1e9ba49c5ef94701d0ba4c9674fc0c",
+      "outputs.sha256": "2f333fa317d205ea57494680d8d703fbce825e495f5266ddc6d5b86d31bcf9a8"
+    },
+    "2020-40": {
+      "regions.csv": "e437defc4600e4954255a70ba3915fa8945dc2a93a1f123c0f5f6844b5f1b81b",
+      "protocol.json": "6f0b635c49adf20a89be6d0379ae4243b213ccfe6bd91022730ffa1b998673cf",
+      "summary.json": "434a9b073e11cefc0f7491d234e20fbf14ef6681b7baadcb688d061e9d23430d",
+      "outputs.sha256": "fb21283ffa66eddf53ec6ec31a5a29dc1d952828b7a5fe81e0f1d3f8bf8b144f"
+    },
+    "2020-50": {
+      "regions.csv": "1c191435709cca558e84f89e7a31e1b11b29c2b6892bad7c76922ebf6d4f4db8",
+      "protocol.json": "94c20a3139bb9ab4c10d76f2b3ed7cf80840c2a0b9bc55441a5c5a7305f64de0",
+      "summary.json": "759215db19e6759e0b23589b36c16a4f01685e6efd6656a09af52b17e121c640",
+      "outputs.sha256": "0c760bba336f6c7ba0def2fe881288070a687581efffbb2d4631ab5d4472f69a"
+    },
+    "2021-30": {
+      "regions.csv": "b3ac273d01b03eaf4760fda347575bdebd8fecaa6b9ca61b9a1792a8c023f435",
+      "protocol.json": "de4e5d9e20dd2926f2572c0e4cf79b13834c9dbaef323e4e623946a906cd94b9",
+      "summary.json": "244de85051105da40256caee403fbce401bca6520aee3dc3cc55de0beb7e623a",
+      "outputs.sha256": "f50afcd442617b2e20bc3b2140c1fef436937fdf6f574431b93e77826b6689c5"
+    },
+    "2021-40": {
+      "regions.csv": "f4a310f2051c9c41648aa7bb1e116ec709ca01900e02fcc1fb5265cd11c10390",
+      "protocol.json": "13f0e2b1bd7ee3b02005c76082260fc2e45ab9b754fc416b094e95d66c5ec2c6",
+      "summary.json": "8d65f1fa3514f1de1289691a0341a598b2f24b4f7885e37343fbefb07369b71e",
+      "outputs.sha256": "2c71047d882b8e1f167ed1fbda3219124d0b8af4d65ce4dc72b106b6e915026e"
+    },
+    "2021-50": {
+      "regions.csv": "41532d93958bf4fd0a348441d0aeaa2b1e2381c3931a59448dd091ce0071a904",
+      "protocol.json": "aa176e3337b306d25a6d009beb8ff46f253633716495ea4806361f478cb9c89f",
+      "summary.json": "cc3054b3de5dcb64316a24c3a5f5d0976ca112d090e5d627bc5db176dd4e59c6",
+      "outputs.sha256": "94c5e5f5b16cd2b098c79f65959e59244b2530c53c5f52ac7b9b9fe4081f662a"
+    }
+  },
+  "focus": {
+    "2020": {
+      "BraTS20_Training_361": [
+        "WT"
+      ]
+    },
+    "2021": {
+      "BraTS2021_01147": [
+        "WT"
+      ],
+      "BraTS2021_01184": [
+        "WT"
+      ],
+      "BraTS2021_01464": [
+        "WT",
+        "TC",
+        "ET"
+      ],
+      "BraTS2021_01664": [
+        "ET"
+      ]
+    }
+  },
+  "masks_by_region": 84,
+  "outputs": {
+    "surface_summary.csv": "cab81801eaf8457c0c8b6b93a8a5090be8198da770211f9d19afe9fa2be8587f",
+    "surface_quantiles.csv": "8e51d84ad01ade459b05208d667de419e880d7c97fd8819f6ac10fc9bcc41ebb"
+  }
+}

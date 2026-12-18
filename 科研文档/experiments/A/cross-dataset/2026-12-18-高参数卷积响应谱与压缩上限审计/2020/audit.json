@@ -1,0 +1,89 @@
+{
+  "year": 2020,
+  "run": "2026-12-18-p01a-spectrum-r2",
+  "total": 67416196,
+  "n_modules": 166,
+  "fixed": 47005828,
+  "ceiling_pct": 66.29414688422942,
+  "selected": 44789760,
+  "savings_pct": {
+    "r90": 64.58906106182556,
+    "r95": 59.585159625440745,
+    "r99": 31.74017116005774
+  },
+  "legacy_sha": "5514e278d6f5ace6a531d54968d775a896e4b2fff72069e0129fc0d5373b695b",
+  "layers": {
+    "encoder5.layer.conv1.conv": {
+      "symmetry": 0.0,
+      "trace": 4.313683120158261,
+      "trace_rel_error": 8.881784197001252e-16,
+      "min_eigenvalue": 9.214627103881255e-05,
+      "eigen_rel_error": 3.7770255136330763e-16,
+      "terminal_energy": 0.9999999999999998,
+      "fixed_rank": 96,
+      "retained": 0.9381563982544601,
+      "legacy_error": 0.0,
+      "retained_error": 5.551115123125783e-16
+    },
+    "encoder5.layer.conv2.conv": {
+      "symmetry": 0.0,
+      "trace": 159.379873998096,
+      "trace_rel_error": 8.881784197001252e-16,
+      "min_eigenvalue": 0.0039241620586501665,
+      "eigen_rel_error": 6.0511155390823e-16,
+      "terminal_energy": 1.0000000000000007,
+      "fixed_rank": 112,
+      "retained": 0.95476583096651,
+      "legacy_error": 0.0,
+      "retained_error": 3.3306690738754696e-16
+    },
+    "encoder4.layer.conv1.conv": {
+      "symmetry": 0.0,
+      "trace": 6.45809243929175,
+      "trace_rel_error": 2.4424906541753444e-15,
+      "min_eigenvalue": 8.298418982157285e-05,
+      "eigen_rel_error": 3.433466437176617e-16,
+      "terminal_energy": 1.0000000000000002
+    },
+    "encoder4.layer.conv2.conv": {
+      "symmetry": 0.0,
+      "trace": 305.6564577107945,
+      "trace_rel_error": 6.8833827526759706e-15,
+      "min_eigenvalue": 0.0028695976265087487,
+      "eigen_rel_error": 9.886958128276925e-16,
+      "terminal_energy": 0.9999999999999997
+    },
+    "decoder5.conv_block.conv1.conv": {
+      "symmetry": 0.0,
+      "trace": 147.30604120664958,
+      "trace_rel_error": 8.326672684688674e-15,
+      "min_eigenvalue": 0.003624913644916835,
+      "eigen_rel_error": 4.252281216006859e-16,
+      "terminal_energy": 1.000000000000002
+    },
+    "decoder5.conv_block.conv2.conv": {
+      "symmetry": 0.0,
+      "trace": 243.03015941184708,
+      "trace_rel_error": 1.865174681370263e-14,
+      "min_eigenvalue": 0.002423552409931085,
+      "eigen_rel_error": 1.646809734139298e-16,
+      "terminal_energy": 0.9999999999999998
+    },
+    "decoder4.conv_block.conv1.conv": {
+      "symmetry": 0.0,
+      "trace": 125.42203844361366,
+      "trace_rel_error": 2.0095036745715333e-14,
+      "min_eigenvalue": 0.003855025303676958,
+      "eigen_rel_error": 1.0176756325830532e-15,
+      "terminal_energy": 1.0000000000000004
+    },
+    "decoder4.conv_block.conv2.conv": {
+      "symmetry": 0.0,
+      "trace": 57.73222074028624,
+      "trace_rel_error": 3.497202527569243e-14,
+      "min_eigenvalue": 0.0029977697266506606,
+      "eigen_rel_error": 7.406359538759942e-16,
+      "terminal_energy": 0.9999999999999998
+    }
+  }
+}

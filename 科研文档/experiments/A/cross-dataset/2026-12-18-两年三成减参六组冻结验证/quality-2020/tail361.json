@@ -1,0 +1,99 @@
+{
+  "case": "BraTS20_Training_361",
+  "analysis": "post hoc",
+  "methods": {
+    "O": {
+      "HD95": 4.123105625617661,
+      "n_surface_distances": 21301,
+      "pred_to_gt_gt20": 236,
+      "gt_to_pred_gt20": 0,
+      "pct_gt20": 1.1079292052016336,
+      "remote_wt_voxels": 293,
+      "remote_surface_points": 236,
+      "pct_remote_surface": 1.1079292052016336,
+      "largest_remote_voxels": 269,
+      "wt_dice": 95.32448879313603,
+      "macro_dice": 32.89598150284851
+    },
+    "E": {
+      "HD95": 3.605551275463989,
+      "n_surface_distances": 21121,
+      "pred_to_gt_gt20": 69,
+      "gt_to_pred_gt20": 0,
+      "pct_gt20": 0.3266890772217224,
+      "remote_wt_voxels": 79,
+      "remote_surface_points": 69,
+      "pct_remote_surface": 0.32668907722172247,
+      "largest_remote_voxels": 59,
+      "wt_dice": 95.27221538812728,
+      "macro_dice": 32.79246309957146
+    },
+    "W": {
+      "HD95": 4.123105625617661,
+      "n_surface_distances": 21361,
+      "pred_to_gt_gt20": 287,
+      "gt_to_pred_gt20": 0,
+      "pct_gt20": 1.3435700575815739,
+      "remote_wt_voxels": 366,
+      "remote_surface_points": 287,
+      "pct_remote_surface": 1.3435700575815739,
+      "largest_remote_voxels": 334,
+      "wt_dice": 95.30310274541382,
+      "macro_dice": 32.846681462934676
+    },
+    "P-L1": {
+      "HD95": 62.39390995922599,
+      "n_surface_distances": 22248,
+      "pred_to_gt_gt20": 1184,
+      "gt_to_pred_gt20": 0,
+      "pct_gt20": 5.321826681049982,
+      "remote_wt_voxels": 1856,
+      "remote_surface_points": 1184,
+      "pct_remote_surface": 5.321826681049982,
+      "largest_remote_voxels": 1706,
+      "wt_dice": 94.75122779209595,
+      "macro_dice": 32.81137089102821
+    },
+    "V-Fixed": {
+      "HD95": 4.123105625617661,
+      "n_surface_distances": 21306,
+      "pred_to_gt_gt20": 241,
+      "gt_to_pred_gt20": 0,
+      "pct_gt20": 1.1311367689852625,
+      "remote_wt_voxels": 297,
+      "remote_surface_points": 241,
+      "pct_remote_surface": 1.1311367689852623,
+      "largest_remote_voxels": 271,
+      "wt_dice": 95.32202791916545,
+      "macro_dice": 32.89105023526754
+    },
+    "V-Auto": {
+      "HD95": 4.123105625617661,
+      "n_surface_distances": 21314,
+      "pred_to_gt_gt20": 248,
+      "gt_to_pred_gt20": 0,
+      "pct_gt20": 1.163554471239561,
+      "remote_wt_voxels": 309,
+      "remote_surface_points": 248,
+      "pct_remote_surface": 1.163554471239561,
+      "largest_remote_voxels": 281,
+      "wt_dice": 95.32135748658386,
+      "macro_dice": 32.88810840148739
+    }
+  },
+  "pruning_vs_O": {
+    "WT_hd95_mm": {
+      "delta_361": 58.270804333608325,
+      "contribution": 1.0594691697019696,
+      "full": 1.2963330541818119,
+      "without_361": 0.2412502527109505
+    },
+    "macro_hd95_mm": {
+      "delta_361": 19.41131886819945,
+      "contribution": 0.3529330703308991,
+      "full": 0.47860456198097756,
+      "without_361": 0.1279987414954503
+    }
+  },
+  "source": "72cd6738c11afb0e608aa67e20cddc1f64f52174df18044c73e033579e5b24f2"
+}

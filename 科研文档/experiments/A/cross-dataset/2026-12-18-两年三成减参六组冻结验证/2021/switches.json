@@ -1,0 +1,44 @@
+{
+  "count": 3,
+  "events": [
+    {
+      "case": "BraTS2021_01551",
+      "candidate": "E",
+      "reference": "O",
+      "region": "TC",
+      "target": "0",
+      "candidate_voxels": 1,
+      "reference_voxels": 0,
+      "delta_dice": -100.0,
+      "delta_hd95_mm": 373.1286641361127,
+      "contribution_macro_dice": -0.17825311942959002,
+      "contribution_macro_hd95_mm": 0.6651134833085789
+    },
+    {
+      "case": "BraTS2021_01435",
+      "candidate": "E",
+      "reference": "O",
+      "region": "ET",
+      "target": "0",
+      "candidate_voxels": 2,
+      "reference_voxels": 0,
+      "delta_dice": -100.0,
+      "delta_hd95_mm": 373.1286641361127,
+      "contribution_macro_dice": -0.17825311942959002,
+      "contribution_macro_hd95_mm": 0.6651134833085789
+    },
+    {
+      "case": "BraTS2021_01551",
+      "candidate": "E",
+      "reference": "O",
+      "region": "ET",
+      "target": "0",
+      "candidate_voxels": 1,
+      "reference_voxels": 0,
+      "delta_dice": -100.0,
+      "delta_hd95_mm": 373.1286641361127,
+      "contribution_macro_dice": -0.17825311942959002,
+      "contribution_macro_hd95_mm": 0.6651134833085789
+    }
+  ]
+}

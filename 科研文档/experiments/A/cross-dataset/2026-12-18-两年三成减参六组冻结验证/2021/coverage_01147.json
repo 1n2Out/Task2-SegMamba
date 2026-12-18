@@ -1,0 +1,96 @@
+{
+  "case": "BraTS2021_01147",
+  "region": "WT",
+  "targets": [
+    10749,
+    3,
+    1137,
+    1
+  ],
+  "methods": {
+    "O": {
+      "predicted_hits": [
+        9767,
+        0,
+        0,
+        0
+      ],
+      "hits_1137": 0,
+      "wt_hd95_mm": 82.438158629683,
+      "total": 5380,
+      "pred_to_gt_over20": 0,
+      "gt_to_pred_over20": 574,
+      "pct_over20": 10.66914498141264
+    },
+    "E": {
+      "predicted_hits": [
+        9807,
+        0,
+        13,
+        0
+      ],
+      "hits_1137": 13,
+      "wt_hd95_mm": 7.874007874011811,
+      "total": 5434,
+      "pred_to_gt_over20": 0,
+      "gt_to_pred_over20": 4,
+      "pct_over20": 0.0736105999263894
+    },
+    "W": {
+      "predicted_hits": [
+        9764,
+        0,
+        0,
+        0
+      ],
+      "hits_1137": 0,
+      "wt_hd95_mm": 82.43664230252074,
+      "total": 5385,
+      "pred_to_gt_over20": 0,
+      "gt_to_pred_over20": 574,
+      "pct_over20": 10.659238625812442
+    },
+    "P-L1": {
+      "predicted_hits": [
+        9938,
+        0,
+        0,
+        0
+      ],
+      "hits_1137": 0,
+      "wt_hd95_mm": 67.80855403265875,
+      "total": 5442,
+      "pred_to_gt_over20": 1,
+      "gt_to_pred_over20": 574,
+      "pct_over20": 10.565968393972804
+    },
+    "V-Fixed": {
+      "predicted_hits": [
+        9770,
+        0,
+        1,
+        0
+      ],
+      "hits_1137": 1,
+      "wt_hd95_mm": 9.273618495495704,
+      "total": 5383,
+      "pred_to_gt_over20": 0,
+      "gt_to_pred_over20": 4,
+      "pct_over20": 0.0743080066877206
+    },
+    "V-Auto": {
+      "predicted_hits": [
+        9765,
+        0,
+        0,
+        0
+      ],
+      "hits_1137": 0,
+      "wt_hd95_mm": 82.438158629683,
+      "total": 5380,
+      "pred_to_gt_over20": 0,
+      "gt_to_pred_over20": 574,
+      "pct_over20": 10.66914498141264
+    }
+  }
+}

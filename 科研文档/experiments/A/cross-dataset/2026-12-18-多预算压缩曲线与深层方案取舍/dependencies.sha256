@@ -1,0 +1,11 @@
+4af420e96231c12118672b22cc7a26a2827681bf077b1fd2c547ff5907d23a9b  科研文档/experiments/A/cross-dataset/2026-12-18-高参数卷积响应谱与压缩上限审计/review.sha256
+da61017098649a296f644f3300a4df5a6538c2a2b9f147e232472c7f485f4006  科研文档/experiments/A/cross-dataset/2026-12-18-跨层预算分配与同预算压缩对照构建/review.sha256
+01de9df03374d4695471e8852bec6f498c11c9b8f58ff7ddd2c81f82039de18e  科研文档/experiments/A/cross-dataset/2026-12-18-两年三成减参六组冻结验证/review.sha256
+61dcefebc6ea693d4063f3a78d65cd2e99101a7a4b2f96299a7dcd54b96a5503  科研文档/experiments/A/cross-dataset/2026-12-18-多预算压缩曲线与深层方案取舍/review.sha256
+29c4579d1f8c88bbc2ff51a873cec38b41c2694ab0313c7585f3d9c891bcfb76  科研文档/experiments/B/cross-dataset/2026-12-17-深层特征分解与首级选择两年验证/review.sha256
+697ea431e36ca819d959b1e7d765ab85e08364f3f109265a4f0729517d9365f5  科研文档/experiments/A/cross-dataset/2026-12-18-两年三成减参六组冻结验证/registration.txt
+faeae86102e151a1c11eff644555592ee0c43b26e78f54fd2b2be62240fb91a5  科研文档/experiments/A/cross-dataset/2026-12-18-多预算压缩曲线与深层方案取舍/registration.txt
+c7cbdd2155280132b04af939a2021764a05ab87163915ea7a4f6e8d6db446e3d  科研文档/导师建议/2026-12-17-第四章创新点评审与后续实验指导.md
+c169a9a70ec315ef1ad2528b53e9da6422b0e46f4409f9d44766c61ec83d047d  results/brats2020/segmamba-baseline/best.pth
+56c3866c00d97f768d815fabbb9c87e82c5ab6088545dde0790ee865910a3882  results/brats2021/segmamba-baseline/best.pth
+82cb4fa5fb101e20cde13fc61661dfd7b4ab8613fa90bcb524c29502e990ebea  科研文档/experiments/A/cross-dataset/2026-12-18-两年三成减参六组冻结验证/formal.sha256

@@ -1,0 +1,23 @@
+{
+  "current": "2026-12-18-p01d-frontier-b50",
+  "reference": "2026-12-18-p01c-budget30",
+  "gpu": [
+    "NVIDIA A100 80GB PCIe",
+    "NVIDIA A100 80GB PCIe"
+  ],
+  "measured": "within-subject differences of current versus reference for the same tensors",
+  "code": "39a03ce093ef6ffecd2cd24b1bec89cb95459c68e731c50367602a45558bb7fe",
+  "reference_files": {
+    "summary.json": "244de85051105da40256caee403fbce401bca6520aee3dc3cc55de0beb7e623a",
+    "protocol.json": "de4e5d9e20dd2926f2572c0e4cf79b13834c9dbaef323e4e623946a906cd94b9",
+    "paired.csv": "ea186cc5a0d44128f68d6a0391ffc89f6fea3bd935d6be5136281b1b843d2287"
+  },
+  "current_files": {
+    "summary.json": "cc3054b3de5dcb64316a24c3a5f5d0976ca112d090e5d627bc5db176dd4e59c6",
+    "protocol.json": "aa176e3337b306d25a6d009beb8ff46f253633716495ea4806361f478cb9c89f",
+    "paired.csv": "a11741f0fd598f514513771d4050ab0256fcc570763ec40b68235547c336f787",
+    "replay.csv": "b58c74b0faee00b18e6d6641cb3ae93344110829daa66b3f2ed1329826885448",
+    "same_model_differences.csv": "0b165339d5b5af883cce02ef2af2c241832f59bf0d111c65fafd2073a08c22bd",
+    "same_model_summary.csv": "fde7d7ee524645ef9b2225b46d13b3cd1770bb2bb93872e7f6d6f0a737ce0dd9"
+  }
+}

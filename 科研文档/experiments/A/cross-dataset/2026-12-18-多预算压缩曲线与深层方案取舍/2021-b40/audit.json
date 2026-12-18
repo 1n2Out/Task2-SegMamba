@@ -1,0 +1,32 @@
+{
+  "year": 2021,
+  "run": "2026-12-18-p01d-frontier-b40",
+  "monitor": {
+    "device": "1",
+    "samples": 2196,
+    "own_samples": 2147,
+    "others": 0,
+    "max_interval_s": 1.17999999999995,
+    "duration_s": 2315.99,
+    "monitor_sha256": "10c883f863e48099e29cd0b284032b603d677f512c079d8865af84618d264c79"
+  },
+  "records": 816,
+  "timings": 816,
+  "repeat_different_masks": 0,
+  "intervals": 270,
+  "raw_labels": 187,
+  "masks": 748,
+  "regions": 2244,
+  "components": 11324,
+  "max_hd95_error": 0.0,
+  "prior_masks": 187,
+  "prior_differences": 0,
+  "prior_voxel_differences": 0,
+  "decisions": {
+    "V-Auto": true,
+    "W": true,
+    "P-L1": false
+  },
+  "verifier": "5cd8589e0a1b7e25290c063430e8c0fe98374b897dc6083a976ad3d475dbabe0",
+  "summary": "8d65f1fa3514f1de1289691a0341a598b2f24b4f7885e37343fbefb07369b71e"
+}

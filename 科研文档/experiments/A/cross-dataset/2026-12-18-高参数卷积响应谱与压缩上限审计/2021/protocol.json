@@ -1,0 +1,148 @@
+{
+  "year": 2021,
+  "registration": "73eeac091d0d648dfa2183ebd8cbf3397a04990a092fe5cfe9a398f416868a49",
+  "initial": {
+    "uuid": "GPU-0cdbc5b8-ee6a-856d-278b-83f4e8da875b",
+    "name": "NVIDIA RTX 6000 Ada Generation",
+    "free_mib": 35382,
+    "load": 90,
+    "driver": "595.71.05"
+  },
+  "delay_s": 0.45,
+  "split": "train",
+  "ids": [
+    "BraTS2021_00000",
+    "BraTS2021_00230",
+    "BraTS2021_00440",
+    "BraTS2021_00657",
+    "BraTS2021_01036",
+    "BraTS2021_01191",
+    "BraTS2021_01359",
+    "BraTS2021_01518"
+  ],
+  "files": {
+    "/home/hzh/hwh/datasets/cache/BraTS2021/BraTS2021_00000/image.npy": "56af7d58dba1140b71f34a7802b3ab2e772f40a02a51311ff70db6ccdfd58236",
+    "/home/hzh/hwh/datasets/cache/BraTS2021/BraTS2021_00230/image.npy": "5fe7ea625e259b90b8b1877e287ccd690a0a056cbe3f50a68ce00df53512ce58",
+    "/home/hzh/hwh/datasets/cache/BraTS2021/BraTS2021_00440/image.npy": "fcf5fa7bfdb8a3a37b4a0e720d88a9cba13bd591071c0ac27fc004ac1a669233",
+    "/home/hzh/hwh/datasets/cache/BraTS2021/BraTS2021_00657/image.npy": "c498c8182057b9267f2ef43492785a3ae11b100b8f837d3de24c0c0b3e1d78b9",
+    "/home/hzh/hwh/datasets/cache/BraTS2021/BraTS2021_01036/image.npy": "ec137d9edae8b72514191a98e5b5c59dc026842a8ecc369bee7599b74a666504",
+    "/home/hzh/hwh/datasets/cache/BraTS2021/BraTS2021_01191/image.npy": "752a22a52868a820c6268921117e48c8b9b2b4b29cfaf999b0a70ffd2056ec73",
+    "/home/hzh/hwh/datasets/cache/BraTS2021/BraTS2021_01359/image.npy": "4b2642798f52aba9087e3c6cf3cb7be72d9e1fa820510891eb58eae970350025",
+    "/home/hzh/hwh/datasets/cache/BraTS2021/BraTS2021_01518/image.npy": "785095078f1b9881ed29b684fae6b28b1d6f1284935bfa978ead7ec3a31da983"
+  },
+  "sources": {
+    "科研文档/experiments/A/cross-dataset/2026-12-18-高参数卷积响应谱与压缩上限审计/collect.py": "8372ec548b62c12efee3fb8d997cd334d2ef5e4102b03d92b3acd2a9595cffda",
+    "科研文档/experiments/A/cross-dataset/2026-12-18-高参数卷积响应谱与压缩上限审计/registration.txt": "73eeac091d0d648dfa2183ebd8cbf3397a04990a092fe5cfe9a398f416868a49",
+    "model_segmamba/segmamba.py": "30bcbf03df1b44c630a0834715ee1b93011a075a5f1df81211f63eae1a2bbce7",
+    "model_segmamba/experiment.py": "310bb20e65751c5170c1f671ad5a24f3199368b7639a8ee8e704acffec95dc19",
+    "monai/networks/blocks/dynunet_block.py": "920f0d3532f89c1aaccba801731992e5908fc6585633f881d01cb24d0e007cfb",
+    "monai/networks/blocks/unetr_block.py": "77faea13be8e15f777411707ba8af965e8b6a4eaeea6895e056bb779852ea747",
+    "科研文档/experiments/B/cross-dataset/2026-12-17-深层特征分解与首级选择两年验证/2021/protocol.json": "6694327e07ad0eabf387b49e0fe97c3e73afa80bd2c7d2e8d8f932c9cd75b1c6"
+  },
+  "grid": [
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      64
+    ],
+    [
+      0,
+      0,
+      112
+    ],
+    [
+      0,
+      64,
+      0
+    ],
+    [
+      0,
+      64,
+      64
+    ],
+    [
+      0,
+      64,
+      112
+    ],
+    [
+      0,
+      112,
+      0
+    ],
+    [
+      0,
+      112,
+      64
+    ],
+    [
+      0,
+      112,
+      112
+    ],
+    [
+      27,
+      0,
+      0
+    ],
+    [
+      27,
+      0,
+      64
+    ],
+    [
+      27,
+      0,
+      112
+    ],
+    [
+      27,
+      64,
+      0
+    ],
+    [
+      27,
+      64,
+      64
+    ],
+    [
+      27,
+      64,
+      112
+    ],
+    [
+      27,
+      112,
+      0
+    ],
+    [
+      27,
+      112,
+      64
+    ],
+    [
+      27,
+      112,
+      112
+    ]
+  ],
+  "parent": "56c3866c00d97f768d815fabbb9c87e82c5ab6088545dde0790ee865910a3882",
+  "manifest": "a27e07f4fb5a1290ee0c4542c21993249afc73d399cb43d67e83fdb648ac1def",
+  "epoch": 100,
+  "optimizer_updates": 0,
+  "pid": 1996393,
+  "head": "667e654900391d0601041c947c1e07301630d6c0",
+  "start": "2026-12-18T02:37:52.492847+00:00",
+  "torch": "2.0.1+cu118",
+  "numpy": "1.24.3",
+  "cuda": "11.8",
+  "cudnn": 8907,
+  "threads": 4,
+  "python": "3.8.20 (default, Oct  3 2024, 15:24:27) \n[GCC 11.2.0]",
+  "precision": "cuda autocast float16; CPU float64 covariance"
+}

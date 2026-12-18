@@ -1,0 +1,30 @@
+{
+  "year": 2020,
+  "run": "2026-12-18-p01b-allocation",
+  "registration": "2d41fee1e7f9608dedb02ec90139539e27287f09b14cb3d3235a54059b0920aa",
+  "head": "667e654900391d0601041c947c1e07301630d6c0",
+  "parent": "c169a9a70ec315ef1ad2528b53e9da6422b0e46f4409f9d44766c61ec83d047d",
+  "manifest": "947f8678605903ce2abf686cf93eddfb4a4357d9c6539ddd67f983fddd5d8ca7",
+  "moments": "75e3c0c86cba3ae06fb8cfc8c818f2862d534eb00870a8fbe2c8d07b3338d5f5",
+  "sources": {
+    "科研文档/experiments/A/cross-dataset/2026-12-18-跨层预算分配与同预算压缩对照构建/registration.txt": "2d41fee1e7f9608dedb02ec90139539e27287f09b14cb3d3235a54059b0920aa",
+    "科研文档/experiments/A/cross-dataset/2026-12-18-跨层预算分配与同预算压缩对照构建/budget.py": "7a49579c5def9e70f5c9558484a851800fff89b4058e21dbd0d4275fddd1d9e7",
+    "科研文档/experiments/A/cross-dataset/2026-12-18-跨层预算分配与同预算压缩对照构建/compression.py": "8d70e2ea081c9b9bcea5fce06d59475ddbbad1ed4dcfcd386ab0935827904649",
+    "科研文档/experiments/A/cross-dataset/2026-12-18-跨层预算分配与同预算压缩对照构建/build_plans.py": "8e90a5a6b289088dc7f7f82a4c7a52148a0bb004a7bc1a4a77dddcd727e6e122",
+    "科研文档/experiments/A/cross-dataset/2026-12-18-跨层预算分配与同预算压缩对照构建/test_budget.py": "085b02121560a3cb005bab5bf77e731785fb13dd26dedec074b6e34d1f3f60c1",
+    "科研文档/experiments/A/brats2021/2026-12-17-BraTS2021深层残差子空间压缩先导/subspace.py": "9e702203b5fc1c1236f40bb65d37a33ac76b2da525f57ea0b0db1b66544cb389",
+    "科研文档/experiments/A/cross-dataset/2026-12-18-高参数卷积响应谱与压缩上限审计/review.sha256": "4af420e96231c12118672b22cc7a26a2827681bf077b1fd2c547ff5907d23a9b",
+    "科研文档/experiments/A/cross-dataset/2026-12-18-高参数卷积响应谱与压缩上限审计/2020/outputs.sha256": "0e555d89fc1866ad5f99d8f6098bfb248eaaaca3f809a2672eb017387ab661be"
+  },
+  "python": "3.8.20 (default, Oct  3 2024, 15:24:27) \n[GCC 11.2.0]",
+  "torch": "2.0.1+cu118",
+  "numpy": "1.24.3",
+  "host": "ps",
+  "start": "2026-12-18T02:50:32.526688+00:00",
+  "seconds": 6.582476234994829,
+  "threads": 4,
+  "seed": 42,
+  "device": "cpu",
+  "optimizer_updates": 0,
+  "repeated_equal": true
+}

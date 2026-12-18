@@ -1,0 +1,24 @@
+{
+  "2020": {
+    "fixed": 47005828,
+    "rank1": 22723204,
+    "spectrum_rows": 3456,
+    "retained_parameters": {
+      "90": 23872708,
+      "95": 27246148,
+      "99": 46018180
+    },
+    "svd_verified": true
+  },
+  "2021": {
+    "fixed": 47005828,
+    "rank1": 22723204,
+    "spectrum_rows": 3456,
+    "retained_parameters": {
+      "90": 23554756,
+      "95": 25228036,
+      "99": 40857604
+    },
+    "svd_verified": true
+  }
+}

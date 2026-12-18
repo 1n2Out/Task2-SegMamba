@@ -1,0 +1,34 @@
+{
+  "formal": true,
+  "first_verified": {
+    "2020": {
+      "V-Auto": null,
+      "W": null,
+      "P-L1": 30
+    },
+    "2021": {
+      "V-Auto": null,
+      "W": null,
+      "P-L1": 40
+    }
+  },
+  "confirmed_family_comparisons": 12,
+  "totals": {
+    "masks": 3388,
+    "regions": 10164,
+    "components": 54007,
+    "times": 3738,
+    "duration_s": 10774.718,
+    "retested_changed": 0
+  },
+  "inputs": {
+    "frontier.csv": "5d4d2443b3e2ce9b01022b2eb69ddfae264cb4850bc6cb2587bd5ee1db03b55c",
+    "reference.csv": "432b77ea5c98dfdc3d7437102b2f217df8fc59433d110199c45df2a7940e782f",
+    "auto_comparisons.csv": "64357968747af8c6ed77a5571079ba7d47add77a90528215601bc945c2453964",
+    "ranks.csv": "86c26838d5a7b961b0c9c34bb41c0753ebcc74584526adfefd3c4884caf3ea77",
+    "first_failures.csv": "48302e63348015ab062bccff500d2a5b60e53a14d78db70450ae6b55694af316",
+    "observations.json": "33514505c3e24bcad4424430f2c64644ad99ff9ad6e104e53aae7263517d2cb8",
+    "scenes.csv": "ebc8c798d24b46b5d35848555f44fb472ca0fa4fbfb6f109ef25dbd0b892fcd3"
+  },
+  "code": "e811b223f817cfce45b504597e302c0b53947ffad214b2fb8c5bc8f103a4a130"
+}

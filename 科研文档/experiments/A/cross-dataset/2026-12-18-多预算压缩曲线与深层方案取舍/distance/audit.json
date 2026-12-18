@@ -1,0 +1,39 @@
+{
+  "post_hoc": true,
+  "only_et_positive": true,
+  "year": 2020,
+  "case": "BraTS20_Training_148",
+  "rows": 600,
+  "threshold_mm": 20,
+  "connectivity": 26,
+  "code": "afbbd8fa306cd22688b2014809239ab5b4fc876cd89287642f186ced176ee1de",
+  "inputs": {
+    "30": {
+      "outputs.sha256": "2f333fa317d205ea57494680d8d703fbce825e495f5266ddc6d5b86d31bcf9a8",
+      "groups.json": "bcd056fc811b139e8c4456cf8c9e99fb467390a01ebd9f9d72cc0b4e1fdeae4a",
+      "regions.csv": "9482a8b5a1325522217100553b6a22c296c10b60bf981e4b2fca113b5057e147",
+      "components.csv": "266fb9dd0d688aed9555b94918cc2896c18c6f1554cbe5543acfed6688571a83",
+      "risks.csv": "a52eaa8b55ee5c7995de09d7722fd238125405dca9bf463ba7ba789dfdf1eb3f"
+    },
+    "40": {
+      "outputs.sha256": "fb21283ffa66eddf53ec6ec31a5a29dc1d952828b7a5fe81e0f1d3f8bf8b144f",
+      "groups.json": "bcd056fc811b139e8c4456cf8c9e99fb467390a01ebd9f9d72cc0b4e1fdeae4a",
+      "regions.csv": "e437defc4600e4954255a70ba3915fa8945dc2a93a1f123c0f5f6844b5f1b81b",
+      "components.csv": "3ecc6d062faf2cf35be7b5e78ac7536a173ff48247c200e1edcdb8e764db445a",
+      "risks.csv": "ec63a482f90db0d2abe0008bfe7c589967c387d54fd2634779d61b3ebb8a36cf"
+    },
+    "50": {
+      "outputs.sha256": "0c760bba336f6c7ba0def2fe881288070a687581efffbb2d4631ab5d4472f69a",
+      "groups.json": "bcd056fc811b139e8c4456cf8c9e99fb467390a01ebd9f9d72cc0b4e1fdeae4a",
+      "regions.csv": "1c191435709cca558e84f89e7a31e1b11b29c2b6892bad7c76922ebf6d4f4db8",
+      "components.csv": "516189d930ee350e4bffc902eb7a4a7ae80b629296f885af8c00d73840d6e128",
+      "risks.csv": "7bd21aab6b19e291bb76ab06a48e9781437fa4842a22f68460c9221ca85f0a10"
+    }
+  },
+  "outputs": {
+    "summary.csv": "f3291854818e24812b02b00db6e628b5f9113574ef0d6f1696336ca97742be1f",
+    "positive.csv": "c81d541adcea525581f725263505a4633bc5fef57c4f7e3cedd8e10a2c56827f",
+    "overlap_148.csv": "152723d3c88a2f9d20ba8636e039a30d0e927869742c0357cf15f1829849c1ae",
+    "components_148.csv": "3f41977e7dc055e050d04ed9039fab9b8d9b0be9d772255f13778e5164777436"
+  }
+}

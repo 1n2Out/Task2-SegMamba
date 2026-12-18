@@ -1,0 +1,7 @@
+year,budget,mode,run,gpu,n,masks,regions,components,peak_hd95_error,times,duration_s,retested_changed,o_replay_source,o_differing_masks,o_differing_voxels
+2020,30,formal,2026-12-18-p01c-budget30,NVIDIA A100 80GB PCIe,55,330,990,5931,0.0,378,1119.536,0,historical,55,427
+2020,40,formal,2026-12-18-p01d-frontier-b40,NVIDIA A100 80GB PCIe,55,220,660,4136,0.0,252,749.458,0,within_year_b30,0,0
+2020,50,formal,2026-12-18-p01d-frontier-b50,NVIDIA A100 80GB PCIe,55,220,660,4137,0.0,252,749.975,0,within_year_b30,0,0
+2021,30,formal,2026-12-18-p01c-budget30,NVIDIA A100 80GB PCIe,187,1122,3366,17029,0.0,1224,3508.51,0,historical,0,0
+2021,40,formal,2026-12-18-p01d-frontier-b40,NVIDIA A100 80GB PCIe,187,748,2244,11324,0.0,816,2315.99,0,within_year_b30,0,0
+2021,50,formal,2026-12-18-p01d-frontier-b50,NVIDIA A100 80GB PCIe,187,748,2244,11450,0.0,816,2331.249,0,within_year_b30,0,0

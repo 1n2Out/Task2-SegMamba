@@ -1,0 +1,79 @@
+{
+  "seconds": 118.03107550204732,
+  "peak_bytes": 1892150272,
+  "windows": 144,
+  "counts": {
+    "encoder4.layer.conv1.conv": 589824,
+    "encoder4.layer.conv2.conv": 589824,
+    "encoder5.layer.conv1.conv": 73728,
+    "encoder5.layer.conv2.conv": 73728,
+    "decoder5.conv_block.conv1.conv": 589824,
+    "decoder5.conv_block.conv2.conv": 589824,
+    "decoder4.conv_block.conv1.conv": 4718592,
+    "decoder4.conv_block.conv2.conv": 4718592
+  },
+  "monitor": [
+    {
+      "uuid": "GPU-0cdbc5b8-ee6a-856d-278b-83f4e8da875b",
+      "name": "NVIDIA RTX 6000 Ada Generation",
+      "free_mib": 34456,
+      "load": 40,
+      "driver": "595.71.05"
+    },
+    {
+      "uuid": "GPU-0cdbc5b8-ee6a-856d-278b-83f4e8da875b",
+      "name": "NVIDIA RTX 6000 Ada Generation",
+      "free_mib": 31348,
+      "load": 96,
+      "driver": "595.71.05"
+    },
+    {
+      "uuid": "GPU-0cdbc5b8-ee6a-856d-278b-83f4e8da875b",
+      "name": "NVIDIA RTX 6000 Ada Generation",
+      "free_mib": 35422,
+      "load": 77,
+      "driver": "595.71.05"
+    },
+    {
+      "uuid": "GPU-0cdbc5b8-ee6a-856d-278b-83f4e8da875b",
+      "name": "NVIDIA RTX 6000 Ada Generation",
+      "free_mib": 31838,
+      "load": 77,
+      "driver": "595.71.05"
+    },
+    {
+      "uuid": "GPU-0cdbc5b8-ee6a-856d-278b-83f4e8da875b",
+      "name": "NVIDIA RTX 6000 Ada Generation",
+      "free_mib": 35402,
+      "load": 88,
+      "driver": "595.71.05"
+    },
+    {
+      "uuid": "GPU-0cdbc5b8-ee6a-856d-278b-83f4e8da875b",
+      "name": "NVIDIA RTX 6000 Ada Generation",
+      "free_mib": 35350,
+      "load": 85,
+      "driver": "595.71.05"
+    },
+    {
+      "uuid": "GPU-0cdbc5b8-ee6a-856d-278b-83f4e8da875b",
+      "name": "NVIDIA RTX 6000 Ada Generation",
+      "free_mib": 35402,
+      "load": 98,
+      "driver": "595.71.05"
+    },
+    {
+      "uuid": "GPU-0cdbc5b8-ee6a-856d-278b-83f4e8da875b",
+      "name": "NVIDIA RTX 6000 Ada Generation",
+      "free_mib": 35402,
+      "load": 99,
+      "driver": "595.71.05"
+    }
+  ],
+  "hashes": {
+    "moments.npz": "75e3c0c86cba3ae06fb8cfc8c818f2862d534eb00870a8fbe2c8d07b3338d5f5",
+    "windows.csv": "3b03ae206f5a84db203d113f1d3d69c52cb66c56c5f2ec72f0e49eea50a21ca8",
+    "protocol.json": "be4b59cbbd4a930c4b1e61a0cfe178f0f66a6b56b19aea74a634dbea6231beb3",
+    "layers.csv": "09eb889b4fc9b498c16cb188e3e62ddc7322552517f21bff66fd3ddd2ace1c7d"
+  }
+}

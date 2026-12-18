@@ -1,0 +1,185 @@
+{
+  "code": "ed64dad32b9e0220eb4b46d3d986098fb01481c3b65ecee843dc16e9cac3bac4",
+  "inputs": [
+    {
+      "year": 2020,
+      "budget": 30,
+      "primary": 330,
+      "reverse": 48,
+      "gpu_uuid": "GPU-963bae64-ec19-6586-204e-6b7574eb51fc",
+      "monitor": {
+        "device": "1",
+        "samples": 1062,
+        "own_samples": 1025,
+        "others": 0,
+        "max_interval_s": 1.1799999999998363,
+        "duration_s": 1119.536,
+        "monitor_sha256": "c4c1fe0d46f351c4768f517a3d96e5426dab9c537bae8ab1ecbe3faf80b65f18"
+      },
+      "elapsed_s": 1096.79874036205,
+      "files": {
+        "timing.csv": "91631d05ec85eac0eba2eab09ec8c752ceec56b6c23eba518d70ce201ec73b31",
+        "levels.csv": "d4c21b3b3129dbafdccfa945b223432e5608ffe2b376fa7002a084818ddf80a9",
+        "summary.json": "9e95458c2b53165fc8443d90095207c05e1e9ba49c5ef94701d0ba4c9674fc0c",
+        "audit.json": "d8f8652ecc9d3334d8f86d06caddc5646f015e4bc1ef60c5063216c62be1eb7e",
+        "protocol.json": "0c7618555118e3ac6118f6ce59277fc54aec31bb7f1d91f1b120df1bb94b074a",
+        "complete.json": "3837e9801f86605ad95c6b90b03b4009d74e15adf2cdf4a868db001470a17231",
+        "outputs.sha256": "2f333fa317d205ea57494680d8d703fbce825e495f5266ddc6d5b86d31bcf9a8",
+        "2026-12-18-p01c-budget30.pmon.log.gz": "d2701836527dba9b6e8705a6404fa9cf262861a6917cb5a7499c5ab524432963",
+        "2026-12-18-p01c-budget30.infer.txt": "36a7012fbd4960ab49c185c5ac5943d9ee65c2baa4b73cb14ba4d71492d64609",
+        "2026-12-18-p01c-budget30.score.txt": "5c4b5af455644bc18fee13b6d82f067553868d6039c6b2f8154ef524002243df"
+      }
+    },
+    {
+      "year": 2020,
+      "budget": 40,
+      "primary": 220,
+      "reverse": 32,
+      "gpu_uuid": "GPU-963bae64-ec19-6586-204e-6b7574eb51fc",
+      "monitor": {
+        "device": "1",
+        "samples": 716,
+        "own_samples": 680,
+        "others": 0,
+        "max_interval_s": 1.1599999999999682,
+        "duration_s": 749.458,
+        "monitor_sha256": "ffca0e256d41b62679ffd1ee01381a45b28ef592acd172a9a587fe5cea4e1a19"
+      },
+      "elapsed_s": 726.9702029291075,
+      "files": {
+        "timing.csv": "79ccfa08c96028526a5394854b31da941ad82fce9e6b4d55fa0d43b0636cb318",
+        "levels.csv": "e98b885864ceba0f22ba1e239ee32396212818152bfe1b9e4f20e5c49a6dc40b",
+        "summary.json": "434a9b073e11cefc0f7491d234e20fbf14ef6681b7baadcb688d061e9d23430d",
+        "audit.json": "879e9be8f0a2b974774854fc7c22da618b45855ce61c0a2d91ea50ffc9cf80a1",
+        "protocol.json": "6f0b635c49adf20a89be6d0379ae4243b213ccfe6bd91022730ffa1b998673cf",
+        "complete.json": "27bd94284d4384ac25d7b09a3933ca51c8d820e0fef2ce4e57066faabb2f117b",
+        "outputs.sha256": "fb21283ffa66eddf53ec6ec31a5a29dc1d952828b7a5fe81e0f1d3f8bf8b144f",
+        "2026-12-18-p01d-frontier-b40.pmon.log.gz": "860703da2d043da7104f6cac11d486d35bef0bbebe23dbe6ffa6a4bccdf2661d",
+        "2026-12-18-p01d-frontier-b40.infer.txt": "005c23998708bd4b14de942c5e8c12d2868a45ba385f09351433a1249bb52d51",
+        "2026-12-18-p01d-frontier-b40.score.txt": "5c4b5af455644bc18fee13b6d82f067553868d6039c6b2f8154ef524002243df"
+      }
+    },
+    {
+      "year": 2020,
+      "budget": 50,
+      "primary": 220,
+      "reverse": 32,
+      "gpu_uuid": "GPU-963bae64-ec19-6586-204e-6b7574eb51fc",
+      "monitor": {
+        "device": "1",
+        "samples": 711,
+        "own_samples": 679,
+        "others": 0,
+        "max_interval_s": 1.1500000000000057,
+        "duration_s": 749.975,
+        "monitor_sha256": "40081f75beaadac1c51f4685ac7fe453953544ae92afbf2edd428e98824e3985"
+      },
+      "elapsed_s": 725.8440399710089,
+      "files": {
+        "timing.csv": "dfd190d81c4fc1ea2da092f8f10a8b137f9099130bd89eadaf6097972ecefc38",
+        "levels.csv": "0686a24daf6f4952473b5b51736bdb4c216d5c985e55cd3333b51830d684566e",
+        "summary.json": "759215db19e6759e0b23589b36c16a4f01685e6efd6656a09af52b17e121c640",
+        "audit.json": "68da20effa5e1aff463f71830de161b6aed7d7fd4af6f2341648cf7f2fff69c5",
+        "protocol.json": "94c20a3139bb9ab4c10d76f2b3ed7cf80840c2a0b9bc55441a5c5a7305f64de0",
+        "complete.json": "ad07103d4ecaabdf1918a69cc0ecd0922b1ff6e7d387760a4a3b6c8bc630fb93",
+        "outputs.sha256": "0c760bba336f6c7ba0def2fe881288070a687581efffbb2d4631ab5d4472f69a",
+        "2026-12-18-p01d-frontier-b50.pmon.log.gz": "a9a92f1a09b1ea3f294967cb30b6d3dcf1803eea6edcf34ea0e2adc27a32938e",
+        "2026-12-18-p01d-frontier-b50.infer.txt": "c63137cdec752629c843d8b2ba53ab9b6d905438465aece75b65e7ac9e042fec",
+        "2026-12-18-p01d-frontier-b50.score.txt": "5c4b5af455644bc18fee13b6d82f067553868d6039c6b2f8154ef524002243df"
+      }
+    },
+    {
+      "year": 2021,
+      "budget": 30,
+      "primary": 1122,
+      "reverse": 102,
+      "gpu_uuid": "GPU-963bae64-ec19-6586-204e-6b7574eb51fc",
+      "monitor": {
+        "device": "1",
+        "samples": 3323,
+        "own_samples": 3262,
+        "others": 0,
+        "max_interval_s": 1.1900000000000546,
+        "duration_s": 3508.51,
+        "monitor_sha256": "cad2fb4a27bbe827f0a567970248a29cfad6706927e8fdd58b166900a46e8996"
+      },
+      "elapsed_s": 3485.041129971971,
+      "files": {
+        "timing.csv": "feb5716c3c994b2b83d47b01d48026f7faf51647ff76efe4da760c83e8dc2fae",
+        "levels.csv": "47f9647e916626458f49a09cf44817103b8a1f52ea28246c0d5aa976fcc5b53c",
+        "summary.json": "244de85051105da40256caee403fbce401bca6520aee3dc3cc55de0beb7e623a",
+        "audit.json": "27980f65e2d7c82cfea5821c1a9c5bc8891c3ebff56c69ef0c19418ae6d11204",
+        "protocol.json": "de4e5d9e20dd2926f2572c0e4cf79b13834c9dbaef323e4e623946a906cd94b9",
+        "complete.json": "6c3dfa8cc7da6c628f435d2a680f95bc2902e48f8913497b143e4c8bd3120ad3",
+        "outputs.sha256": "f50afcd442617b2e20bc3b2140c1fef436937fdf6f574431b93e77826b6689c5",
+        "2026-12-18-p01c-budget30.pmon.log.gz": "12b3822da16b05e19a168f948101d9434cf26b863651d0ecec9ad370f7aebbc5",
+        "2026-12-18-p01c-budget30.infer.txt": "648b32bbd2dec19eb099c966e20573bd8bcabcfcc927a5403d43367a800ddcf2",
+        "2026-12-18-p01c-budget30.score.txt": "06fbda61f3adbfebd7d9044adc8d3cab8b39c6ae5264530ca30899112bbd2150"
+      }
+    },
+    {
+      "year": 2021,
+      "budget": 40,
+      "primary": 748,
+      "reverse": 68,
+      "gpu_uuid": "GPU-963bae64-ec19-6586-204e-6b7574eb51fc",
+      "monitor": {
+        "device": "1",
+        "samples": 2196,
+        "own_samples": 2147,
+        "others": 0,
+        "max_interval_s": 1.17999999999995,
+        "duration_s": 2315.99,
+        "monitor_sha256": "10c883f863e48099e29cd0b284032b603d677f512c079d8865af84618d264c79"
+      },
+      "elapsed_s": 2293.5899452599697,
+      "files": {
+        "timing.csv": "5aed0e14061942e4d55bddc8a0d0a5628ff056eb97cfc658473f95bdfb2a2f95",
+        "levels.csv": "9da0e231e4744917de29cc93409d60bba1945c22ba1a44f1f3c664ffeb4b1801",
+        "summary.json": "8d65f1fa3514f1de1289691a0341a598b2f24b4f7885e37343fbefb07369b71e",
+        "audit.json": "111b534d0a34aae661fab30794b5eab3a92e5fedcbbe2bc5f2c7dd5f273089d4",
+        "protocol.json": "13f0e2b1bd7ee3b02005c76082260fc2e45ab9b754fc416b094e95d66c5ec2c6",
+        "complete.json": "b1c7de23a6752a4676e0bd40c183ea5c671c4557ea1252d91984f8d1b1e6605a",
+        "outputs.sha256": "2c71047d882b8e1f167ed1fbda3219124d0b8af4d65ce4dc72b106b6e915026e",
+        "2026-12-18-p01d-frontier-b40.pmon.log.gz": "692ed526900c9f79e65900f431a9686b1dba3ad071ea89aeb43b2f0b7967b34b",
+        "2026-12-18-p01d-frontier-b40.infer.txt": "81ddae0ce2ba58e61e09a4047b3db7bf256ced9ba6b3d31928a6cea478a29c45",
+        "2026-12-18-p01d-frontier-b40.score-r2.txt": "06fbda61f3adbfebd7d9044adc8d3cab8b39c6ae5264530ca30899112bbd2150",
+        "2026-12-18-p01d-frontier-b40.score.txt": "b636746ec3ccd302df5e946fe7ea222b1fa2efe23e3de442423078e7fd40b65c"
+      }
+    },
+    {
+      "year": 2021,
+      "budget": 50,
+      "primary": 748,
+      "reverse": 68,
+      "gpu_uuid": "GPU-963bae64-ec19-6586-204e-6b7574eb51fc",
+      "monitor": {
+        "device": "1",
+        "samples": 2200,
+        "own_samples": 2152,
+        "others": 0,
+        "max_interval_s": 1.1599999999998545,
+        "duration_s": 2331.249,
+        "monitor_sha256": "32708116a444918038b3cfb780f966a3d87f9933c6a40b814b5cc1928f21f7fe"
+      },
+      "elapsed_s": 2308.107883990044,
+      "files": {
+        "timing.csv": "9364f3a63b7d0447d8cdf72facf17f2a4dca4cc0c1c0ee7d711283c565af23f5",
+        "levels.csv": "74836548100668baa06599dae3a254993a335560b3b792c275019658e2f3adee",
+        "summary.json": "cc3054b3de5dcb64316a24c3a5f5d0976ca112d090e5d627bc5db176dd4e59c6",
+        "audit.json": "4e51bb272d615be580c1c6aa206e6346122a29851a7718a1179baa13a72a2572",
+        "protocol.json": "aa176e3337b306d25a6d009beb8ff46f253633716495ea4806361f478cb9c89f",
+        "complete.json": "30398319d0a2573845a5b24a27e09c8bc2883e65efe09bc2fd186765e2a5fed4",
+        "outputs.sha256": "94c5e5f5b16cd2b098c79f65959e59244b2530c53c5f52ac7b9b9fe4081f662a",
+        "2026-12-18-p01d-frontier-b50.pmon.log.gz": "3c5e0ebe5f0b496e7510c3ecda08746c150de6616836dd7eded48cb2e9799297",
+        "2026-12-18-p01d-frontier-b50.infer.txt": "fcd6638035c39f9c706194b8430e32b81ba528cdeb4a5cb92a0bf1d9d0130682",
+        "2026-12-18-p01d-frontier-b50.score.txt": "06fbda61f3adbfebd7d9044adc8d3cab8b39c6ae5264530ca30899112bbd2150"
+      }
+    }
+  ],
+  "monitor_s": {
+    "c": 4628.046,
+    "d": 6146.672
+  },
+  "output": "648baae6372e7ef428b83a9e78a714e37a7de6be995f1ddee3d6ca9265ed0022"
+}

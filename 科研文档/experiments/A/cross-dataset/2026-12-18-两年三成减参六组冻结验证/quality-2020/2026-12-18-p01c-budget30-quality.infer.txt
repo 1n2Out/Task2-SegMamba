@@ -1,0 +1,77 @@
+2026-12-18 11:18:13.167093: I tensorflow/core/platform/cpu_feature_guard.cc:182] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+2026-12-18 11:18:13.830688: W tensorflow/compiler/tf2tensorrt/utils/py_utils.cc:38] TF-TRT Warning: Could not find TensorRT
+/home/hzh/anaconda3/envs/hwh-segmanba/lib/python3.8/site-packages/torchvision/datapoints/__init__.py:12: UserWarning: The torchvision.datapoints and torchvision.transforms.v2 namespaces are still Beta. While we do not expect major breaking changes, some APIs may still change according to user feedback. Please submit any feedback you may have in this issue: https://github.com/pytorch/vision/issues/6753, and you can also check out https://github.com/pytorch/vision/issues/7319 to learn more about the APIs that we suspect might involve future changes. You can silence this warning by calling torchvision.disable_beta_transforms_warning().
+  warnings.warn(_BETA_TRANSFORMS_WARNING)
+/home/hzh/anaconda3/envs/hwh-segmanba/lib/python3.8/site-packages/torchvision/transforms/v2/__init__.py:54: UserWarning: The torchvision.datapoints and torchvision.transforms.v2 namespaces are still Beta. While we do not expect major breaking changes, some APIs may still change according to user feedback. Please submit any feedback you may have in this issue: https://github.com/pytorch/vision/issues/6753, and you can also check out https://github.com/pytorch/vision/issues/7319 to learn more about the APIs that we suspect might involve future changes. You can silence this warning by calling torchvision.disable_beta_transforms_warning().
+  warnings.warn(_BETA_TRANSFORMS_WARNING)
+/home/hzh/anaconda3/envs/hwh-segmanba/lib/python3.8/site-packages/torch/_utils.py:776: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.  To access UntypedStorage directly, use tensor.untyped_storage() instead of tensor.storage()
+  return self.fget.__get__(instance, owner)()
+2020 O 67416196 0.0 9dc78c8cdd195a7363f30750a28007780b971b654a73f19cec0739ee99ff03a7
+2020 E 43528324 0.0855 e36ecb7f4dde9402791ea4573a02a1eda69eaab51d81e2fdb1b15e3c02dfb25c
+2020 W 47189380 1.0927 cfb98ace742610a2320750b158a5e447c8c2dc01c93830e48c112527129c2190
+2020 P-L1 47183044 0.0805 56a218888b057c56d07111495fe203e6fcae3d240fd073a0252d00984a6a4fd6
+2020 V-Fixed 47005828 0.9556 0730a03333fd8d07bf55a8ab01872fc8ad5c2862b8085e7d287d015954bf5fa9
+2020 V-Auto 47189380 0.8744 4274deba23c4cc52473509b8450a798274ffd72148bee268e90811d5be98f5dd
+warm O {'peak': 2223912960, 'reserved': 3219128320}
+warm E {'peak': 2129377280, 'reserved': 3219128320}
+warm W {'peak': 2143556096, 'reserved': 3221225472}
+warm P-L1 {'peak': 2142658048, 'reserved': 3221225472}
+warm V-Fixed {'peak': 2141157376, 'reserved': 3221225472}
+warm V-Auto {'peak': 2143556096, 'reserved': 3221225472}
+2026-12-18T03:20:34.215516+00:00 1 BraTS20_Training_011 [] {}
+2026-12-18T03:21:41.024201+00:00 2 BraTS20_Training_026 [] {}
+2026-12-18T03:22:47.674332+00:00 3 BraTS20_Training_027 [] {}
+2026-12-18T03:23:54.269805+00:00 4 BraTS20_Training_035 [] {}
+2026-12-18T03:25:00.817938+00:00 5 BraTS20_Training_054 [] {}
+2026-12-18T03:26:07.210893+00:00 6 BraTS20_Training_056 [] {}
+2026-12-18T03:27:13.700187+00:00 7 BraTS20_Training_066 [] {}
+2026-12-18T03:28:19.979793+00:00 8 BraTS20_Training_067 [] {}
+2026-12-18T03:29:26.543093+00:00 9 BraTS20_Training_073 [] {}
+2026-12-18T03:30:33.267911+00:00 10 BraTS20_Training_075 [] {}
+2026-12-18T03:31:39.976045+00:00 11 BraTS20_Training_078 [] {}
+2026-12-18T03:32:46.673919+00:00 12 BraTS20_Training_081 [] {}
+2026-12-18T03:33:53.577905+00:00 13 BraTS20_Training_086 [] {}
+2026-12-18T03:35:00.219839+00:00 14 BraTS20_Training_090 [] {}
+2026-12-18T03:36:06.533016+00:00 15 BraTS20_Training_092 [] {}
+2026-12-18T03:37:12.970024+00:00 16 BraTS20_Training_100 [] {}
+2026-12-18T03:38:19.296843+00:00 17 BraTS20_Training_101 [] {}
+2026-12-18T03:39:25.259579+00:00 18 BraTS20_Training_104 [] {}
+2026-12-18T03:40:30.983625+00:00 19 BraTS20_Training_107 [] {}
+2026-12-18T03:41:36.748179+00:00 20 BraTS20_Training_121 [] {}
+2026-12-18T03:42:42.473931+00:00 21 BraTS20_Training_144 [] {}
+2026-12-18T03:43:47.959319+00:00 22 BraTS20_Training_148 [] {}
+2026-12-18T03:44:53.800646+00:00 23 BraTS20_Training_155 [] {}
+2026-12-18T03:45:59.708316+00:00 24 BraTS20_Training_163 [] {}
+2026-12-18T03:47:05.475999+00:00 25 BraTS20_Training_168 [] {}
+2026-12-18T03:48:11.174671+00:00 26 BraTS20_Training_171 [] {}
+2026-12-18T03:49:17.757977+00:00 27 BraTS20_Training_178 [] {}
+2026-12-18T03:50:24.759914+00:00 28 BraTS20_Training_179 [] {}
+2026-12-18T03:51:31.214437+00:00 29 BraTS20_Training_191 [] {}
+2026-12-18T03:52:38.040715+00:00 30 BraTS20_Training_209 [] {}
+2026-12-18T03:53:44.387233+00:00 31 BraTS20_Training_210 [] {}
+2026-12-18T03:54:51.532734+00:00 32 BraTS20_Training_218 [] {}
+2026-12-18T03:55:57.852320+00:00 33 BraTS20_Training_225 [] {}
+2026-12-18T03:57:04.626245+00:00 34 BraTS20_Training_228 [] {}
+2026-12-18T03:58:11.642918+00:00 35 BraTS20_Training_231 [] {}
+2026-12-18T03:59:19.057696+00:00 36 BraTS20_Training_232 [] {}
+2026-12-18T04:00:26.610850+00:00 37 BraTS20_Training_234 [] {}
+2026-12-18T04:01:33.498004+00:00 38 BraTS20_Training_238 [] {}
+2026-12-18T04:02:40.789355+00:00 39 BraTS20_Training_241 [] {}
+2026-12-18T04:03:47.679696+00:00 40 BraTS20_Training_249 [] {}
+2026-12-18T04:04:55.136035+00:00 41 BraTS20_Training_250 [] {}
+2026-12-18T04:06:02.123647+00:00 42 BraTS20_Training_260 [] {}
+2026-12-18T04:07:10.332796+00:00 43 BraTS20_Training_268 [] {}
+2026-12-18T04:08:17.144242+00:00 44 BraTS20_Training_272 [] {}
+2026-12-18T04:09:24.178711+00:00 45 BraTS20_Training_281 [] {}
+2026-12-18T04:10:31.246063+00:00 46 BraTS20_Training_290 [] {}
+2026-12-18T04:11:37.880027+00:00 47 BraTS20_Training_298 [] {}
+2026-12-18T04:12:44.668785+00:00 48 BraTS20_Training_299 [] {}
+2026-12-18T04:13:51.448978+00:00 49 BraTS20_Training_321 [] {}
+2026-12-18T04:14:58.341670+00:00 50 BraTS20_Training_323 [] {}
+2026-12-18T04:16:05.373021+00:00 51 BraTS20_Training_330 [] {}
+2026-12-18T04:17:12.178572+00:00 52 BraTS20_Training_344 [] {}
+2026-12-18T04:18:18.754470+00:00 53 BraTS20_Training_359 [] {}
+2026-12-18T04:19:24.812117+00:00 54 BraTS20_Training_361 [] {}
+2026-12-18T04:20:30.737730+00:00 55 BraTS20_Training_364 [] {}
+Complete results/brats2020/analysis/2026-12-18-p01c-budget30-quality

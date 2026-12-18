@@ -1,0 +1,148 @@
+{
+  "year": 2020,
+  "registration": "73eeac091d0d648dfa2183ebd8cbf3397a04990a092fe5cfe9a398f416868a49",
+  "initial": {
+    "uuid": "GPU-0cdbc5b8-ee6a-856d-278b-83f4e8da875b",
+    "name": "NVIDIA RTX 6000 Ada Generation",
+    "free_mib": 35007,
+    "load": 35,
+    "driver": "595.71.05"
+  },
+  "delay_s": 0.45,
+  "split": "train",
+  "ids": [
+    "BraTS20_Training_001",
+    "BraTS20_Training_043",
+    "BraTS20_Training_085",
+    "BraTS20_Training_136",
+    "BraTS20_Training_182",
+    "BraTS20_Training_237",
+    "BraTS20_Training_286",
+    "BraTS20_Training_333"
+  ],
+  "files": {
+    "/home/hzh/hwh/datasets/cache/BraTS2020/BraTS20_Training_001/image.npy": "da794a6f72f2da9426c46822442dcbc84a4b49ee86fafb670fe6951405020c97",
+    "/home/hzh/hwh/datasets/cache/BraTS2020/BraTS20_Training_043/image.npy": "7b65f97bbf0cfe31723e1d52460ab0201ebdfac63db744baff1a281082441876",
+    "/home/hzh/hwh/datasets/cache/BraTS2020/BraTS20_Training_085/image.npy": "3a64af2326fb1d062459b7fbb2d174a91342d30240a17a7f3434440928b85998",
+    "/home/hzh/hwh/datasets/cache/BraTS2020/BraTS20_Training_136/image.npy": "f5add7c35d16a137ba33cbac2f666c4b5d4721968cfd862992b83cad55839f20",
+    "/home/hzh/hwh/datasets/cache/BraTS2020/BraTS20_Training_182/image.npy": "c3bdb5ba757cfc85272860b85aa2a3b449a1202b4d3dd17926990c825044d88f",
+    "/home/hzh/hwh/datasets/cache/BraTS2020/BraTS20_Training_237/image.npy": "f117a4b979c03fc28f38b95393a8e179c35837ea4f262b49108582b7d7f08c32",
+    "/home/hzh/hwh/datasets/cache/BraTS2020/BraTS20_Training_286/image.npy": "8742d573902a828efae3fe72102ea9e96750aba0f6e7a5941ccb01ca9295b62c",
+    "/home/hzh/hwh/datasets/cache/BraTS2020/BraTS20_Training_333/image.npy": "0a928061a602f66c6a95d07ef13814e97167240691eca78105dd07bd81da0a29"
+  },
+  "sources": {
+    "科研文档/experiments/A/cross-dataset/2026-12-18-高参数卷积响应谱与压缩上限审计/collect.py": "8372ec548b62c12efee3fb8d997cd334d2ef5e4102b03d92b3acd2a9595cffda",
+    "科研文档/experiments/A/cross-dataset/2026-12-18-高参数卷积响应谱与压缩上限审计/registration.txt": "73eeac091d0d648dfa2183ebd8cbf3397a04990a092fe5cfe9a398f416868a49",
+    "model_segmamba/segmamba.py": "30bcbf03df1b44c630a0834715ee1b93011a075a5f1df81211f63eae1a2bbce7",
+    "model_segmamba/experiment.py": "310bb20e65751c5170c1f671ad5a24f3199368b7639a8ee8e704acffec95dc19",
+    "monai/networks/blocks/dynunet_block.py": "920f0d3532f89c1aaccba801731992e5908fc6585633f881d01cb24d0e007cfb",
+    "monai/networks/blocks/unetr_block.py": "77faea13be8e15f777411707ba8af965e8b6a4eaeea6895e056bb779852ea747",
+    "科研文档/experiments/B/cross-dataset/2026-12-17-深层特征分解与首级选择两年验证/2020/protocol.json": "473dc699f2a03dda2c62d0e2afa9dc13d22351d969fa09198b1615b43f578bbe"
+  },
+  "grid": [
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      64
+    ],
+    [
+      0,
+      0,
+      112
+    ],
+    [
+      0,
+      64,
+      0
+    ],
+    [
+      0,
+      64,
+      64
+    ],
+    [
+      0,
+      64,
+      112
+    ],
+    [
+      0,
+      112,
+      0
+    ],
+    [
+      0,
+      112,
+      64
+    ],
+    [
+      0,
+      112,
+      112
+    ],
+    [
+      27,
+      0,
+      0
+    ],
+    [
+      27,
+      0,
+      64
+    ],
+    [
+      27,
+      0,
+      112
+    ],
+    [
+      27,
+      64,
+      0
+    ],
+    [
+      27,
+      64,
+      64
+    ],
+    [
+      27,
+      64,
+      112
+    ],
+    [
+      27,
+      112,
+      0
+    ],
+    [
+      27,
+      112,
+      64
+    ],
+    [
+      27,
+      112,
+      112
+    ]
+  ],
+  "parent": "c169a9a70ec315ef1ad2528b53e9da6422b0e46f4409f9d44766c61ec83d047d",
+  "manifest": "947f8678605903ce2abf686cf93eddfb4a4357d9c6539ddd67f983fddd5d8ca7",
+  "epoch": 100,
+  "optimizer_updates": 0,
+  "pid": 1996393,
+  "head": "667e654900391d0601041c947c1e07301630d6c0",
+  "start": "2026-12-18T02:35:52.303662+00:00",
+  "torch": "2.0.1+cu118",
+  "numpy": "1.24.3",
+  "cuda": "11.8",
+  "cudnn": 8907,
+  "threads": 4,
+  "python": "3.8.20 (default, Oct  3 2024, 15:24:27) \n[GCC 11.2.0]",
+  "precision": "cuda autocast float16; CPU float64 covariance"
+}

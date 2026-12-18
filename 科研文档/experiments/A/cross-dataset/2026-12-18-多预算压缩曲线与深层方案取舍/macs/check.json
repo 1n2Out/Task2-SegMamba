@@ -1,0 +1,19 @@
+{
+  "registration": "faeae86102e151a1c11eff644555592ee0c43b26e78f54fd2b2be62240fb91a5",
+  "seed": 42,
+  "blocks": 64,
+  "calls": 188,
+  "cpu_only": true,
+  "sha256": {
+    "verify_macs.py": "e88a0f1761393506ad1bc10496f0f0631e28efdc1d59cafbe32464c5d14c405d",
+    "spec_d.py": "c52b752ea5f50e14fb4ceefb2c2de8fa6561b3c22b0407b0120adb253221658e",
+    "models_d.py": "ddf411da737718d65cf3b31dbcd5ca9590b1c60aba3aa3127031ffc3155729be",
+    "costs.py": "79228c394a231b9ea00b02cb892ec084429b7611ee9231c4c0b487fbdeed09be",
+    "review.sha256": "da61017098649a296f644f3300a4df5a6538c2a2b9f147e232472c7f485f4006",
+    "executed.csv": "4b78267656f092bb8566ce84857a88c338333a663b83aa57a646b96cc3a86763"
+  },
+  "outputs": {
+    "counts.csv": "1b872899144d0e63db57db0e94869c69ff59a94502887064bec65a82e9ccf504",
+    "executed.csv": "09f60fe7d75cd5d68399b508032d0b0f10e19d5b6b59b71b4ba54f4bb18c6201"
+  }
+}

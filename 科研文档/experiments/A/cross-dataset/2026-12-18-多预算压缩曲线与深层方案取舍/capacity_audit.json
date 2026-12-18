@@ -1,0 +1,19 @@
+{
+  "inputs": {
+    "2026-12-18-高参数卷积响应谱与压缩上限审计/2020/layers.csv": "09eb889b4fc9b498c16cb188e3e62ddc7322552517f21bff66fd3ddd2ace1c7d",
+    "2026-12-18-高参数卷积响应谱与压缩上限审计/2020/spectra.csv": "982a96a61dd370a984f88ed4b67eb0a0a0d4ef61c2133ec6caca0f6dab557461",
+    "2026-12-18-高参数卷积响应谱与压缩上限审计/2021/layers.csv": "09eb889b4fc9b498c16cb188e3e62ddc7322552517f21bff66fd3ddd2ace1c7d",
+    "2026-12-18-高参数卷积响应谱与压缩上限审计/2021/spectra.csv": "cc48195684b642995f66dfc17fada36e988c4cfbb3faeac823582a54b01771b7",
+    "2026-12-18-跨层预算分配与同预算压缩对照构建/2020/allocation.json": "fa88edd059f0fca0a98edf830a4e534bdabee6b9a02edb57013810b144ce393a",
+    "2026-12-18-跨层预算分配与同预算压缩对照构建/2020/checks.json": "78d4e8bc06890c4cec03d55653e26907f3ae341faa1187f8068420be3efd4fca",
+    "2026-12-18-跨层预算分配与同预算压缩对照构建/2021/allocation.json": "488edd6c50dec2d310992d39d56be90c642dde3828590fff985313602d5daa35",
+    "2026-12-18-跨层预算分配与同预算压缩对照构建/2021/checks.json": "6111ba06f0360138339a00dc3a09b07197ca2c142d1a46560c070282a23ff396"
+  },
+  "code": "c20a58f32a7e9a5755de5bb24f3ec677c7c32042984dfddf72a177582c9afb0c",
+  "precision_pp": 1e-12,
+  "brute_force_examples": 80,
+  "split_and_whole_dp_match": true,
+  "encoder5_enumeration_match": true,
+  "states": "original or any positive rank with real savings",
+  "selected_new_models": 0
+}

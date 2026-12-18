@@ -1,0 +1,23 @@
+{
+  "current": "2026-12-18-p01c-budget30",
+  "reference": "2026-12-18-p01c-budget30-quality",
+  "gpu": [
+    "NVIDIA A100 80GB PCIe",
+    "NVIDIA RTX 6000 Ada Generation"
+  ],
+  "measured": "within-subject differences of current versus reference for the same tensors",
+  "code": "39a03ce093ef6ffecd2cd24b1bec89cb95459c68e731c50367602a45558bb7fe",
+  "reference_files": {
+    "summary.json": "5a23f7775c9be3e6bb4c15beb0894fb38a646a586714c268cb92c4bc8af3e3d1",
+    "protocol.json": "f49023ee8b5fdd2102c5f5e6a40fe35e7a729e0fd7520a3dddc13e7dca3b2d7a",
+    "paired.csv": "bed44886625dacce05e4dc3bd2c62d6737987173a428f625e18ce9a4d2eaf20f"
+  },
+  "current_files": {
+    "summary.json": "9e95458c2b53165fc8443d90095207c05e1e9ba49c5ef94701d0ba4c9674fc0c",
+    "protocol.json": "0c7618555118e3ac6118f6ce59277fc54aec31bb7f1d91f1b120df1bb94b074a",
+    "paired.csv": "bba8bc6e9b50e191711bbb6bea0e4838e88f24ce4fce5b148977300921ef6ea5",
+    "quality_replay.csv": "35dac5bdb5adf04d506aac617f50681eab590f1cb7675c4858983127524dcd99",
+    "same_model_differences.csv": "e577db858d1fde523cd05a362ed8e824538b11d838f807d9e4acac4a6d630ed9",
+    "same_model_summary.csv": "07afc61b606c318d7f1d5a70f639d046a9a61d74afa425d7c9c03d843915634e"
+  }
+}

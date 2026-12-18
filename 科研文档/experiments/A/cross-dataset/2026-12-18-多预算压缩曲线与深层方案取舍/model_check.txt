@@ -1,0 +1,25 @@
+/home/hzh/anaconda3/envs/hwh-segmanba/lib/python3.8/site-packages/torch/_utils.py:776: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.  To access UntypedStorage directly, use tensor.untyped_storage() instead of tensor.storage()
+  return self.fget.__get__(instance, owner)()
+2026-12-18 11:32:50.485197: I tensorflow/core/platform/cpu_feature_guard.cc:182] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+2026-12-18 11:32:51.204886: W tensorflow/compiler/tf2tensorrt/utils/py_utils.cc:38] TF-TRT Warning: Could not find TensorRT
+/home/hzh/anaconda3/envs/hwh-segmanba/lib/python3.8/site-packages/torchvision/datapoints/__init__.py:12: UserWarning: The torchvision.datapoints and torchvision.transforms.v2 namespaces are still Beta. While we do not expect major breaking changes, some APIs may still change according to user feedback. Please submit any feedback you may have in this issue: https://github.com/pytorch/vision/issues/6753, and you can also check out https://github.com/pytorch/vision/issues/7319 to learn more about the APIs that we suspect might involve future changes. You can silence this warning by calling torchvision.disable_beta_transforms_warning().
+  warnings.warn(_BETA_TRANSFORMS_WARNING)
+/home/hzh/anaconda3/envs/hwh-segmanba/lib/python3.8/site-packages/torchvision/transforms/v2/__init__.py:54: UserWarning: The torchvision.datapoints and torchvision.transforms.v2 namespaces are still Beta. While we do not expect major breaking changes, some APIs may still change according to user feedback. Please submit any feedback you may have in this issue: https://github.com/pytorch/vision/issues/6753, and you can also check out https://github.com/pytorch/vision/issues/7319 to learn more about the APIs that we suspect might involve future changes. You can silence this warning by calling torchvision.disable_beta_transforms_warning().
+  warnings.warn(_BETA_TRANSFORMS_WARNING)
+2020 40 O 67416196 9dc78c8cdd195a7363f30750a28007780b971b654a73f19cec0739ee99ff03a7
+2020 40 V-Auto 40445188 cfbad66d8fdc4e619be044fe0222491878d5ca52efa60a82eae020453ec8872e
+2020 40 W 40445188 3028c273959a595eab6afca0b89c4a45c075c60e5e9149d29e433f530cfc98b8
+2020 40 P-L1 40449028 3c225150ff31c1ec63e87771496669bb95fa129724dee2eddcdd6cd89968e9c7
+2020 50 O 67416196 9dc78c8cdd195a7363f30750a28007780b971b654a73f19cec0739ee99ff03a7
+2020 50 V-Auto 33699844 cf7c93b90016cdc40348ef7cf191c4807098103dc5a48a556d68523de5b6fe24
+2020 50 W 33699844 d082f4fa1a051691c4211b999641d2985e910228571a625a250231e12326d624
+2020 50 P-L1 33699460 4b1ccc6292f5add9259769756422f664a17594f857106a67a7414d5fb2c1be54
+2021 40 O 67416196 85f3ae14c29a308d6c39062c6173993643600851596378a87300a326e9d7882c
+2021 40 V-Auto 40444612 e7823207f35e52ef5ba7d6cc1fa0b1e60d9cc890e7cee47b9ccc5e909871fd3f
+2021 40 W 40444612 315f803d31ed9bf9a7eefd047d87098d5580f733993781c91409596fc14b5793
+2021 40 P-L1 40449028 a86e2d84a162d09c68bbab76c7b7781f767fd37a57e40f9c34818e82e1ed81c8
+2021 50 O 67416196 85f3ae14c29a308d6c39062c6173993643600851596378a87300a326e9d7882c
+2021 50 V-Auto 33707332 93ae8026fc2428a69d94a6c57d353525df73dbefc3ea4c2149c8bf6525f62ef4
+2021 50 W 33707332 38bcecb39db094faff852478c4898a1c538475d8c0d884cd84c4304047bdbe1f
+2021 50 P-L1 33699460 4d18cba21b41c17ca71293cbe48641501c186575d26053aaf3fccdc4ff00187a

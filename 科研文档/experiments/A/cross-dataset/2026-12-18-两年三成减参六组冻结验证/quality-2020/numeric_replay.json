@@ -1,0 +1,966 @@
+{
+  "year": 2020,
+  "sources": {
+    "2026-12-17-projection-skip": {
+      "protocol_sha256": "23f8083c2eaaa872ba10ad0726e2ea8fde78e914dff8a7f68f73f8aaf5514c0f",
+      "gpu": "NVIDIA RTX 6000 Ada Generation",
+      "driver": "595.71.05",
+      "torch": "2.0.1+cu118"
+    },
+    "2026-12-17-vscan": {
+      "protocol_sha256": "473dc699f2a03dda2c62d0e2afa9dc13d22351d969fa09198b1615b43f578bbe",
+      "gpu": "NVIDIA RTX 6000 Ada Generation",
+      "driver": "595.71.05",
+      "torch": "2.0.1+cu118"
+    },
+    "2026-12-18-p01c-budget30-quality": {
+      "protocol_sha256": "f49023ee8b5fdd2102c5f5e6a40fe35e7a729e0fd7520a3dddc13e7dca3b2d7a",
+      "gpu": "NVIDIA RTX 6000 Ada Generation",
+      "driver": "595.71.05",
+      "torch": "2.0.1+cu118"
+    }
+  },
+  "results": {
+    "historical_projection_O_minus_vscan_O": {
+      "n": 55,
+      "different_cases": 0,
+      "different_voxels": 0,
+      "median": 0.0,
+      "maximum": 0,
+      "worst_voxels_case": "BraTS20_Training_011",
+      "et_event_change": 0,
+      "ET_switch": 0,
+      "WT_switch": 0,
+      "TC_switch": 0,
+      "macro_dice": {
+        "n": 55,
+        "mean": 0.0,
+        "median": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "better": 0,
+        "tied": 55,
+        "worse": 0,
+        "worst_case": "BraTS20_Training_011",
+        "worst": 0.0,
+        "best_case": "BraTS20_Training_011",
+        "best": 0.0,
+        "loo_range": [
+          0.0,
+          0.0
+        ],
+        "influential": "BraTS20_Training_011",
+        "without_influential": 0.0
+      },
+      "macro_hd95_mm": {
+        "n": 55,
+        "mean": 0.0,
+        "median": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "better": 0,
+        "tied": 55,
+        "worse": 0,
+        "worst_case": "BraTS20_Training_011",
+        "worst": 0.0,
+        "best_case": "BraTS20_Training_011",
+        "best": 0.0,
+        "loo_range": [
+          0.0,
+          0.0
+        ],
+        "influential": "BraTS20_Training_011",
+        "without_influential": 0.0
+      },
+      "WT_dice": {
+        "n": 55,
+        "mean": 0.0,
+        "median": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "better": 0,
+        "tied": 55,
+        "worse": 0,
+        "worst_case": "BraTS20_Training_011",
+        "worst": 0.0,
+        "best_case": "BraTS20_Training_011",
+        "best": 0.0,
+        "loo_range": [
+          0.0,
+          0.0
+        ],
+        "influential": "BraTS20_Training_011",
+        "without_influential": 0.0
+      },
+      "WT_hd95_mm": {
+        "n": 55,
+        "mean": 0.0,
+        "median": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "better": 0,
+        "tied": 55,
+        "worse": 0,
+        "worst_case": "BraTS20_Training_011",
+        "worst": 0.0,
+        "best_case": "BraTS20_Training_011",
+        "best": 0.0,
+        "loo_range": [
+          0.0,
+          0.0
+        ],
+        "influential": "BraTS20_Training_011",
+        "without_influential": 0.0
+      },
+      "TC_dice": {
+        "n": 55,
+        "mean": 0.0,
+        "median": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "better": 0,
+        "tied": 55,
+        "worse": 0,
+        "worst_case": "BraTS20_Training_011",
+        "worst": 0.0,
+        "best_case": "BraTS20_Training_011",
+        "best": 0.0,
+        "loo_range": [
+          0.0,
+          0.0
+        ],
+        "influential": "BraTS20_Training_011",
+        "without_influential": 0.0
+      },
+      "TC_hd95_mm": {
+        "n": 55,
+        "mean": 0.0,
+        "median": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "better": 0,
+        "tied": 55,
+        "worse": 0,
+        "worst_case": "BraTS20_Training_011",
+        "worst": 0.0,
+        "best_case": "BraTS20_Training_011",
+        "best": 0.0,
+        "loo_range": [
+          0.0,
+          0.0
+        ],
+        "influential": "BraTS20_Training_011",
+        "without_influential": 0.0
+      },
+      "ET_dice": {
+        "n": 55,
+        "mean": 0.0,
+        "median": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "better": 0,
+        "tied": 55,
+        "worse": 0,
+        "worst_case": "BraTS20_Training_011",
+        "worst": 0.0,
+        "best_case": "BraTS20_Training_011",
+        "best": 0.0,
+        "loo_range": [
+          0.0,
+          0.0
+        ],
+        "influential": "BraTS20_Training_011",
+        "without_influential": 0.0
+      },
+      "ET_hd95_mm": {
+        "n": 55,
+        "mean": 0.0,
+        "median": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "better": 0,
+        "tied": 55,
+        "worse": 0,
+        "worst_case": "BraTS20_Training_011",
+        "worst": 0.0,
+        "best_case": "BraTS20_Training_011",
+        "best": 0.0,
+        "loo_range": [
+          0.0,
+          0.0
+        ],
+        "influential": "BraTS20_Training_011",
+        "without_influential": 0.0
+      }
+    },
+    "O_minus_projection_O": {
+      "n": 55,
+      "different_cases": 0,
+      "different_voxels": 0,
+      "median": 0.0,
+      "maximum": 0,
+      "worst_voxels_case": "BraTS20_Training_011",
+      "et_event_change": 0,
+      "ET_switch": 0,
+      "WT_switch": 0,
+      "TC_switch": 0,
+      "macro_dice": {
+        "n": 55,
+        "mean": 0.0,
+        "median": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "better": 0,
+        "tied": 55,
+        "worse": 0,
+        "worst_case": "BraTS20_Training_011",
+        "worst": 0.0,
+        "best_case": "BraTS20_Training_011",
+        "best": 0.0,
+        "loo_range": [
+          0.0,
+          0.0
+        ],
+        "influential": "BraTS20_Training_011",
+        "without_influential": 0.0
+      },
+      "macro_hd95_mm": {
+        "n": 55,
+        "mean": 0.0,
+        "median": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "better": 0,
+        "tied": 55,
+        "worse": 0,
+        "worst_case": "BraTS20_Training_011",
+        "worst": 0.0,
+        "best_case": "BraTS20_Training_011",
+        "best": 0.0,
+        "loo_range": [
+          0.0,
+          0.0
+        ],
+        "influential": "BraTS20_Training_011",
+        "without_influential": 0.0
+      },
+      "WT_dice": {
+        "n": 55,
+        "mean": 0.0,
+        "median": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "better": 0,
+        "tied": 55,
+        "worse": 0,
+        "worst_case": "BraTS20_Training_011",
+        "worst": 0.0,
+        "best_case": "BraTS20_Training_011",
+        "best": 0.0,
+        "loo_range": [
+          0.0,
+          0.0
+        ],
+        "influential": "BraTS20_Training_011",
+        "without_influential": 0.0
+      },
+      "WT_hd95_mm": {
+        "n": 55,
+        "mean": 0.0,
+        "median": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "better": 0,
+        "tied": 55,
+        "worse": 0,
+        "worst_case": "BraTS20_Training_011",
+        "worst": 0.0,
+        "best_case": "BraTS20_Training_011",
+        "best": 0.0,
+        "loo_range": [
+          0.0,
+          0.0
+        ],
+        "influential": "BraTS20_Training_011",
+        "without_influential": 0.0
+      },
+      "TC_dice": {
+        "n": 55,
+        "mean": 0.0,
+        "median": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "better": 0,
+        "tied": 55,
+        "worse": 0,
+        "worst_case": "BraTS20_Training_011",
+        "worst": 0.0,
+        "best_case": "BraTS20_Training_011",
+        "best": 0.0,
+        "loo_range": [
+          0.0,
+          0.0
+        ],
+        "influential": "BraTS20_Training_011",
+        "without_influential": 0.0
+      },
+      "TC_hd95_mm": {
+        "n": 55,
+        "mean": 0.0,
+        "median": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "better": 0,
+        "tied": 55,
+        "worse": 0,
+        "worst_case": "BraTS20_Training_011",
+        "worst": 0.0,
+        "best_case": "BraTS20_Training_011",
+        "best": 0.0,
+        "loo_range": [
+          0.0,
+          0.0
+        ],
+        "influential": "BraTS20_Training_011",
+        "without_influential": 0.0
+      },
+      "ET_dice": {
+        "n": 55,
+        "mean": 0.0,
+        "median": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "better": 0,
+        "tied": 55,
+        "worse": 0,
+        "worst_case": "BraTS20_Training_011",
+        "worst": 0.0,
+        "best_case": "BraTS20_Training_011",
+        "best": 0.0,
+        "loo_range": [
+          0.0,
+          0.0
+        ],
+        "influential": "BraTS20_Training_011",
+        "without_influential": 0.0
+      },
+      "ET_hd95_mm": {
+        "n": 55,
+        "mean": 0.0,
+        "median": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "better": 0,
+        "tied": 55,
+        "worse": 0,
+        "worst_case": "BraTS20_Training_011",
+        "worst": 0.0,
+        "best_case": "BraTS20_Training_011",
+        "best": 0.0,
+        "loo_range": [
+          0.0,
+          0.0
+        ],
+        "influential": "BraTS20_Training_011",
+        "without_influential": 0.0
+      }
+    },
+    "O_minus_vscan_O": {
+      "n": 55,
+      "different_cases": 0,
+      "different_voxels": 0,
+      "median": 0.0,
+      "maximum": 0,
+      "worst_voxels_case": "BraTS20_Training_011",
+      "et_event_change": 0,
+      "ET_switch": 0,
+      "WT_switch": 0,
+      "TC_switch": 0,
+      "macro_dice": {
+        "n": 55,
+        "mean": 0.0,
+        "median": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "better": 0,
+        "tied": 55,
+        "worse": 0,
+        "worst_case": "BraTS20_Training_011",
+        "worst": 0.0,
+        "best_case": "BraTS20_Training_011",
+        "best": 0.0,
+        "loo_range": [
+          0.0,
+          0.0
+        ],
+        "influential": "BraTS20_Training_011",
+        "without_influential": 0.0
+      },
+      "macro_hd95_mm": {
+        "n": 55,
+        "mean": 0.0,
+        "median": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "better": 0,
+        "tied": 55,
+        "worse": 0,
+        "worst_case": "BraTS20_Training_011",
+        "worst": 0.0,
+        "best_case": "BraTS20_Training_011",
+        "best": 0.0,
+        "loo_range": [
+          0.0,
+          0.0
+        ],
+        "influential": "BraTS20_Training_011",
+        "without_influential": 0.0
+      },
+      "WT_dice": {
+        "n": 55,
+        "mean": 0.0,
+        "median": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "better": 0,
+        "tied": 55,
+        "worse": 0,
+        "worst_case": "BraTS20_Training_011",
+        "worst": 0.0,
+        "best_case": "BraTS20_Training_011",
+        "best": 0.0,
+        "loo_range": [
+          0.0,
+          0.0
+        ],
+        "influential": "BraTS20_Training_011",
+        "without_influential": 0.0
+      },
+      "WT_hd95_mm": {
+        "n": 55,
+        "mean": 0.0,
+        "median": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "better": 0,
+        "tied": 55,
+        "worse": 0,
+        "worst_case": "BraTS20_Training_011",
+        "worst": 0.0,
+        "best_case": "BraTS20_Training_011",
+        "best": 0.0,
+        "loo_range": [
+          0.0,
+          0.0
+        ],
+        "influential": "BraTS20_Training_011",
+        "without_influential": 0.0
+      },
+      "TC_dice": {
+        "n": 55,
+        "mean": 0.0,
+        "median": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "better": 0,
+        "tied": 55,
+        "worse": 0,
+        "worst_case": "BraTS20_Training_011",
+        "worst": 0.0,
+        "best_case": "BraTS20_Training_011",
+        "best": 0.0,
+        "loo_range": [
+          0.0,
+          0.0
+        ],
+        "influential": "BraTS20_Training_011",
+        "without_influential": 0.0
+      },
+      "TC_hd95_mm": {
+        "n": 55,
+        "mean": 0.0,
+        "median": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "better": 0,
+        "tied": 55,
+        "worse": 0,
+        "worst_case": "BraTS20_Training_011",
+        "worst": 0.0,
+        "best_case": "BraTS20_Training_011",
+        "best": 0.0,
+        "loo_range": [
+          0.0,
+          0.0
+        ],
+        "influential": "BraTS20_Training_011",
+        "without_influential": 0.0
+      },
+      "ET_dice": {
+        "n": 55,
+        "mean": 0.0,
+        "median": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "better": 0,
+        "tied": 55,
+        "worse": 0,
+        "worst_case": "BraTS20_Training_011",
+        "worst": 0.0,
+        "best_case": "BraTS20_Training_011",
+        "best": 0.0,
+        "loo_range": [
+          0.0,
+          0.0
+        ],
+        "influential": "BraTS20_Training_011",
+        "without_influential": 0.0
+      },
+      "ET_hd95_mm": {
+        "n": 55,
+        "mean": 0.0,
+        "median": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "better": 0,
+        "tied": 55,
+        "worse": 0,
+        "worst_case": "BraTS20_Training_011",
+        "worst": 0.0,
+        "best_case": "BraTS20_Training_011",
+        "best": 0.0,
+        "loo_range": [
+          0.0,
+          0.0
+        ],
+        "influential": "BraTS20_Training_011",
+        "without_influential": 0.0
+      }
+    },
+    "E_minus_projection_E": {
+      "n": 55,
+      "different_cases": 0,
+      "different_voxels": 0,
+      "median": 0.0,
+      "maximum": 0,
+      "worst_voxels_case": "BraTS20_Training_011",
+      "et_event_change": 0,
+      "ET_switch": 0,
+      "WT_switch": 0,
+      "TC_switch": 0,
+      "macro_dice": {
+        "n": 55,
+        "mean": 0.0,
+        "median": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "better": 0,
+        "tied": 55,
+        "worse": 0,
+        "worst_case": "BraTS20_Training_011",
+        "worst": 0.0,
+        "best_case": "BraTS20_Training_011",
+        "best": 0.0,
+        "loo_range": [
+          0.0,
+          0.0
+        ],
+        "influential": "BraTS20_Training_011",
+        "without_influential": 0.0
+      },
+      "macro_hd95_mm": {
+        "n": 55,
+        "mean": 0.0,
+        "median": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "better": 0,
+        "tied": 55,
+        "worse": 0,
+        "worst_case": "BraTS20_Training_011",
+        "worst": 0.0,
+        "best_case": "BraTS20_Training_011",
+        "best": 0.0,
+        "loo_range": [
+          0.0,
+          0.0
+        ],
+        "influential": "BraTS20_Training_011",
+        "without_influential": 0.0
+      },
+      "WT_dice": {
+        "n": 55,
+        "mean": 0.0,
+        "median": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "better": 0,
+        "tied": 55,
+        "worse": 0,
+        "worst_case": "BraTS20_Training_011",
+        "worst": 0.0,
+        "best_case": "BraTS20_Training_011",
+        "best": 0.0,
+        "loo_range": [
+          0.0,
+          0.0
+        ],
+        "influential": "BraTS20_Training_011",
+        "without_influential": 0.0
+      },
+      "WT_hd95_mm": {
+        "n": 55,
+        "mean": 0.0,
+        "median": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "better": 0,
+        "tied": 55,
+        "worse": 0,
+        "worst_case": "BraTS20_Training_011",
+        "worst": 0.0,
+        "best_case": "BraTS20_Training_011",
+        "best": 0.0,
+        "loo_range": [
+          0.0,
+          0.0
+        ],
+        "influential": "BraTS20_Training_011",
+        "without_influential": 0.0
+      },
+      "TC_dice": {
+        "n": 55,
+        "mean": 0.0,
+        "median": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "better": 0,
+        "tied": 55,
+        "worse": 0,
+        "worst_case": "BraTS20_Training_011",
+        "worst": 0.0,
+        "best_case": "BraTS20_Training_011",
+        "best": 0.0,
+        "loo_range": [
+          0.0,
+          0.0
+        ],
+        "influential": "BraTS20_Training_011",
+        "without_influential": 0.0
+      },
+      "TC_hd95_mm": {
+        "n": 55,
+        "mean": 0.0,
+        "median": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "better": 0,
+        "tied": 55,
+        "worse": 0,
+        "worst_case": "BraTS20_Training_011",
+        "worst": 0.0,
+        "best_case": "BraTS20_Training_011",
+        "best": 0.0,
+        "loo_range": [
+          0.0,
+          0.0
+        ],
+        "influential": "BraTS20_Training_011",
+        "without_influential": 0.0
+      },
+      "ET_dice": {
+        "n": 55,
+        "mean": 0.0,
+        "median": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "better": 0,
+        "tied": 55,
+        "worse": 0,
+        "worst_case": "BraTS20_Training_011",
+        "worst": 0.0,
+        "best_case": "BraTS20_Training_011",
+        "best": 0.0,
+        "loo_range": [
+          0.0,
+          0.0
+        ],
+        "influential": "BraTS20_Training_011",
+        "without_influential": 0.0
+      },
+      "ET_hd95_mm": {
+        "n": 55,
+        "mean": 0.0,
+        "median": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "better": 0,
+        "tied": 55,
+        "worse": 0,
+        "worst_case": "BraTS20_Training_011",
+        "worst": 0.0,
+        "best_case": "BraTS20_Training_011",
+        "best": 0.0,
+        "loo_range": [
+          0.0,
+          0.0
+        ],
+        "influential": "BraTS20_Training_011",
+        "without_influential": 0.0
+      }
+    },
+    "fixed_minus_vscan_V": {
+      "n": 55,
+      "different_cases": 0,
+      "different_voxels": 0,
+      "median": 0.0,
+      "maximum": 0,
+      "worst_voxels_case": "BraTS20_Training_011",
+      "et_event_change": 0,
+      "ET_switch": 0,
+      "WT_switch": 0,
+      "TC_switch": 0,
+      "macro_dice": {
+        "n": 55,
+        "mean": 0.0,
+        "median": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "better": 0,
+        "tied": 55,
+        "worse": 0,
+        "worst_case": "BraTS20_Training_011",
+        "worst": 0.0,
+        "best_case": "BraTS20_Training_011",
+        "best": 0.0,
+        "loo_range": [
+          0.0,
+          0.0
+        ],
+        "influential": "BraTS20_Training_011",
+        "without_influential": 0.0
+      },
+      "macro_hd95_mm": {
+        "n": 55,
+        "mean": 0.0,
+        "median": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "better": 0,
+        "tied": 55,
+        "worse": 0,
+        "worst_case": "BraTS20_Training_011",
+        "worst": 0.0,
+        "best_case": "BraTS20_Training_011",
+        "best": 0.0,
+        "loo_range": [
+          0.0,
+          0.0
+        ],
+        "influential": "BraTS20_Training_011",
+        "without_influential": 0.0
+      },
+      "WT_dice": {
+        "n": 55,
+        "mean": 0.0,
+        "median": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "better": 0,
+        "tied": 55,
+        "worse": 0,
+        "worst_case": "BraTS20_Training_011",
+        "worst": 0.0,
+        "best_case": "BraTS20_Training_011",
+        "best": 0.0,
+        "loo_range": [
+          0.0,
+          0.0
+        ],
+        "influential": "BraTS20_Training_011",
+        "without_influential": 0.0
+      },
+      "WT_hd95_mm": {
+        "n": 55,
+        "mean": 0.0,
+        "median": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "better": 0,
+        "tied": 55,
+        "worse": 0,
+        "worst_case": "BraTS20_Training_011",
+        "worst": 0.0,
+        "best_case": "BraTS20_Training_011",
+        "best": 0.0,
+        "loo_range": [
+          0.0,
+          0.0
+        ],
+        "influential": "BraTS20_Training_011",
+        "without_influential": 0.0
+      },
+      "TC_dice": {
+        "n": 55,
+        "mean": 0.0,
+        "median": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "better": 0,
+        "tied": 55,
+        "worse": 0,
+        "worst_case": "BraTS20_Training_011",
+        "worst": 0.0,
+        "best_case": "BraTS20_Training_011",
+        "best": 0.0,
+        "loo_range": [
+          0.0,
+          0.0
+        ],
+        "influential": "BraTS20_Training_011",
+        "without_influential": 0.0
+      },
+      "TC_hd95_mm": {
+        "n": 55,
+        "mean": 0.0,
+        "median": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "better": 0,
+        "tied": 55,
+        "worse": 0,
+        "worst_case": "BraTS20_Training_011",
+        "worst": 0.0,
+        "best_case": "BraTS20_Training_011",
+        "best": 0.0,
+        "loo_range": [
+          0.0,
+          0.0
+        ],
+        "influential": "BraTS20_Training_011",
+        "without_influential": 0.0
+      },
+      "ET_dice": {
+        "n": 55,
+        "mean": 0.0,
+        "median": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "better": 0,
+        "tied": 55,
+        "worse": 0,
+        "worst_case": "BraTS20_Training_011",
+        "worst": 0.0,
+        "best_case": "BraTS20_Training_011",
+        "best": 0.0,
+        "loo_range": [
+          0.0,
+          0.0
+        ],
+        "influential": "BraTS20_Training_011",
+        "without_influential": 0.0
+      },
+      "ET_hd95_mm": {
+        "n": 55,
+        "mean": 0.0,
+        "median": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "better": 0,
+        "tied": 55,
+        "worse": 0,
+        "worst_case": "BraTS20_Training_011",
+        "worst": 0.0,
+        "best_case": "BraTS20_Training_011",
+        "best": 0.0,
+        "loo_range": [
+          0.0,
+          0.0
+        ],
+        "influential": "BraTS20_Training_011",
+        "without_influential": 0.0
+      }
+    }
+  },
+  "script": "8af044b86ff167a377d45385053b1f9b01d2d76d477b48f7fe58bd940f425e41"
+}

@@ -1,0 +1,73 @@
+2026-12-18 18:50:40.427925: I tensorflow/core/platform/cpu_feature_guard.cc:182] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+2026-12-18 18:50:41.068137: W tensorflow/compiler/tf2tensorrt/utils/py_utils.cc:38] TF-TRT Warning: Could not find TensorRT
+/home/hzh/anaconda3/envs/hwh-segmanba/lib/python3.8/site-packages/torchvision/datapoints/__init__.py:12: UserWarning: The torchvision.datapoints and torchvision.transforms.v2 namespaces are still Beta. While we do not expect major breaking changes, some APIs may still change according to user feedback. Please submit any feedback you may have in this issue: https://github.com/pytorch/vision/issues/6753, and you can also check out https://github.com/pytorch/vision/issues/7319 to learn more about the APIs that we suspect might involve future changes. You can silence this warning by calling torchvision.disable_beta_transforms_warning().
+  warnings.warn(_BETA_TRANSFORMS_WARNING)
+/home/hzh/anaconda3/envs/hwh-segmanba/lib/python3.8/site-packages/torchvision/transforms/v2/__init__.py:54: UserWarning: The torchvision.datapoints and torchvision.transforms.v2 namespaces are still Beta. While we do not expect major breaking changes, some APIs may still change according to user feedback. Please submit any feedback you may have in this issue: https://github.com/pytorch/vision/issues/6753, and you can also check out https://github.com/pytorch/vision/issues/7319 to learn more about the APIs that we suspect might involve future changes. You can silence this warning by calling torchvision.disable_beta_transforms_warning().
+  warnings.warn(_BETA_TRANSFORMS_WARNING)
+/home/hzh/anaconda3/envs/hwh-segmanba/lib/python3.8/site-packages/torch/_utils.py:776: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.  To access UntypedStorage directly, use tensor.untyped_storage() instead of tensor.storage()
+  return self.fget.__get__(instance, owner)()
+2020 50 O 67416196 9dc78c8cdd195a7363f30750a28007780b971b654a73f19cec0739ee99ff03a7
+2020 50 V-Auto 33699844 cf7c93b90016cdc40348ef7cf191c4807098103dc5a48a556d68523de5b6fe24
+2020 50 W 33699844 d082f4fa1a051691c4211b999641d2985e910228571a625a250231e12326d624
+2020 50 P-L1 33699460 4b1ccc6292f5add9259769756422f664a17594f857106a67a7414d5fb2c1be54
+warm O {'seconds': 2.8657656689174473, 'peak': 2223912960, 'reserved': 3185573888}
+warm V-Auto {'seconds': 2.448892957996577, 'peak': 2087776256, 'reserved': 3187671040}
+warm W {'seconds': 2.424757592030801, 'peak': 2087776256, 'reserved': 3187671040}
+warm P-L1 {'seconds': 2.4096269180299714, 'peak': 2088835072, 'reserved': 3187671040}
+2026-12-18T10:51:21.133910+00:00 1 BraTS20_Training_011 [2.438, 2.431, 2.432, 2.41] {'W': 0, 'P-L1': 0, 'V-Auto': 0, 'O': 0}
+2026-12-18T10:51:32.539384+00:00 2 BraTS20_Training_026 [2.434, 2.428, 2.428, 2.412] {}
+2026-12-18T10:51:43.781598+00:00 3 BraTS20_Training_027 [2.434, 2.423, 2.438, 2.412] {}
+2026-12-18T10:51:55.072668+00:00 4 BraTS20_Training_035 [2.436, 2.423, 2.425, 2.412] {}
+2026-12-18T10:52:06.492945+00:00 5 BraTS20_Training_054 [2.437, 2.431, 2.431, 2.415] {}
+2026-12-18T10:52:18.000317+00:00 6 BraTS20_Training_056 [2.441, 2.437, 2.431, 2.419] {}
+2026-12-18T10:52:29.278899+00:00 7 BraTS20_Training_066 [2.438, 2.422, 2.433, 2.41] {}
+2026-12-18T10:52:51.041635+00:00 8 BraTS20_Training_067 [2.452, 2.436, 2.428, 2.415] {'V-Auto': 0, 'W': 0, 'O': 0, 'P-L1': 0}
+2026-12-18T10:53:02.425232+00:00 9 BraTS20_Training_073 [2.45, 2.423, 2.428, 2.411] {}
+2026-12-18T10:53:13.806012+00:00 10 BraTS20_Training_075 [2.442, 2.428, 2.428, 2.414] {}
+2026-12-18T10:53:25.277028+00:00 11 BraTS20_Training_078 [2.436, 2.424, 2.436, 2.416] {}
+2026-12-18T10:53:36.829118+00:00 12 BraTS20_Training_081 [2.441, 2.438, 2.433, 2.418] {}
+2026-12-18T10:53:47.951998+00:00 13 BraTS20_Training_086 [2.432, 2.428, 2.424, 2.416] {}
+2026-12-18T10:53:59.324435+00:00 14 BraTS20_Training_090 [2.438, 2.433, 2.427, 2.42] {}
+2026-12-18T10:54:20.569348+00:00 15 BraTS20_Training_092 [2.444, 2.43, 2.428, 2.406] {'O': 0, 'V-Auto': 0, 'P-L1': 0, 'W': 0}
+2026-12-18T10:54:31.979136+00:00 16 BraTS20_Training_100 [2.442, 2.43, 2.433, 2.415] {}
+2026-12-18T10:54:43.258969+00:00 17 BraTS20_Training_101 [2.438, 2.429, 2.427, 2.414] {}
+2026-12-18T10:54:54.534312+00:00 18 BraTS20_Training_104 [2.433, 2.429, 2.437, 2.411] {}
+2026-12-18T10:55:05.809371+00:00 19 BraTS20_Training_107 [2.453, 2.426, 2.431, 2.409] {}
+2026-12-18T10:55:17.199177+00:00 20 BraTS20_Training_121 [2.436, 2.43, 2.428, 2.411] {}
+2026-12-18T10:55:28.491883+00:00 21 BraTS20_Training_144 [2.442, 2.425, 2.425, 2.414] {}
+2026-12-18T10:55:49.946827+00:00 22 BraTS20_Training_148 [2.442, 2.43, 2.431, 2.419] {'P-L1': 0, 'O': 0, 'W': 0, 'V-Auto': 0}
+2026-12-18T10:56:01.249932+00:00 23 BraTS20_Training_155 [2.434, 2.435, 2.429, 2.421] {}
+2026-12-18T10:56:12.597051+00:00 24 BraTS20_Training_163 [2.438, 2.43, 2.437, 2.41] {}
+2026-12-18T10:56:23.950023+00:00 25 BraTS20_Training_168 [2.436, 2.437, 2.43, 2.412] {}
+2026-12-18T10:56:35.437052+00:00 26 BraTS20_Training_171 [2.439, 2.438, 2.43, 2.413] {}
+2026-12-18T10:56:46.787600+00:00 27 BraTS20_Training_178 [2.439, 2.428, 2.432, 2.424] {}
+2026-12-18T10:56:58.148672+00:00 28 BraTS20_Training_179 [2.433, 2.433, 2.435, 2.415] {}
+2026-12-18T10:57:19.697954+00:00 29 BraTS20_Training_191 [2.437, 2.428, 2.429, 2.419] {'W': 0, 'P-L1': 0, 'V-Auto': 0, 'O': 0}
+2026-12-18T10:57:31.105190+00:00 30 BraTS20_Training_209 [2.436, 2.433, 2.432, 2.418] {}
+2026-12-18T10:57:42.444917+00:00 31 BraTS20_Training_210 [2.441, 2.429, 2.434, 2.419] {}
+2026-12-18T10:57:53.811406+00:00 32 BraTS20_Training_218 [2.433, 2.434, 2.433, 2.42] {}
+2026-12-18T10:58:05.243068+00:00 33 BraTS20_Training_225 [2.436, 2.435, 2.434, 2.416] {}
+2026-12-18T10:58:16.664291+00:00 34 BraTS20_Training_228 [2.45, 2.436, 2.428, 2.419] {}
+2026-12-18T10:58:28.086165+00:00 35 BraTS20_Training_231 [2.435, 2.429, 2.43, 2.418] {}
+2026-12-18T10:58:49.808406+00:00 36 BraTS20_Training_232 [2.437, 2.436, 2.432, 2.416] {'V-Auto': 0, 'W': 0, 'O': 0, 'P-L1': 0}
+2026-12-18T10:59:01.418155+00:00 37 BraTS20_Training_234 [2.438, 2.444, 2.429, 2.414] {}
+2026-12-18T10:59:13.033784+00:00 38 BraTS20_Training_238 [2.439, 2.438, 2.427, 2.414] {}
+2026-12-18T10:59:24.513773+00:00 39 BraTS20_Training_241 [2.442, 2.425, 2.432, 2.42] {}
+2026-12-18T10:59:36.027320+00:00 40 BraTS20_Training_249 [2.441, 2.435, 2.434, 2.411] {}
+2026-12-18T10:59:47.393428+00:00 41 BraTS20_Training_250 [2.434, 2.429, 2.431, 2.415] {}
+2026-12-18T10:59:58.813916+00:00 42 BraTS20_Training_260 [2.433, 2.432, 2.428, 2.412] {}
+2026-12-18T11:00:20.410196+00:00 43 BraTS20_Training_268 [2.44, 2.429, 2.435, 2.41] {'O': 0, 'V-Auto': 0, 'P-L1': 0, 'W': 0}
+2026-12-18T11:00:31.734051+00:00 44 BraTS20_Training_272 [2.453, 2.435, 2.428, 2.413] {}
+2026-12-18T11:00:43.168508+00:00 45 BraTS20_Training_281 [2.447, 2.429, 2.43, 2.421] {}
+2026-12-18T11:00:54.587024+00:00 46 BraTS20_Training_290 [2.44, 2.432, 2.43, 2.411] {}
+2026-12-18T11:01:05.894233+00:00 47 BraTS20_Training_298 [2.436, 2.439, 2.431, 2.413] {}
+2026-12-18T11:01:17.267171+00:00 48 BraTS20_Training_299 [2.435, 2.43, 2.434, 2.42] {}
+2026-12-18T11:01:28.611291+00:00 49 BraTS20_Training_321 [2.439, 2.429, 2.428, 2.415] {}
+2026-12-18T11:01:50.157307+00:00 50 BraTS20_Training_323 [2.443, 2.436, 2.427, 2.414] {'P-L1': 0, 'O': 0, 'W': 0, 'V-Auto': 0}
+2026-12-18T11:02:01.592380+00:00 51 BraTS20_Training_330 [2.441, 2.434, 2.431, 2.414] {}
+2026-12-18T11:02:12.971430+00:00 52 BraTS20_Training_344 [2.436, 2.426, 2.428, 2.417] {}
+2026-12-18T11:02:24.243183+00:00 53 BraTS20_Training_359 [2.44, 2.434, 2.427, 2.421] {}
+2026-12-18T11:02:35.678613+00:00 54 BraTS20_Training_361 [2.44, 2.434, 2.436, 2.417] {}
+2026-12-18T11:02:46.910189+00:00 55 BraTS20_Training_364 [2.439, 2.424, 2.43, 2.406] {}
+Complete results/brats2020/analysis/2026-12-18-p01d-frontier-b50

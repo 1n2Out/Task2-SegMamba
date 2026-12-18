@@ -1,0 +1,26 @@
+{
+  "inputs": {
+    "2020": {
+      "grams": "75e3c0c86cba3ae06fb8cfc8c818f2862d534eb00870a8fbe2c8d07b3338d5f5",
+      "parent": "c169a9a70ec315ef1ad2528b53e9da6422b0e46f4409f9d44766c61ec83d047d",
+      "plans": "fa88edd059f0fca0a98edf830a4e534bdabee6b9a02edb57013810b144ce393a",
+      "checks": "78d4e8bc06890c4cec03d55653e26907f3ae341faa1187f8068420be3efd4fca"
+    },
+    "2021": {
+      "grams": "8fb1d4bc8a4c2232b19afb69d0daa044573ce22539c3897b626c47591b1ef42a",
+      "parent": "56c3866c00d97f768d815fabbb9c87e82c5ab6088545dde0790ee865910a3882",
+      "plans": "488edd6c50dec2d310992d39d56be90c642dde3828590fff985313602d5daa35",
+      "checks": "6111ba06f0360138339a00dc3a09b07197ca2c142d1a46560c070282a23ff396"
+    }
+  },
+  "cpu_only": true,
+  "torch": "2.0.1+cu118",
+  "numpy": "1.24.3",
+  "code": "f61127ca9bdb93b1dd6c0bf8e8861ea7c8c1913405d467fbf3aa3e43dfb132f5",
+  "capacity": "2c52cee8c77dbeb51650f41d932bcfc0b12d5926388e24c40676762a0e7eed97",
+  "outputs": {
+    "errors.csv": "7851676fcb8bc57f277d6184048c137a2d30a715b0cef9403d27fe3d968db3de",
+    "layers.csv": "4197ba166a07f4a01718c446c24b5af895e5c85f27cec6c3ca3eb843f8b129a6"
+  },
+  "max_absolute_error": 3.885780586188048e-15
+}

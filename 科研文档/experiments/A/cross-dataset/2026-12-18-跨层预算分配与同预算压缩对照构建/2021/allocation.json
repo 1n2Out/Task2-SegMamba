@@ -1,0 +1,246 @@
+{
+  "year": 2021,
+  "original": 67416196,
+  "limits": {
+    "layers": {
+      "decoder4.conv_block.conv1.conv": {
+        "max_saving": 1980096,
+        "largest_rank": 188,
+        "largest_step": 10560
+      },
+      "decoder4.conv_block.conv2.conv": {
+        "max_saving": 989952,
+        "largest_rank": 185,
+        "largest_step": 5376
+      },
+      "decoder5.conv_block.conv1.conv": {
+        "max_saving": 7941504,
+        "largest_rank": 377,
+        "largest_step": 21120
+      },
+      "decoder5.conv_block.conv2.conv": {
+        "max_saving": 3970560,
+        "largest_rank": 370,
+        "largest_step": 10752
+      },
+      "encoder4.layer.conv1.conv": {
+        "max_saving": 1985088,
+        "largest_rank": 357,
+        "largest_step": 5568
+      },
+      "encoder4.layer.conv2.conv": {
+        "max_saving": 3970560,
+        "largest_rank": 370,
+        "largest_step": 10752
+      },
+      "encoder5.layer.conv1.conv": {
+        "max_saving": 7951488,
+        "largest_rank": 715,
+        "largest_step": 11136
+      },
+      "encoder5.layer.conv2.conv": {
+        "max_saving": 15903744,
+        "largest_rank": 740,
+        "largest_step": 21504
+      }
+    },
+    "max_lowrank": 44692992,
+    "max_pruned": 44696448,
+    "max_step": 21504
+  },
+  "fixed": {
+    "ranks": {
+      "decoder4.conv_block.conv1.conv": null,
+      "decoder4.conv_block.conv2.conv": null,
+      "decoder5.conv_block.conv1.conv": null,
+      "decoder5.conv_block.conv2.conv": null,
+      "encoder4.layer.conv1.conv": null,
+      "encoder4.layer.conv2.conv": null,
+      "encoder5.layer.conv1.conv": 96,
+      "encoder5.layer.conv2.conv": 112
+    },
+    "parameters": 47005828
+  },
+  "budgets": {
+    "20": {
+      "ranks": {
+        "decoder4.conv_block.conv1.conv": 81,
+        "decoder4.conv_block.conv2.conv": 127,
+        "decoder5.conv_block.conv1.conv": 266,
+        "decoder5.conv_block.conv2.conv": 281,
+        "encoder4.layer.conv1.conv": null,
+        "encoder4.layer.conv2.conv": 263,
+        "encoder5.layer.conv1.conv": null,
+        "encoder5.layer.conv2.conv": 388
+      },
+      "saved": 13487808,
+      "parameters": 53928388,
+      "reduction_pct": 20.00677700652229,
+      "loss": {
+        "decoder4.conv_block.conv1.conv": 0.0010067007407167975,
+        "decoder4.conv_block.conv2.conv": 0.00041792168160694984,
+        "decoder5.conv_block.conv1.conv": 0.0034655051717971917,
+        "decoder5.conv_block.conv2.conv": 0.0016020740543499262,
+        "encoder4.layer.conv1.conv": 0.0,
+        "encoder4.layer.conv2.conv": 0.0017893677253437745,
+        "encoder5.layer.conv1.conv": 0.0,
+        "encoder5.layer.conv2.conv": 0.00972497727638248
+      },
+      "bounds": [
+        13483240,
+        13820320
+      ],
+      "by_layer": {
+        "decoder4.conv_block.conv1.conv": 1135296,
+        "decoder4.conv_block.conv2.conv": 312576,
+        "decoder5.conv_block.conv1.conv": 2344704,
+        "decoder5.conv_block.conv2.conv": 960000,
+        "encoder4.layer.conv1.conv": 0,
+        "encoder4.layer.conv2.conv": 1153536,
+        "encoder5.layer.conv1.conv": 0,
+        "encoder5.layer.conv2.conv": 7581696
+      },
+      "by_block": {
+        "decoder4.conv_block": 1447872,
+        "decoder5.conv_block": 3304704,
+        "encoder4.layer": 1153536,
+        "encoder5.layer": 7581696
+      }
+    },
+    "30": {
+      "ranks": {
+        "decoder4.conv_block.conv1.conv": 67,
+        "decoder4.conv_block.conv2.conv": 108,
+        "decoder5.conv_block.conv1.conv": 213,
+        "decoder5.conv_block.conv2.conv": 225,
+        "encoder4.layer.conv1.conv": null,
+        "encoder4.layer.conv2.conv": 210,
+        "encoder5.layer.conv1.conv": 524,
+        "encoder5.layer.conv2.conv": 291
+      },
+      "saved": 20242368,
+      "parameters": 47173828,
+      "reduction_pct": 30.025971800604115,
+      "loss": {
+        "decoder4.conv_block.conv1.conv": 0.0013230135681362356,
+        "decoder4.conv_block.conv2.conv": 0.0006373998722796832,
+        "decoder5.conv_block.conv1.conv": 0.005894300879245455,
+        "decoder5.conv_block.conv2.conv": 0.002907350098846992,
+        "encoder4.layer.conv1.conv": 0.0,
+        "encoder4.layer.conv2.conv": 0.0030298303536594852,
+        "encoder5.layer.conv1.conv": 0.0047409998596487455,
+        "encoder5.layer.conv2.conv": 0.014236258010089039
+      },
+      "bounds": [
+        20224859,
+        20561939
+      ],
+      "by_layer": {
+        "decoder4.conv_block.conv1.conv": 1283136,
+        "decoder4.conv_block.conv2.conv": 414720,
+        "decoder5.conv_block.conv1.conv": 3464064,
+        "decoder5.conv_block.conv2.conv": 1562112,
+        "encoder4.layer.conv1.conv": 0,
+        "encoder4.layer.conv2.conv": 1723392,
+        "encoder5.layer.conv1.conv": 2127360,
+        "encoder5.layer.conv2.conv": 9667584
+      },
+      "by_block": {
+        "decoder4.conv_block": 1697856,
+        "decoder5.conv_block": 5026176,
+        "encoder4.layer": 1723392,
+        "encoder5.layer": 11794944
+      }
+    },
+    "40": {
+      "ranks": {
+        "decoder4.conv_block.conv1.conv": 53,
+        "decoder4.conv_block.conv2.conv": 82,
+        "decoder5.conv_block.conv1.conv": 153,
+        "decoder5.conv_block.conv2.conv": 159,
+        "encoder4.layer.conv1.conv": 312,
+        "encoder4.layer.conv2.conv": 152,
+        "encoder5.layer.conv1.conv": 393,
+        "encoder5.layer.conv2.conv": 192
+      },
+      "saved": 26971584,
+      "parameters": 40444612,
+      "reduction_pct": 40.00757325435568,
+      "loss": {
+        "decoder4.conv_block.conv1.conv": 0.0017827426629000295,
+        "decoder4.conv_block.conv2.conv": 0.0010743978041234056,
+        "decoder5.conv_block.conv1.conv": 0.009852076184667118,
+        "decoder5.conv_block.conv2.conv": 0.005119296735620093,
+        "encoder4.layer.conv1.conv": 0.001018928906261478,
+        "encoder4.layer.conv2.conv": 0.004975461887016808,
+        "encoder5.layer.conv1.conv": 0.009336091438264155,
+        "encoder5.layer.conv2.conv": 0.020883445523138294
+      },
+      "bounds": [
+        26966479,
+        27303559
+      ],
+      "by_layer": {
+        "decoder4.conv_block.conv1.conv": 1430976,
+        "decoder4.conv_block.conv2.conv": 554496,
+        "decoder5.conv_block.conv1.conv": 4731264,
+        "decoder5.conv_block.conv2.conv": 2271744,
+        "encoder4.layer.conv1.conv": 253440,
+        "encoder4.layer.conv2.conv": 2347008,
+        "encoder5.layer.conv1.conv": 3586176,
+        "encoder5.layer.conv2.conv": 11796480
+      },
+      "by_block": {
+        "decoder4.conv_block": 1985472,
+        "decoder5.conv_block": 7003008,
+        "encoder4.layer": 2600448,
+        "encoder5.layer": 15382656
+      }
+    },
+    "50": {
+      "ranks": {
+        "decoder4.conv_block.conv1.conv": 37,
+        "decoder4.conv_block.conv2.conv": 58,
+        "decoder5.conv_block.conv1.conv": 96,
+        "decoder5.conv_block.conv2.conv": 99,
+        "encoder4.layer.conv1.conv": 214,
+        "encoder4.layer.conv2.conv": 94,
+        "encoder5.layer.conv1.conv": 248,
+        "encoder5.layer.conv2.conv": 108
+      },
+      "saved": 33708864,
+      "parameters": 33707332,
+      "reduction_pct": 50.00113622548505,
+      "loss": {
+        "decoder4.conv_block.conv1.conv": 0.002698363858607931,
+        "decoder4.conv_block.conv2.conv": 0.0017553541802441078,
+        "decoder5.conv_block.conv1.conv": 0.01613086948916201,
+        "decoder5.conv_block.conv2.conv": 0.008528647557848993,
+        "encoder4.layer.conv1.conv": 0.0037431627867531687,
+        "encoder4.layer.conv2.conv": 0.008249332780141639,
+        "encoder5.layer.conv1.conv": 0.017903761639676812,
+        "encoder5.layer.conv2.conv": 0.030383198286759137
+      },
+      "bounds": [
+        33708098,
+        34045178
+      ],
+      "by_layer": {
+        "decoder4.conv_block.conv1.conv": 1599936,
+        "decoder4.conv_block.conv2.conv": 683520,
+        "decoder5.conv_block.conv1.conv": 5935104,
+        "decoder5.conv_block.conv2.conv": 2916864,
+        "encoder4.layer.conv1.conv": 799104,
+        "encoder4.layer.conv2.conv": 2970624,
+        "encoder5.layer.conv1.conv": 5200896,
+        "encoder5.layer.conv2.conv": 13602816
+      },
+      "by_block": {
+        "decoder4.conv_block": 2283456,
+        "decoder5.conv_block": 8851968,
+        "encoder4.layer": 3769728,
+        "encoder5.layer": 18803712
+      }
+    }
+  }
+}

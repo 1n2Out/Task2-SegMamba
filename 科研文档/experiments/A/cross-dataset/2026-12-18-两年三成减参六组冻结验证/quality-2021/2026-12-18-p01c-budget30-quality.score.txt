@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "科研文档/experiments/A/cross-dataset/2026-12-18-两年三成减参六组冻结验证/score30.py", line 12, in <module>
+    import score_projection as score
+  File "/home/hzh/hwh/SegMamba/科研文档/experiments/B/cross-dataset/2026-12-17-深层特征分解与首级选择两年验证/score_projection.py", line 17, in <module>
+    year=json.loads((Path(sys.argv[1])/'protocol.json').read_text())['year']
+  File "/home/hzh/anaconda3/envs/hwh-segmanba/lib/python3.8/pathlib.py", line 1236, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+  File "/home/hzh/anaconda3/envs/hwh-segmanba/lib/python3.8/pathlib.py", line 1222, in open
+    return io.open(self, mode, buffering, encoding, errors, newline,
+  File "/home/hzh/anaconda3/envs/hwh-segmanba/lib/python3.8/pathlib.py", line 1078, in _opener
+    return self._accessor.open(self, flags, mode)
+FileNotFoundError: [Errno 2] No such file or directory: 'results/brats2021/analysis/2026-12-18-p01c-budget30-quality/protocol.json'

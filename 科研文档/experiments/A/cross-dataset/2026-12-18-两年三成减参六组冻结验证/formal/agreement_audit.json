@@ -1,0 +1,38 @@
+{
+  "code": "4aa6dbd701fa694a398b60e4b35e37f7d59cb4cd7e3d5822675aef625df4b269",
+  "checked": [
+    {
+      "year": 2020,
+      "budget": 30,
+      "mode": "formal",
+      "run": "2026-12-18-p01c-budget30",
+      "comparison_count": 275,
+      "checked_masks": 330,
+      "files": {
+        "summary.json": "9e95458c2b53165fc8443d90095207c05e1e9ba49c5ef94701d0ba4c9674fc0c",
+        "audit.json": "d8f8652ecc9d3334d8f86d06caddc5646f015e4bc1ef60c5063216c62be1eb7e",
+        "outputs.sha256": "2f333fa317d205ea57494680d8d703fbce825e495f5266ddc6d5b86d31bcf9a8",
+        "changes.csv": "3b5ab065bd03388df2e27cc5c5800da72737b6dcf6f312e44e9857e44cc3792b",
+        "paired.csv": "bba8bc6e9b50e191711bbb6bea0e4838e88f24ce4fce5b148977300921ef6ea5",
+        "protocol.json": "0c7618555118e3ac6118f6ce59277fc54aec31bb7f1d91f1b120df1bb94b074a"
+      }
+    },
+    {
+      "year": 2021,
+      "budget": 30,
+      "mode": "formal",
+      "run": "2026-12-18-p01c-budget30",
+      "comparison_count": 935,
+      "checked_masks": 1122,
+      "files": {
+        "summary.json": "244de85051105da40256caee403fbce401bca6520aee3dc3cc55de0beb7e623a",
+        "audit.json": "27980f65e2d7c82cfea5821c1a9c5bc8891c3ebff56c69ef0c19418ae6d11204",
+        "outputs.sha256": "f50afcd442617b2e20bc3b2140c1fef436937fdf6f574431b93e77826b6689c5",
+        "changes.csv": "748b129ffa24afc7a6236a9c8ab03ba16c3fb6d1191194e6458527f11ca5e501",
+        "paired.csv": "ea186cc5a0d44128f68d6a0391ffc89f6fea3bd935d6be5136281b1b843d2287",
+        "protocol.json": "de4e5d9e20dd2926f2572c0e4cf79b13834c9dbaef323e4e623946a906cd94b9"
+      }
+    }
+  ],
+  "convention": "Mutually exclusive whole-volume labels, within-run comparison to O. Post hoc, descriptive."
+}

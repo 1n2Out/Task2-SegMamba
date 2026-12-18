@@ -1,0 +1,73 @@
+{
+  "case": "BraTS20_Training_361",
+  "analysis": "post hoc",
+  "methods": {
+    "O": {
+      "HD95": 4.123105625617661,
+      "n_surface_distances": 21302,
+      "pred_to_gt_gt20": 236,
+      "gt_to_pred_gt20": 0,
+      "pct_gt20": 1.1078771946296122,
+      "remote_wt_voxels": 293,
+      "remote_surface_points": 236,
+      "pct_remote_surface": 1.1078771946296122,
+      "largest_remote_voxels": 269,
+      "wt_dice": 95.32448879313603,
+      "macro_dice": 32.89600942452906
+    },
+    "V-Auto": {
+      "HD95": 4.123105625617661,
+      "n_surface_distances": 21318,
+      "pred_to_gt_gt20": 253,
+      "gt_to_pred_gt20": 0,
+      "pct_gt20": 1.1867905056759547,
+      "remote_wt_voxels": 319,
+      "remote_surface_points": 253,
+      "pct_remote_surface": 1.1867905056759547,
+      "largest_remote_voxels": 286,
+      "wt_dice": 95.30713660383063,
+      "macro_dice": 32.87651455254521
+    },
+    "W": {
+      "HD95": 4.47213595499958,
+      "n_surface_distances": 21437,
+      "pred_to_gt_gt20": 359,
+      "gt_to_pred_gt20": 0,
+      "pct_gt20": 1.6746746279796614,
+      "remote_wt_voxels": 469,
+      "remote_surface_points": 359,
+      "pct_remote_surface": 1.6746746279796614,
+      "largest_remote_voxels": 414,
+      "wt_dice": 95.23623830129819,
+      "macro_dice": 32.80867681319942
+    },
+    "P-L1": {
+      "HD95": 64.95921756063602,
+      "n_surface_distances": 22614,
+      "pred_to_gt_gt20": 1533,
+      "gt_to_pred_gt20": 0,
+      "pct_gt20": 6.778986468559299,
+      "remote_wt_voxels": 2468,
+      "remote_surface_points": 1533,
+      "pct_remote_surface": 6.7789864685592995,
+      "largest_remote_voxels": 2344,
+      "wt_dice": 94.41826929053592,
+      "macro_dice": 32.955172780070534
+    }
+  },
+  "pruning_vs_O": {
+    "WT_hd95_mm": {
+      "delta_361": 60.83611193501836,
+      "contribution": 1.1061111260912428,
+      "full": 1.6833451477230184,
+      "without_361": 0.5879235405508824
+    },
+    "macro_hd95_mm": {
+      "delta_361": 20.263390547401194,
+      "contribution": 0.3684252826800217,
+      "full": 0.8009739495806562,
+      "without_361": 0.4405588273987944
+    }
+  },
+  "source": "72cd6738c11afb0e608aa67e20cddc1f64f52174df18044c73e033579e5b24f2"
+}

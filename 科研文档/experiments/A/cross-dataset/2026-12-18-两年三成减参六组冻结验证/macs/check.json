@@ -1,0 +1,16 @@
+{
+  "registration": "697ea431e36ca819d959b1e7d765ab85e08364f3f109265a4f0729517d9365f5",
+  "blocks": 48,
+  "calls": 120,
+  "seed": 42,
+  "sources": {
+    "prepare.py": "f5b0cec53612d2255f3fa1a839894c8db35da8058fe17daef43676543a2c170f",
+    "mac_check.py": "a3a22fab075637ffc9e62c96bc764390eecbbf080c591398b888bf80d5f47230",
+    "costs.py": "79228c394a231b9ea00b02cb892ec084429b7611ee9231c4c0b487fbdeed09be",
+    "study.py": "39e61f70b70819e489f01dd47103403a8a0ee33d4b9c6c3e7c5d7a0a4e94ed49"
+  },
+  "outputs": {
+    "executed.csv": "4b78267656f092bb8566ce84857a88c338333a663b83aa57a646b96cc3a86763",
+    "counts.csv": "8792c82f85e80b68672c1a83eb8bd7c91b12935773f6b822fce6d755a8357423"
+  }
+}

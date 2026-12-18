@@ -1,0 +1,34 @@
+{
+  "year": 2021,
+  "lock": "4713ae57d9039f4e2c63bf65d8c0098273eae0d72c78821833ed014caeb8970b",
+  "review": {
+    "20": {
+      "steps": 488,
+      "saved": 13487808,
+      "pruned_saved": 13483584,
+      "gap": 4224,
+      "matched": true
+    },
+    "30": {
+      "steps": 828,
+      "saved": 20242368,
+      "pruned_saved": 20248704,
+      "gap": 6336,
+      "matched": true
+    },
+    "40": {
+      "steps": 1283,
+      "saved": 26971584,
+      "pruned_saved": 26967168,
+      "gap": 4416,
+      "matched": true
+    },
+    "50": {
+      "steps": 1804,
+      "saved": 33708864,
+      "pruned_saved": 33716736,
+      "gap": 7872,
+      "matched": true
+    }
+  }
+}

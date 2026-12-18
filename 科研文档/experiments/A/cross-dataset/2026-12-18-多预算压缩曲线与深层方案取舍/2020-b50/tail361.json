@@ -1,0 +1,73 @@
+{
+  "case": "BraTS20_Training_361",
+  "analysis": "post hoc",
+  "methods": {
+    "O": {
+      "HD95": 4.123105625617661,
+      "n_surface_distances": 21302,
+      "pred_to_gt_gt20": 236,
+      "gt_to_pred_gt20": 0,
+      "pct_gt20": 1.1078771946296122,
+      "remote_wt_voxels": 293,
+      "remote_surface_points": 236,
+      "pct_remote_surface": 1.1078771946296122,
+      "largest_remote_voxels": 269,
+      "wt_dice": 95.32448879313603,
+      "macro_dice": 32.89600942452906
+    },
+    "V-Auto": {
+      "HD95": 4.123105625617661,
+      "n_surface_distances": 21321,
+      "pred_to_gt_gt20": 254,
+      "gt_to_pred_gt20": 0,
+      "pct_gt20": 1.1913137282491442,
+      "remote_wt_voxels": 320,
+      "remote_surface_points": 254,
+      "pct_remote_surface": 1.191313728249144,
+      "largest_remote_voxels": 286,
+      "wt_dice": 95.30467642890883,
+      "macro_dice": 32.84703945701097
+    },
+    "W": {
+      "HD95": 5.0,
+      "n_surface_distances": 21549,
+      "pred_to_gt_gt20": 471,
+      "gt_to_pred_gt20": 0,
+      "pct_gt20": 2.1857162745371013,
+      "remote_wt_voxels": 637,
+      "remote_surface_points": 471,
+      "pct_remote_surface": 2.1857162745371017,
+      "largest_remote_voxels": 586,
+      "wt_dice": 95.16476476979406,
+      "macro_dice": 32.79679571472075
+    },
+    "P-L1": {
+      "HD95": 67.54257916307313,
+      "n_surface_distances": 22885,
+      "pred_to_gt_gt20": 1859,
+      "gt_to_pred_gt20": 0,
+      "pct_gt20": 8.123224819750927,
+      "remote_wt_voxels": 3391,
+      "remote_surface_points": 1859,
+      "pct_remote_surface": 8.123224819750929,
+      "largest_remote_voxels": 3311,
+      "wt_dice": 94.05643684226865,
+      "macro_dice": 32.8115814801543
+    }
+  },
+  "pruning_vs_O": {
+    "WT_hd95_mm": {
+      "delta_361": 63.41947353745547,
+      "contribution": 1.1530813370446449,
+      "full": 2.079331673118874,
+      "without_361": 0.9434031200756036
+    },
+    "macro_hd95_mm": {
+      "delta_361": 21.006164399406693,
+      "contribution": 0.3819302618073944,
+      "full": 0.8718831911468832,
+      "without_361": 0.4990261317346645
+    }
+  },
+  "source": "72cd6738c11afb0e608aa67e20cddc1f64f52174df18044c73e033579e5b24f2"
+}

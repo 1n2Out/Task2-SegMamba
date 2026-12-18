@@ -1,0 +1,6 @@
+2026-12-18 10:35 首次调用在写协议前因 Python 3.8 的相对 __file__ 与绝对 ROOT 不匹配而退出。
+原脚本 SHA-256 c354083505fd766d4516f8a7776b235063f62b9c1c6b869646149aba2b490599
+异常位置 collect() 构造 sources 时的 p.relative_to(ROOT)，ValueError。未执行模型前向、未采集矩阵。
+原目录 results/brats2020/analysis/2026-12-18-p01a-spectrum/ 为空，保留。
+只将 sources 中 Path(__file__) 改为 Path(__file__).resolve()。原登记、采集与验收口径均未变。
+两年均在新目录 2026-12-18-p01a-spectrum-r2 独立完成全场采集，2021 无首场数据。

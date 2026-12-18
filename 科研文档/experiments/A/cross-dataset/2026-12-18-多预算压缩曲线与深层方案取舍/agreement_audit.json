@@ -1,0 +1,102 @@
+{
+  "code": "4aa6dbd701fa694a398b60e4b35e37f7d59cb4cd7e3d5822675aef625df4b269",
+  "checked": [
+    {
+      "year": 2020,
+      "budget": 30,
+      "mode": "formal",
+      "run": "2026-12-18-p01c-budget30",
+      "comparison_count": 275,
+      "checked_masks": 330,
+      "files": {
+        "summary.json": "9e95458c2b53165fc8443d90095207c05e1e9ba49c5ef94701d0ba4c9674fc0c",
+        "audit.json": "d8f8652ecc9d3334d8f86d06caddc5646f015e4bc1ef60c5063216c62be1eb7e",
+        "outputs.sha256": "2f333fa317d205ea57494680d8d703fbce825e495f5266ddc6d5b86d31bcf9a8",
+        "changes.csv": "3b5ab065bd03388df2e27cc5c5800da72737b6dcf6f312e44e9857e44cc3792b",
+        "paired.csv": "bba8bc6e9b50e191711bbb6bea0e4838e88f24ce4fce5b148977300921ef6ea5",
+        "protocol.json": "0c7618555118e3ac6118f6ce59277fc54aec31bb7f1d91f1b120df1bb94b074a"
+      }
+    },
+    {
+      "year": 2020,
+      "budget": 40,
+      "mode": "formal",
+      "run": "2026-12-18-p01d-frontier-b40",
+      "comparison_count": 165,
+      "checked_masks": 220,
+      "files": {
+        "summary.json": "434a9b073e11cefc0f7491d234e20fbf14ef6681b7baadcb688d061e9d23430d",
+        "audit.json": "879e9be8f0a2b974774854fc7c22da618b45855ce61c0a2d91ea50ffc9cf80a1",
+        "outputs.sha256": "fb21283ffa66eddf53ec6ec31a5a29dc1d952828b7a5fe81e0f1d3f8bf8b144f",
+        "changes.csv": "4b7c46e1cb407540dbc7dabfb62b63d4c9492ecf2b8a2d968d524b40cf567a1e",
+        "paired.csv": "71b050343a2ff2cf97618dc8cde2a5c0b0836381ab9add5d57d072076c9b07e6",
+        "protocol.json": "6f0b635c49adf20a89be6d0379ae4243b213ccfe6bd91022730ffa1b998673cf"
+      }
+    },
+    {
+      "year": 2020,
+      "budget": 50,
+      "mode": "formal",
+      "run": "2026-12-18-p01d-frontier-b50",
+      "comparison_count": 165,
+      "checked_masks": 220,
+      "files": {
+        "summary.json": "759215db19e6759e0b23589b36c16a4f01685e6efd6656a09af52b17e121c640",
+        "audit.json": "68da20effa5e1aff463f71830de161b6aed7d7fd4af6f2341648cf7f2fff69c5",
+        "outputs.sha256": "0c760bba336f6c7ba0def2fe881288070a687581efffbb2d4631ab5d4472f69a",
+        "changes.csv": "dad9488f2cdad56ba7f1b90ea3a2f9c9433b33d6f010d02c2d0d12c8521da82d",
+        "paired.csv": "e2a04fc79180093f21917db14cc23c9c73015a24a99b80d9dbb72c3cd32be213",
+        "protocol.json": "94c20a3139bb9ab4c10d76f2b3ed7cf80840c2a0b9bc55441a5c5a7305f64de0"
+      }
+    },
+    {
+      "year": 2021,
+      "budget": 30,
+      "mode": "formal",
+      "run": "2026-12-18-p01c-budget30",
+      "comparison_count": 935,
+      "checked_masks": 1122,
+      "files": {
+        "summary.json": "244de85051105da40256caee403fbce401bca6520aee3dc3cc55de0beb7e623a",
+        "audit.json": "27980f65e2d7c82cfea5821c1a9c5bc8891c3ebff56c69ef0c19418ae6d11204",
+        "outputs.sha256": "f50afcd442617b2e20bc3b2140c1fef436937fdf6f574431b93e77826b6689c5",
+        "changes.csv": "748b129ffa24afc7a6236a9c8ab03ba16c3fb6d1191194e6458527f11ca5e501",
+        "paired.csv": "ea186cc5a0d44128f68d6a0391ffc89f6fea3bd935d6be5136281b1b843d2287",
+        "protocol.json": "de4e5d9e20dd2926f2572c0e4cf79b13834c9dbaef323e4e623946a906cd94b9"
+      }
+    },
+    {
+      "year": 2021,
+      "budget": 40,
+      "mode": "formal",
+      "run": "2026-12-18-p01d-frontier-b40",
+      "comparison_count": 561,
+      "checked_masks": 748,
+      "files": {
+        "summary.json": "8d65f1fa3514f1de1289691a0341a598b2f24b4f7885e37343fbefb07369b71e",
+        "audit.json": "111b534d0a34aae661fab30794b5eab3a92e5fedcbbe2bc5f2c7dd5f273089d4",
+        "outputs.sha256": "2c71047d882b8e1f167ed1fbda3219124d0b8af4d65ce4dc72b106b6e915026e",
+        "changes.csv": "2852c751bb42451e097b2db994b6217bade41068d4808293a8825f59dbf92195",
+        "paired.csv": "4f8dff8587d4fe5f55f7a253fc7b78c4118315db5bb958ce8c62a0a0a356050f",
+        "protocol.json": "13f0e2b1bd7ee3b02005c76082260fc2e45ab9b754fc416b094e95d66c5ec2c6"
+      }
+    },
+    {
+      "year": 2021,
+      "budget": 50,
+      "mode": "formal",
+      "run": "2026-12-18-p01d-frontier-b50",
+      "comparison_count": 561,
+      "checked_masks": 748,
+      "files": {
+        "summary.json": "cc3054b3de5dcb64316a24c3a5f5d0976ca112d090e5d627bc5db176dd4e59c6",
+        "audit.json": "4e51bb272d615be580c1c6aa206e6346122a29851a7718a1179baa13a72a2572",
+        "outputs.sha256": "94c5e5f5b16cd2b098c79f65959e59244b2530c53c5f52ac7b9b9fe4081f662a",
+        "changes.csv": "0fe24714971f35e7e5016cd70c2cbd6f5893123ea0bb70d5b2c9738e9eedc771",
+        "paired.csv": "a11741f0fd598f514513771d4050ab0256fcc570763ec40b68235547c336f787",
+        "protocol.json": "aa176e3337b306d25a6d009beb8ff46f253633716495ea4806361f478cb9c89f"
+      }
+    }
+  ],
+  "convention": "Mutually exclusive whole-volume labels, within-run comparison to O. Post hoc, descriptive."
+}
